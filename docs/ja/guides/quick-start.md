@@ -11,7 +11,7 @@
 
 ## ステップ 1：Memoh をインストールする
 
-[ダウンロードページ](https://memoh.ai/desktop) からお使いのプラットフォーム向けのパッケージ（macOS は DMG、Windows はインストーラー、Linux は AppImage/deb/rpm）をダウンロードして開きます。
+[ダウンロードページ](https://memoh.ai/desktop) からお使いのプラットフォーム向けのパッケージ（macOS は .dmg、Windows は .exe、Linux は .AppImage/.deb/.rpm）をダウンロードして開きます。
 
 ## ステップ 2：サインインする
 

@@ -11,7 +11,7 @@
 
 ## 第 1 步：安装 Memoh
 
-从 [下载页](https://memoh.ai/desktop) 下载对应平台的安装包——macOS（DMG）、Windows（安装程序）或 Linux（AppImage/deb/rpm）——然后打开它。
+从 [下载页](https://memoh.ai/desktop) 下载对应平台的安装包——macOS（.dmg）、Windows（.exe）或 Linux（.AppImage/.deb/.rpm）——然后打开它。
 
 ## 第 2 步：登录
 

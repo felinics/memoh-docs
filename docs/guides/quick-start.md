@@ -11,7 +11,7 @@ That is all. Memoh Cloud comes with hosted models (DeepSeek, Kimi, GPT, Claude, 
 
 ## Step 1: Install Memoh
 
-Download the app for your platform from the [download page](https://memoh.ai/desktop) — macOS (DMG), Windows (installer), or Linux (AppImage/deb/rpm) — and open it.
+Download the app for your platform from the [download page](https://memoh.ai/desktop) — macOS (.dmg), Windows (.exe), or Linux (.AppImage/.deb/.rpm) — and open it.
 
 ## Step 2: Sign in
 

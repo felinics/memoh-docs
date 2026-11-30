@@ -11,7 +11,7 @@
 
 ## Шаг 1: установите Memoh
 
-Скачайте приложение для своей платформы со [страницы загрузки](https://memoh.ai/desktop) — macOS (DMG), Windows (установщик) или Linux (AppImage/deb/rpm) — и откройте его.
+Скачайте приложение для своей платформы со [страницы загрузки](https://memoh.ai/desktop) — macOS (.dmg), Windows (.exe) или Linux (.AppImage/.deb/.rpm) — и откройте его.
 
 ## Шаг 2: войдите
 
