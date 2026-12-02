@@ -11,11 +11,23 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.7.2" date="2026-04-26" :count="18" />
+<ChangelogSummary version="0.7.3" date="2026-04-26" :count="19" />
 
 ## April 2026 {#2026-04}
 
-<p class="cl-count">5 releases</p>
+<p class="cl-count">6 releases</p>
+
+<Release version="0.7.3" date="2026-04-26">
+
+### Memoh 0.7.3 {#v0.7.3}
+
+Desktop app build fix
+
+<h4 class="cl-cat">Fixed</h4>
+
+- The desktop app builds and ships correctly again.
+
+</Release>
 
 <Release version="0.7.2" date="2026-04-26">
 
