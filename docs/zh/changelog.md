@@ -11,11 +11,43 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.6.3" date="2026-04-02" :count="15" />
+<ChangelogSummary version="0.7.0" date="2026-04-16" :count="16" />
 
 ## 2026 年 4 月 {#2026-04}
 
-<p class="cl-count">2 个版本</p>
+<p class="cl-count">3 个版本</p>
+
+<Release version="0.7.0" date="2026-04-16" includes="0.7.0-beta.1 – 0.7.0-beta.4">
+
+### Memoh 0.7.0 {#v0.7.0}
+
+应用市场、图像生成与后台任务
+
+<h4 class="cl-cat">新增</h4>
+
+- 在 **应用市场** 中浏览并安装 MCP 和技能。
+- 会话状态面板会显示消息数、上下文用量、缓存统计和已启用的技能，也可以用 `/status` 查看。
+- 可以通过按钮或 `/compact` 命令立即压缩会话上下文。
+- Bot 可以使用你选择的图像生成模型生成图片。
+- Bot 可以在后台执行任务，完成后通知你。
+- Bot 现在可以接入 Misskey，GitHub Copilot 也可以通过设备授权登录作为模型服务商使用。
+- 访问控制新增 Bot 安全策略预设。
+- 可以为每条路由设置 Bot 忙碌时如何处理新消息：注入当前回复、并行处理或排队等待。
+- 浏览器自动化可以连接远程 Playwright 会话。
+- 自部署用户可以为工作区开放 GPU，并通过 CLI 管理 Bot 和 Docker Compose。
+
+<h4 class="cl-cat">改进</h4>
+
+- 聊天页面新增活动栏和右侧面板，侧边栏可以收起，设置中也新增了关于页面。
+- 模型请求失败时 Bot 会更耐心地重试，回复未能开始时你的消息也不会再丢失。
+- 在飞书中，Bot 回复时会保留你 @ 的对象。
+
+<h4 class="cl-cat">修复</h4>
+
+- 停止回复现在会立即生效，工具调用一开始就会显示在聊天中。
+- Telegram 不会再重复处理同一条消息，只含附件的消息也能正常发送。
+
+</Release>
 
 <Release version="0.6.3" date="2026-04-02">
 

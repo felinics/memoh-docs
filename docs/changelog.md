@@ -11,11 +11,43 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.6.3" date="2026-04-02" :count="15" />
+<ChangelogSummary version="0.7.0" date="2026-04-16" :count="16" />
 
 ## April 2026 {#2026-04}
 
-<p class="cl-count">2 releases</p>
+<p class="cl-count">3 releases</p>
+
+<Release version="0.7.0" date="2026-04-16" includes="0.7.0-beta.1 – 0.7.0-beta.4">
+
+### Memoh 0.7.0 {#v0.7.0}
+
+Supermarket, image generation, and background tasks
+
+<h4 class="cl-cat">New</h4>
+
+- Browse and install MCP servers and skills from the **Supermarket**.
+- A session status panel shows message count, context usage, cache stats, and active skills, also available with `/status`.
+- Compact a session's context right away with a button or the `/compact` command.
+- Bots can generate images with an image generation model you choose.
+- Bots can run tasks in the background and notify you when they finish.
+- Bots can now join Misskey, and GitHub Copilot is available as a model provider with device sign-in.
+- Access control offers security policy presets for bots.
+- Choose how each route handles new messages while the bot is busy: inject them into the current reply, run them in parallel, or queue them.
+- Browser automation can use a remote Playwright session.
+- Self-hosters can give workspaces GPU access and manage bots and Docker Compose from the CLI.
+
+<h4 class="cl-cat">Improved</h4>
+
+- The chat page gains an activity bar, a right-side panel, and a collapsible sidebar, and settings have a new About page.
+- Bots retry failed model requests more patiently, and your message is no longer lost when a reply fails to start.
+- On Feishu, the bot keeps the people you @mentioned when it replies.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Stopping a reply now halts it right away, and tool calls appear in chat as soon as they start.
+- Telegram no longer handles the same message twice, and messages with only an attachment now go through.
+
+</Release>
 
 <Release version="0.6.3" date="2026-04-02">
 
