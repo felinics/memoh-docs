@@ -11,7 +11,47 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.19.0" date="2026-08-30" :count="34" />
+<ChangelogSummary version="0.20.0" date="2026-09-15" :count="35" />
+
+## 2026 年 9 月 {#2026-09}
+
+<p class="cl-count">1 个版本</p>
+
+<Release version="0.20.0" date="2026-09-15">
+
+### Memoh 0.20.0 {#v0.20.0}
+
+原生 Codex 与 Claude Code，应用市场上线 App
+
+<h4 class="cl-cat">新增</h4>
+
+- Codex 与 Claude Code 会话现在支持各自原生的权限模式、计划模式、`/goal`、`/compact`，运行中也能补充输入。
+- 创建 Bot 时就能登录 Codex 或 Claude Code，Memoh 会自动安装该 Agent 并设为默认。
+- 回复进行中，`/steer` 可以给当前运行追加指示，`/queue` 可以排队一条后续消息；输入框上方的队列支持编辑、调整顺序和删除。
+- 应用市场的内容统一为应用（App），一个 App 打包 Skill、依赖和连接器；可以在聊天侧边栏直接安装，安装时即可完成连接器授权。
+- 桌面客户端会在后台下载更新，侧边栏显示进度，重启或退出时完成安装。
+- 新增阿里云 Qwen ASR 语音转写；设置默认转写模型后，输入框会出现语音输入。
+- `memoh-runtime enroll` 会保存连接信息，`memoh-runtime service install` 可在 macOS、Linux 和 Windows 上以后台服务的方式保持电脑连接。
+
+<h4 class="cl-cat">改进</h4>
+
+- 每个 Agent 都单独加密保存自己的凭据，同一个 Bot 上的两个 Codex Agent 可以登录不同的 ChatGPT 账号。
+- Bot 现在能看懂 Telegram 贴纸的内容，包括动画贴纸。
+- 模型选择器改为两级菜单，每个会话都会记住自己的模型和推理强度。
+- 工具对文件的修改会在聊天里以 diff 形式展示，上下文用量也按类别细分显示。
+- 工作区镜像不再预装 Codex 和 Claude Code，改为由各个 Bot 作为工作区依赖安装，依赖也可以完整卸载。
+
+<h4 class="cl-cat">修复</h4>
+
+- 在聊天渠道里回答提问或审批后，后续回复不再丢失；Telegram 里的提问也能直接打字作答，不会提前显示过期。
+- 模型流式输出中途失败时，Memoh 会持续退避重试，最终失败时会说明具体原因。
+- Docker 部署下，容器化的 Server 现在能连上工作区 bridge，工作区镜像版本也与 Server 版本保持一致。
+
+<h4 class="cl-cat">移除</h4>
+
+- 移除 `/now`、`/btw` 和 `/next` 命令，请改用 `/steer` 和 `/queue`。
+
+</Release>
 
 ## 2026 年 8 月 {#2026-08}
 

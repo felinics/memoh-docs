@@ -11,7 +11,47 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.19.0" date="2026-08-30" :count="34" />
+<ChangelogSummary version="0.20.0" date="2026-09-15" :count="35" />
+
+## September 2026 {#2026-09}
+
+<p class="cl-count">1 release</p>
+
+<Release version="0.20.0" date="2026-09-15">
+
+### Memoh 0.20.0 {#v0.20.0}
+
+Native Codex and Claude Code, plus Supermarket Apps
+
+<h4 class="cl-cat">New</h4>
+
+- Codex and Claude Code sessions now offer their own permission modes, plan mode, `/goal`, `/compact`, and extra input while they work.
+- When you create a bot, you can sign in to Codex or Claude Code right away, and Memoh installs that Agent and makes it the default.
+- While a reply is running, `/steer` adds guidance to the current run and `/queue` lines up a follow-up message; the queue in the composer lets you edit, reorder, and delete items.
+- The Supermarket now offers Apps that bundle Skills, dependencies, and connectors; you can install them from the chat sidebar and authorize connectors during installation.
+- The desktop app downloads updates in the background, shows progress in the sidebar, and installs them when you restart or quit.
+- Alibaba Cloud Qwen ASR is available for transcription, and voice input appears in the composer once a default transcription model is set.
+- `memoh-runtime enroll` saves your connection, and `memoh-runtime service install` keeps your computer connected as a background service on macOS, Linux, and Windows.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Each Agent keeps its own encrypted credentials, so two Codex Agents on one bot can use different ChatGPT accounts.
+- The bot can now see the content of Telegram stickers, including animated ones.
+- The model picker is now a two-level menu, and each session remembers its model and reasoning effort.
+- File edits made by tools appear as a diff in the chat, and context usage is broken down by category.
+- The workspace image no longer ships Codex and Claude Code; each bot installs them as workspace dependencies, which can now be fully uninstalled.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Replies in chat channels no longer go missing after you answer a question or an approval, and Telegram questions accept typed answers without expiring early.
+- When a model stream fails midway, Memoh keeps retrying with backoff and reports the specific reason if it still fails.
+- In Docker deployments, containerized servers can reach the workspace bridge, and workspace images now match the server release.
+
+<h4 class="cl-cat">Removed</h4>
+
+- The `/now`, `/btw`, and `/next` commands are gone; use `/steer` and `/queue` instead.
+
+</Release>
 
 ## August 2026 {#2026-08}
 
