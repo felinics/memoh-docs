@@ -11,11 +11,32 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.13.0" date="2026-06-17" :count="27" />
+<ChangelogSummary version="0.13.1" date="2026-06-18" :count="28" />
 
 ## June 2026 {#2026-06}
 
-<p class="cl-count">3 releases</p>
+<p class="cl-count">4 releases</p>
+
+<Release version="0.13.1" date="2026-06-18">
+
+### Memoh 0.13.1 {#v0.13.1}
+
+Turn individual models on or off
+
+<h4 class="cl-cat">New</h4>
+
+- Turn individual models on or off, and disabled models stay out of every model list.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Bot diagnostics show why a workspace failed to set up.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Plugin sign-in opens in your browser, and a plugin's skills are listed with it.
+- Workspace session tabs keep their titles, and the new bot page is centered.
+
+</Release>
 
 <Release version="0.13.0" date="2026-06-17">
 

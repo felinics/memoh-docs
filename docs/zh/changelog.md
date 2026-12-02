@@ -11,11 +11,32 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.13.0" date="2026-06-17" :count="27" />
+<ChangelogSummary version="0.13.1" date="2026-06-18" :count="28" />
 
 ## 2026 年 6 月 {#2026-06}
 
-<p class="cl-count">3 个版本</p>
+<p class="cl-count">4 个版本</p>
+
+<Release version="0.13.1" date="2026-06-18">
+
+### Memoh 0.13.1 {#v0.13.1}
+
+可单独启用或停用模型
+
+<h4 class="cl-cat">新增</h4>
+
+- 可以单独启用或停用某个模型，停用的模型不会出现在任何模型列表中。
+
+<h4 class="cl-cat">改进</h4>
+
+- Bot 诊断会显示工作区创建失败的原因。
+
+<h4 class="cl-cat">修复</h4>
+
+- 插件授权会在浏览器中打开，插件附带的技能也会一并列出。
+- 工作区的会话标签页会保留标题，新建 Bot 页面也恢复居中。
+
+</Release>
 
 <Release version="0.13.0" date="2026-06-17">
 
