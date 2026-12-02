@@ -11,7 +11,42 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.1.2" date="2026-02-24" :count="3" />
+<ChangelogSummary version="0.2.0" date="2026-03-01" :count="4" />
+
+## March 2026 {#2026-03}
+
+<p class="cl-count">1 release</p>
+
+<Release version="0.2.0" date="2026-03-01" includes="0.2.0-beta.1">
+
+### Memoh 0.2.0 {#v0.2.0}
+
+Heartbeat, email, and token usage
+
+<h4 class="cl-cat">New</h4>
+
+- Heartbeat lets a bot wake up on its own at regular intervals.
+- Bots can send, list, and read email through SMTP/IMAP or Mailgun, and new mail starts a conversation right away.
+- A token usage view shows how many tokens each bot uses over time.
+- Browse and preview the bot's files from a file manager on the chat page.
+- A new schedule page lets you manage scheduled tasks in the web app.
+- Nine more search providers: Tavily, Serper, SearXNG, Jina, Exa, DuckDuckGo, Yandex, Sogou, and Bocha.
+- Bots can receive and send file attachments on Discord.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Bots read large files page by page instead of loading the whole file at once.
+- The MCP details page is clearer, and search providers show their brand icons.
+- The upgrade script now updates Memoh from Docker images.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Discord no longer posts the model's reasoning in streamed replies.
+- Bots now send pending text before they start calling tools, and Telegram shows the typing indicator correctly while streaming.
+- Bot containers now start with a wider range of container images.
+- The usage chart now shows data beyond today, along with several other web UI fixes.
+
+</Release>
 
 ## February 2026 {#2026-02}
 

@@ -11,7 +11,42 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.1.2" date="2026-02-24" :count="3" />
+<ChangelogSummary version="0.2.0" date="2026-03-01" :count="4" />
+
+## 2026 年 3 月 {#2026-03}
+
+<p class="cl-count">1 个版本</p>
+
+<Release version="0.2.0" date="2026-03-01" includes="0.2.0-beta.1">
+
+### Memoh 0.2.0 {#v0.2.0}
+
+心跳、邮件与 Token 用量
+
+<h4 class="cl-cat">新增</h4>
+
+- 新增心跳：Bot 可以按固定间隔自主唤醒。
+- Bot 可以通过 SMTP/IMAP 或 Mailgun 收发和查看邮件，新邮件到达会立即触发对话。
+- 新增 Token 用量统计，可以查看每个 Bot 随时间消耗的 Token。
+- 聊天页面新增文件管理器，可以浏览和预览 Bot 的文件。
+- Web 端新增定时任务页面。
+- 新增 9 个搜索提供方：Tavily、Serper、SearXNG、Jina、Exa、DuckDuckGo、Yandex、搜狗和博查。
+- Discord 渠道支持收发文件附件。
+
+<h4 class="cl-cat">改进</h4>
+
+- Bot 读取大文件时会分页读取，不再一次性载入整个文件。
+- MCP 详情页更清晰，搜索提供方也显示了品牌图标。
+- 升级脚本改为通过 Docker 镜像更新 Memoh。
+
+<h4 class="cl-cat">修复</h4>
+
+- Discord 的流式回复不再包含模型的思考内容。
+- Bot 在调用工具前会先发出已生成的文字，Telegram 在流式回复时也能正确显示“正在输入”。
+- Bot 容器现在能兼容更多容器镜像。
+- 用量图表不再只显示当天数据，并修复了多处 Web 端界面问题。
+
+</Release>
 
 ## 2026 年 2 月 {#2026-02}
 
