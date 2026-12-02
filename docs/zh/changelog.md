@@ -11,11 +11,41 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.4.3" date="2026-03-11" :count="10" />
+<ChangelogSummary version="0.5.0" date="2026-03-16" :count="11" />
 
 ## 2026 年 3 月 {#2026-03}
 
-<p class="cl-count">7 个版本</p>
+<p class="cl-count">8 个版本</p>
+
+<Release version="0.5.0" date="2026-03-16" includes="0.5.0-beta.1">
+
+### Memoh 0.5.0 {#v0.5.0}
+
+QQ 渠道、网页终端与语音合成
+
+<h4 class="cl-cat">新增</h4>
+
+- Bot 现在可以接入 QQ，并支持收发图片。
+- 在网页端打开交互式终端，直接在 Bot 的工作区里操作。
+- 通过语音合成（TTS）提供方，Bot 可以用语音回复。
+- 回复生成过程中可以随时停止。
+- Gmail 账号可以通过 OAuth 登录接入。
+- 访问控制可以允许访客与 Bot 聊天，并按消息来源决定谁能触发 Bot。
+- Bot 可以对消息添加表情回应。
+- 在 Discord 和飞书中，Bot 现在能看到你回复时引用的消息。
+
+<h4 class="cl-cat">改进</h4>
+
+- 网页聊天中，每种内置工具调用都有专属的展示样式。
+- 聊天中的工作区文件附件会在文件管理器中打开，OpenRouter 等长模型列表也不再卡顿。
+
+<h4 class="cl-cat">修复</h4>
+
+- 群聊中的斜杠命令现在只会触发被指定的 Bot。
+- Telegram 中的 Markdown 渲染保持一致，附件也会保留原文件名，不再重复发送。
+- 重建工作区时数据会被保留，网络故障也不会再让工作区无法访问。
+
+</Release>
 
 <Release version="0.4.3" date="2026-03-11">
 

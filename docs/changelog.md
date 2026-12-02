@@ -11,11 +11,41 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.4.3" date="2026-03-11" :count="10" />
+<ChangelogSummary version="0.5.0" date="2026-03-16" :count="11" />
 
 ## March 2026 {#2026-03}
 
-<p class="cl-count">7 releases</p>
+<p class="cl-count">8 releases</p>
+
+<Release version="0.5.0" date="2026-03-16" includes="0.5.0-beta.1">
+
+### Memoh 0.5.0 {#v0.5.0}
+
+QQ channel, web terminal, and text-to-speech
+
+<h4 class="cl-cat">New</h4>
+
+- Bots can now join QQ, including sending and receiving images.
+- Open an interactive terminal in the web app to work directly in a bot's workspace.
+- Bots can reply with synthesized speech through a text-to-speech (TTS) provider.
+- You can stop a reply while it is still being generated.
+- Gmail accounts can be connected with OAuth sign-in.
+- Access control can let guests chat with a bot and decide who may trigger it based on where a message comes from.
+- Bots can react to messages with emoji.
+- On Discord and Feishu, the bot now sees the message you quoted in your reply.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Every built-in tool call has its own dedicated view in the web chat.
+- Workspace file attachments in chat open in the file manager, and long model lists such as OpenRouter's no longer lag.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Slash commands in group chats now reach only the bot they target.
+- Markdown now renders consistently in Telegram, and attachments keep their file names without being sent twice.
+- Rebuilding a workspace now keeps its data, and network failures no longer leave a workspace unreachable.
+
+</Release>
 
 <Release version="0.4.3" date="2026-03-11">
 
