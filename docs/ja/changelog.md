@@ -11,11 +11,23 @@ pageClass: changelog
 
 Memoh 0.1.0 以降のすべての正式リリースを新しい順に掲載しています。各エントリには使う側に関わる変更だけを載せ、コミット単位の詳細は GitHub にあります。主な新機能だけを見るには[新着情報](./whats-new.md)へ。
 
-<ChangelogSummary version="0.4.1" date="2026-03-07" :count="8" />
+<ChangelogSummary version="0.4.2" date="2026-03-07" :count="9" />
 
 ## 2026 年 3 月 {#2026-03}
 
-<p class="cl-count">5 件のリリース</p>
+<p class="cl-count">6 件のリリース</p>
+
+<Release version="0.4.2" date="2026-03-07">
+
+### Memoh 0.4.2 {#v0.4.2}
+
+コンテナネットワークの修正
+
+<h4 class="cl-cat">修正</h4>
+
+- コンテナネットワークを構成できない場合でも、Bot のコンテナが適切にフォールバックするようになりました。
+
+</Release>
 
 <Release version="0.4.1" date="2026-03-07">
 
