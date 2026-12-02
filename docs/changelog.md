@@ -11,11 +11,44 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.16.0" date="2026-07-11" :count="31" />
+<ChangelogSummary version="0.17.0" date="2026-07-29" :count="32" />
 
 ## July 2026 {#2026-07}
 
-<p class="cl-count">2 releases</p>
+<p class="cl-count">3 releases</p>
+
+<Release version="0.17.0" date="2026-07-29">
+
+### Memoh 0.17.0 {#v0.17.0}
+
+Bots on your computers and side-by-side chats
+
+<h4 class="cl-cat">New</h4>
+
+- Bots can now read files and run commands on computers you connect, not just in their server workspace, with a default computer and separate approval rules for each.
+- Memoh Desktop can share the computer it runs on with your bots, and other machines can connect with a single `npx` command.
+- Open several chat sessions side by side in the web app, each with its own draft.
+- When the bot asks you a question, you can answer it in any chat channel, with native buttons on Telegram.
+- Sign in to OpenAI Codex and GitHub Copilot with a device code, and their model lists stay up to date automatically.
+- Codex and Claude Code agents now accept attachments and let you pick reasoning effort separately from the model.
+- Subagents can use almost all of the bot's tools, run on a model of the bot's choosing, and optionally start from the current conversation.
+- The desktop app can check for, download, and install updates from its About page.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Pending approvals, command results, and errors now appear together just above the message box, and the bot's questions show up as a compact selector there.
+- When the bot starts using the browser or computer, the Desktop panel opens automatically so you can watch.
+- The bot can tell when a long-running server or watcher is ready, instead of waiting for it to exit.
+- The installer now generates a random admin password instead of using a default one.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Keeping many tabs or sessions open no longer stalls the web app behind a reverse proxy.
+- Files the bot sends from its workspace now arrive together with its message in chat channels.
+- Resuming a paused turn now uses the session's last chat model.
+- The desktop app now adds `/api` to the server URL when it is missing.
+
+</Release>
 
 <Release version="0.16.0" date="2026-07-11">
 
