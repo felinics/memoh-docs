@@ -11,11 +11,21 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.9.1" date="2026-05-20" :count="22" />
+<ChangelogSummary version="0.8.3" date="2026-05-29" :count="23" />
 
 ## 2026 年 5 月 {#2026-05}
 
-<p class="cl-count">2 个版本</p>
+<p class="cl-count">3 个版本</p>
+
+<Release version="0.8.3" date="2026-05-29">
+
+### Memoh 0.8.3 {#v0.8.3}
+
+0.9.0 之前构建的补打标签
+
+这个标签在 0.9.1 之后才发布，指向的却是 0.9.0 之前的一个开发构建。其中的改动都已包含在 [Memoh 0.9.0](#v0.9.0) 里，没有新内容。
+
+</Release>
 
 <Release version="0.9.1" date="2026-05-20">
 

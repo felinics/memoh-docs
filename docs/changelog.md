@@ -11,11 +11,21 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.9.1" date="2026-05-20" :count="22" />
+<ChangelogSummary version="0.8.3" date="2026-05-29" :count="23" />
 
 ## May 2026 {#2026-05}
 
-<p class="cl-count">2 releases</p>
+<p class="cl-count">3 releases</p>
+
+<Release version="0.8.3" date="2026-05-29">
+
+### Memoh 0.8.3 {#v0.8.3}
+
+Late tag of a pre-0.9.0 build
+
+This tag was published after 0.9.1 but points to a development build from before 0.9.0. Everything in it shipped in [Memoh 0.9.0](#v0.9.0), so there is nothing new here.
+
+</Release>
 
 <Release version="0.9.1" date="2026-05-20">
 

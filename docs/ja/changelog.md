@@ -11,11 +11,21 @@ pageClass: changelog
 
 Memoh 0.1.0 以降のすべての正式リリースを新しい順に掲載しています。各エントリには使う側に関わる変更だけを載せ、コミット単位の詳細は GitHub にあります。主な新機能だけを見るには[新着情報](./whats-new.md)へ。
 
-<ChangelogSummary version="0.9.1" date="2026-05-20" :count="22" />
+<ChangelogSummary version="0.8.3" date="2026-05-29" :count="23" />
 
 ## 2026 年 5 月 {#2026-05}
 
-<p class="cl-count">2 件のリリース</p>
+<p class="cl-count">3 件のリリース</p>
+
+<Release version="0.8.3" date="2026-05-29">
+
+### Memoh 0.8.3 {#v0.8.3}
+
+0.9.0 以前のビルドに後から付けたタグ
+
+このタグは 0.9.1 の後に公開されましたが、指しているのは 0.9.0 より前の開発ビルドです。含まれる変更はすべて [Memoh 0.9.0](#v0.9.0) でリリース済みのため、新しい内容はありません。
+
+</Release>
 
 <Release version="0.9.1" date="2026-05-20">
 
