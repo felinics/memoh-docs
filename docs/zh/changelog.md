@@ -11,11 +11,23 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.3.0" date="2026-03-04" :count="5" />
+<ChangelogSummary version="0.3.1" date="2026-03-04" :count="6" />
 
 ## 2026 年 3 月 {#2026-03}
 
-<p class="cl-count">2 个版本</p>
+<p class="cl-count">3 个版本</p>
+
+<Release version="0.3.1" date="2026-03-04">
+
+### Memoh 0.3.1 {#v0.3.1}
+
+升级迁移修复
+
+<h4 class="cl-cat">修复</h4>
+
+- 升级时数据库迁移现在可以正常执行。
+
+</Release>
 
 <Release version="0.3.0" date="2026-03-04">
 
