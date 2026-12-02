@@ -11,7 +11,47 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.17.0" date="2026-07-29" :count="32" />
+<ChangelogSummary version="0.18.0" date="2026-08-17" :count="33" />
+
+## August 2026 {#2026-08}
+
+<p class="cl-count">1 release</p>
+
+<Release version="0.18.0" date="2026-08-17">
+
+### Memoh 0.18.0 {#v0.18.0}
+
+Connectors, workdirs, and Memoh on your phone
+
+<h4 class="cl-cat">New</h4>
+
+- Connect a bot to services like GitHub and Notion from Supermarket with OAuth or an API key, and the bot can use their tools in chat.
+- Supermarket now installs skill packages: preview the skills in a package, then install the exact version you picked.
+- Give a bot named working directories, and each new session stays in the one you choose when it starts.
+- Each scheduled task can run in a new or existing session, with its own model or ACP agent, reasoning effort, and working directory.
+- Choose which computer to continue on right from the message box, and control which bots may use each computer.
+- Watch subagents work in real time and chat with them directly.
+- The web app now works on phones, with mobile navigation and a message box that stays above the keyboard.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Settings now save automatically, so there are no more Save buttons.
+- New bots have the desktop turned on by default, so Browser Use and Computer Use work right away.
+- Context compaction works out of the box and adapts to each model's context window, with no setup needed.
+- Codex and Claude Code pick up their own conversation where they left off after a server or workspace restart.
+- When you stop a reply, the text and steps produced so far are kept in the conversation.
+- The Docker install sets up Connect-It and its credentials for you, so connectors work without extra setup.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Copying to the clipboard now works when Memoh is served over plain HTTP.
+- Browser windows open on the same bot no longer switch each other's sessions or workspace layout.
+
+<h4 class="cl-cat">Removed</h4>
+
+- The old plugin marketplace has been replaced by skill packages.
+
+</Release>
 
 ## July 2026 {#2026-07}
 
