@@ -11,7 +11,44 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.22.0" date="2026-10-19" :count="37" />
+<ChangelogSummary version="1.0.1" date="2026-11-01" :count="38" />
+
+## November 2026 {#2026-11}
+
+<p class="cl-count">1 release</p>
+
+<Release version="1.0.1" date="2026-11-01" includes="1.0.0-beta.1">
+
+### Memoh 1.0.1 {#v1.0.1}
+
+Memoh 1.0 with unread sessions and notifications
+
+<h4 class="cl-cat">New</h4>
+
+- Sessions you start in the web or desktop app are marked unread and send a system notification when the bot finishes, fails, or needs your input, and you can mark them read or unread yourself.
+- Bots can share images and files in the conversation by linking them in Markdown, and chat channels receive linked files as uploads.
+- The slash menu lists the skills installed in Claude Code.
+- DeepSeek is available as a search provider, and SearXNG accepts custom headers.
+- Add Memoh to your phone's home screen to use it like an app.
+- The provider list separates subscriptions from other LLM providers, and models import from the models.dev catalog through your server.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Long tasks compact their context mid-run and keep going, and the agent can still read back tool results that were folded into a summary.
+- Memoh opens faster: returning accounts no longer wait on the network, the composer appears right away, and dark theme no longer flashes light.
+- Deleting a bot now asks you to type its URL to confirm.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Switching to another bot no longer stops the task the first bot was working on.
+- Codex sign-in with ChatGPT works again, and Codex and Grok account logins now happen inside the workspace without Memoh storing the credentials.
+- The desktop app recovers from a failed auto-update and keeps picking up new versions, and zoom shortcuts work again on Windows.
+- In Telegram groups with topics, each topic now has its own session and replies go back to the original topic.
+- External agents no longer disconnect when they send many updates at once, and their tool results no longer show up empty.
+- A single `$` in chat no longer turns text into a formula.
+- Long sessions no longer lose history older than 24 hours.
+
+</Release>
 
 ## October 2026 {#2026-10}
 
