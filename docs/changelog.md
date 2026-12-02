@@ -11,11 +11,24 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.6.2" date="2026-04-01" :count="14" />
+<ChangelogSummary version="0.6.3" date="2026-04-02" :count="15" />
 
 ## April 2026 {#2026-04}
 
-<p class="cl-count">1 release</p>
+<p class="cl-count">2 releases</p>
+
+<Release version="0.6.3" date="2026-04-02">
+
+### Memoh 0.6.3 {#v0.6.3}
+
+Fixes for models without tools and media
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Models that cannot call tools now chat normally, and images they return are shown.
+- Media files open reliably, and the gallery lightbox now shows the image you clicked.
+
+</Release>
 
 <Release version="0.6.2" date="2026-04-01">
 

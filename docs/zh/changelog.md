@@ -11,11 +11,24 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.6.2" date="2026-04-01" :count="14" />
+<ChangelogSummary version="0.6.3" date="2026-04-02" :count="15" />
 
 ## 2026 年 4 月 {#2026-04}
 
-<p class="cl-count">1 个版本</p>
+<p class="cl-count">2 个版本</p>
+
+<Release version="0.6.3" date="2026-04-02">
+
+### Memoh 0.6.3 {#v0.6.3}
+
+无工具模型与媒体修复
+
+<h4 class="cl-cat">修复</h4>
+
+- 不支持工具调用的模型现在可以正常对话，返回的图片也会正常显示。
+- 媒体文件可以稳定打开，图库大图预览也会显示你点击的那张图片。
+
+</Release>
 
 <Release version="0.6.2" date="2026-04-01">
 

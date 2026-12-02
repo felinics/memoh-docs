@@ -11,11 +11,24 @@ pageClass: changelog
 
 Memoh 0.1.0 以降のすべての正式リリースを新しい順に掲載しています。各エントリには使う側に関わる変更だけを載せ、コミット単位の詳細は GitHub にあります。主な新機能だけを見るには[新着情報](./whats-new.md)へ。
 
-<ChangelogSummary version="0.6.2" date="2026-04-01" :count="14" />
+<ChangelogSummary version="0.6.3" date="2026-04-02" :count="15" />
 
 ## 2026 年 4 月 {#2026-04}
 
-<p class="cl-count">1 件のリリース</p>
+<p class="cl-count">2 件のリリース</p>
+
+<Release version="0.6.3" date="2026-04-02">
+
+### Memoh 0.6.3 {#v0.6.3}
+
+ツール非対応モデルとメディアの修正
+
+<h4 class="cl-cat">修正</h4>
+
+- ツール呼び出しに対応していないモデルでも普通に会話でき、返された画像も表示されるようになりました。
+- メディアファイルが確実に開けるようになり、ギャラリーの拡大表示もクリックした画像を表示するようになりました。
+
+</Release>
 
 <Release version="0.6.2" date="2026-04-01">
 
