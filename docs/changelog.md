@@ -11,11 +11,39 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.11.0" date="2026-06-03" :count="25" />
+<ChangelogSummary version="0.12.0" date="2026-06-09" :count="26" />
 
 ## June 2026 {#2026-06}
 
-<p class="cl-count">1 release</p>
+<p class="cl-count">2 releases</p>
+
+<Release version="0.12.0" date="2026-06-09">
+
+### Memoh 0.12.0 {#v0.12.0}
+
+Plugins and workspace resource limits
+
+<h4 class="cl-cat">New</h4>
+
+- The Supermarket now offers plugins you can install on a bot and manage from its settings, with sign-in started automatically when a plugin needs it.
+- Set CPU, memory, and storage limits for a bot's workspace.
+- Pick a provider from a list of presets when adding a model provider.
+- Onboarding can set up Codex or Claude Code as your agent, and the desktop app lets you bring your own key.
+- Self-hosters can run workspaces under the containerd Kata runtime for stronger isolation.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Creating a bot shows live progress while its workspace is set up.
+- Keyboard shortcuts such as `Cmd/Ctrl+W` and `Cmd/Ctrl+S` behave the same in the web and desktop apps.
+- External agents start and stop more reliably, and streaming replies render more smoothly.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- A question from the bot that is waiting for your answer now shows up in the chat.
+- Provider and agent sign-in no longer time out early.
+- The web frontend in Docker answers as nginx's default server on port 8082.
+
+</Release>
 
 <Release version="0.11.0" date="2026-06-03">
 

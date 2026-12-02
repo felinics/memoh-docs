@@ -11,11 +11,39 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.11.0" date="2026-06-03" :count="25" />
+<ChangelogSummary version="0.12.0" date="2026-06-09" :count="26" />
 
 ## 2026 年 6 月 {#2026-06}
 
-<p class="cl-count">1 个版本</p>
+<p class="cl-count">2 个版本</p>
+
+<Release version="0.12.0" date="2026-06-09">
+
+### Memoh 0.12.0 {#v0.12.0}
+
+插件与工作区资源限制
+
+<h4 class="cl-cat">新增</h4>
+
+- 应用市场现在提供插件，可以安装到 Bot 并在 Bot 设置中管理；插件需要授权时会自动发起登录。
+- 可以为 Bot 的工作区设置 CPU、内存和存储上限。
+- 添加模型服务商时可以从预设列表中选择。
+- 引导流程可以把 Codex 或 Claude Code 设为 Agent，桌面客户端也支持使用你自己的 API Key。
+- 自部署时可以让工作区运行在 containerd 的 Kata 运行时下，隔离更强。
+
+<h4 class="cl-cat">改进</h4>
+
+- 创建 Bot 时会实时显示工作区的准备进度。
+- `Cmd/Ctrl+W`、`Cmd/Ctrl+S` 等快捷键在网页端和桌面客户端中行为一致。
+- 外部 Agent 的启动和停止更稳定，流式回复的渲染也更流畅。
+
+<h4 class="cl-cat">修复</h4>
+
+- Bot 正在等你回答的问题会显示在聊天中。
+- 模型服务商和 Agent 的登录授权不再过早超时。
+- Docker 部署中，网页前端作为 nginx 的默认站点监听 8082 端口。
+
+</Release>
 
 <Release version="0.11.0" date="2026-06-03">
 
