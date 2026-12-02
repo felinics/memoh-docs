@@ -11,11 +11,33 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.15.0" date="2026-07-08" :count="30" />
+<ChangelogSummary version="0.16.0" date="2026-07-11" :count="31" />
 
 ## July 2026 {#2026-07}
 
-<p class="cl-count">1 release</p>
+<p class="cl-count">2 releases</p>
+
+<Release version="0.16.0" date="2026-07-11">
+
+### Memoh 0.16.0 {#v0.16.0}
+
+Desktop remote connections and a new sign-in
+
+<h4 class="cl-cat">New</h4>
+
+- The desktop app can connect to a remote Memoh server: enter its address on the **Connect** screen, and change it later under **About** > **Advanced**.
+
+<h4 class="cl-cat">Improved</h4>
+
+- The sign-in page has a cleaner, redesigned look.
+- `/help` quick actions are complete and clickable, and the bot settings page makes it clearer where to change the chat model.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Image generation works with DashScope and Volcano Engine providers.
+- Voice selections such as Edge voices display correctly, the create-bot tile is back, and the welcome screen no longer flashes while a session loads.
+
+</Release>
 
 <Release version="0.15.0" date="2026-07-08">
 

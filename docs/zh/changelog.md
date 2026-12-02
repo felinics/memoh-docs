@@ -11,11 +11,33 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.15.0" date="2026-07-08" :count="30" />
+<ChangelogSummary version="0.16.0" date="2026-07-11" :count="31" />
 
 ## 2026 年 7 月 {#2026-07}
 
-<p class="cl-count">1 个版本</p>
+<p class="cl-count">2 个版本</p>
+
+<Release version="0.16.0" date="2026-07-11">
+
+### Memoh 0.16.0 {#v0.16.0}
+
+桌面端连接远程服务器与全新登录页
+
+<h4 class="cl-cat">新增</h4>
+
+- 桌面客户端可以连接远程 Memoh 服务端：在 **Connect** 页面填写地址，之后可在 **About** > **Advanced** 中修改。
+
+<h4 class="cl-cat">改进</h4>
+
+- 登录页面换上了更简洁的新设计。
+- `/help` 的快捷操作更完整且可直接点击；Bot 设置页也更清楚地标出了更换对话模型的位置。
+
+<h4 class="cl-cat">修复</h4>
+
+- 使用 DashScope 和火山引擎服务商时可以正常生成图片。
+- Edge 等语音选项能正确显示已选值，创建 Bot 的卡片恢复显示，加载会话时也不再闪现欢迎页。
+
+</Release>
 
 <Release version="0.15.0" date="2026-07-08">
 
