@@ -11,11 +11,44 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.21.0" date="2026-10-05" :count="36" />
+<ChangelogSummary version="0.22.0" date="2026-10-19" :count="37" />
 
 ## 2026 年 10 月 {#2026-10}
 
-<p class="cl-count">1 个版本</p>
+<p class="cl-count">2 个版本</p>
+
+<Release version="0.22.0" date="2026-10-19">
+
+### Memoh 0.22.0 {#v0.22.0}
+
+Grok Build 与云桌面剪贴板
+
+<h4 class="cl-cat">新增</h4>
+
+- Grok Build 现在作为一方 Agent 随 Memoh 提供，与 Codex、Claude Code 并列；在 Bot 的 **Agent** 标签页添加，用 Grok 账号登录或填入 xAI API Key 即可。
+- 文本可以在你的电脑和 Bot 的云桌面之间双向复制粘贴，本机输入法和 macOS 编辑快捷键在桌面里同样可用。
+- 每次运行都新建会话的定时任务不再塞满 **最近**；在 **日程** 面板点开任务卡片，即可打开每次运行创建的会话。
+- 在会话菜单中选择 **多选**，勾选多个会话后可一次删除。
+- 新对话页会显示针对当前 Bot 的推荐问题，示例提示词会预填进输入框，改好再发送。
+- 向 Bot 询问 Memoh 的使用问题时，它会通过内置的 `memoh-help` 技能依据官方文档回答。
+
+<h4 class="cl-cat">改进</h4>
+
+- 长对话命中 prompt 缓存的次数大幅增加：历史只追加，记忆概览也不再每轮改写 prompt。
+- Discuss 模式下，Bot 会先确认收到消息，并在长任务中同步进度。
+- 飞书回复改为流式写入卡片，Markdown 渲染更准确。
+- 网页搜索、语音和视频的配置并入 **Providers**，设置侧栏也重新分组。
+- 上下文用量弹层和 Context Inspector 改用方格图展示用量。
+- 错误提示更具体，不再显示服务端原文；Codex 失败时会说明原因。
+
+<h4 class="cl-cat">修复</h4>
+
+- 同一 Bot 下的多个 ACP Agent 不再互相覆盖配置。
+- Claude Code 等外部 Agent 的思考内容现在会显示在对话中。
+- 在聊天渠道中，「正在输入」状态现在会持续整轮回复，Discuss 模式也一样。
+- 隐藏工具调用时，工具调用前的文字不再被一起隐藏。
+
+</Release>
 
 <Release version="0.21.0" date="2026-10-05">
 

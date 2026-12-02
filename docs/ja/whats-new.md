@@ -45,4 +45,4 @@ Grok Build は組み込みツールに独自の権限モードを適用します
 
 その結果、キャッシュヒット率が大きく向上しました。
 
-[v0.22.0 の完全なリリースノートを読む →](https://github.com/felinics/Memoh/releases/tag/v0.22.0)
+[v0.22.0 のすべての変更を見る →](./changelog.md#v0.22.0)

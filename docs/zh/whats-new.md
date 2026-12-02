@@ -45,4 +45,4 @@ Grok Build 的内置工具遵循它自己的权限模式：**每次询问**（�
 
 缓存命中率因此大幅提升。
 
-[查看 v0.22.0 完整更新日志 →](https://github.com/felinics/Memoh/releases/tag/v0.22.0)
+[查看 v0.22.0 的全部改动 →](./changelog.md#v0.22.0)

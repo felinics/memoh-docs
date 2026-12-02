@@ -45,4 +45,4 @@ We fixed two design flaws that kept long conversations from hitting the prompt c
 
 Cache hit rates are way up as a result.
 
-[Read the full v0.22.0 release notes →](https://github.com/felinics/Memoh/releases/tag/v0.22.0)
+[See everything in v0.22.0 →](./changelog.md#v0.22.0)

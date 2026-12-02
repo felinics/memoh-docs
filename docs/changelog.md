@@ -11,11 +11,44 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.21.0" date="2026-10-05" :count="36" />
+<ChangelogSummary version="0.22.0" date="2026-10-19" :count="37" />
 
 ## October 2026 {#2026-10}
 
-<p class="cl-count">1 release</p>
+<p class="cl-count">2 releases</p>
+
+<Release version="0.22.0" date="2026-10-19">
+
+### Memoh 0.22.0 {#v0.22.0}
+
+Grok Build and cloud desktop clipboard
+
+<h4 class="cl-cat">New</h4>
+
+- Grok Build now ships as a first-party agent next to Codex and Claude Code; add it on a bot's **Agents** tab and sign in with your Grok account or an xAI API key.
+- Text copies and pastes both ways between your computer and the bot's cloud desktop, and your local input method and macOS editing shortcuts work there too.
+- Scheduled tasks that start a new session on every run no longer crowd **Recents**; click a task's card in the **Schedule** panel to open the session from each run.
+- Choose **Select** from a session's menu to tick several sessions and delete them in one go.
+- New chats suggest questions tailored to the bot, and example prompts fill the composer so you can adjust them before sending.
+- Ask a bot how Memoh works and it answers from the official docs, using the built-in `memoh-help` skill.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Long conversations hit the prompt cache far more often: history is append-only, and the memory overview no longer rewrites the prompt every turn.
+- In Discuss mode, the bot acknowledges your message first and shares progress during long tasks.
+- Feishu replies stream into a card and render Markdown more faithfully.
+- Web search, voice, and video settings now live under **Providers**, and the settings sidebar is regrouped.
+- The context usage popover and Context Inspector show usage as a grid.
+- Error messages are more specific and no longer show raw server output, and Codex failures tell you what went wrong.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Several ACP agents on the same bot no longer overwrite each other's settings.
+- External agents such as Claude Code now show their thinking in the chat.
+- In chat channels, the typing indicator now stays on for the whole turn, including in Discuss mode.
+- Hiding tool calls no longer hides the text the bot wrote before them.
+
+</Release>
 
 <Release version="0.21.0" date="2026-10-05">
 
