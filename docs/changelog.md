@@ -11,7 +11,42 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.8.0" date="2026-04-30" :count="20" />
+<ChangelogSummary version="0.9.0" date="2026-05-16" :count="21" />
+
+## May 2026 {#2026-05}
+
+<p class="cl-count">1 release</p>
+
+<Release version="0.9.0" date="2026-05-16" includes="0.9.0-beta.1 – 0.9.0-beta.5">
+
+### Memoh 0.9.0 {#v0.9.0}
+
+Desktop app runs Memoh locally
+
+<h4 class="cl-cat">New</h4>
+
+- The desktop app can run Memoh entirely on your computer, with its own server, a local workspace, and a bundled memory store.
+- The desktop app adds a tray menu, full-screen mode, and the Memoh CLI bundled alongside it.
+- Self-hosters can run Memoh on SQLite.
+- Replies and forwarded messages from chat channels show a compact preview, and clicking one in the web app jumps to the original message.
+- Pick a color scheme under Appearance settings, and create bots from a full-page form instead of a dialog.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Anthropic models use prompt caching, so long conversations cost less and respond faster.
+- The workspace desktop display now runs over VNC inside the workspace, including Docker workspaces, with a mirror fallback for the image download.
+- Chat message times are shown in your language's format.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- The desktop app now works on Windows, including file paths and the desktop display.
+- Installing an MCP server from the Supermarket fills in its full configuration, and MCP and Codex sign-in work in the desktop app.
+- Slash commands that change settings now work from QQ and WeChat.
+- Switching chat tabs no longer shows a blank screen, and the terminal keeps its contents across tab switches.
+- Feishu connections, WeChat QR login, and model import for Anthropic providers work reliably again.
+- Background commands stream their output live, and files and chats in the web app stay in sync as the bot changes them.
+
+</Release>
 
 ## April 2026 {#2026-04}
 
