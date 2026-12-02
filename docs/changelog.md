@@ -11,11 +11,24 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.4.0" date="2026-03-07" :count="7" />
+<ChangelogSummary version="0.4.1" date="2026-03-07" :count="8" />
 
 ## March 2026 {#2026-03}
 
-<p class="cl-count">4 releases</p>
+<p class="cl-count">5 releases</p>
+
+<Release version="0.4.1" date="2026-03-07">
+
+### Memoh 0.4.1 {#v0.4.1}
+
+Docker browser and styling fixes
+
+<h4 class="cl-cat">Fixed</h4>
+
+- The built-in browser now starts correctly in Docker deployments.
+- Web app styles load correctly again.
+
+</Release>
 
 <Release version="0.4.0" date="2026-03-07">
 
