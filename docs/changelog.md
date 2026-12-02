@@ -11,11 +11,25 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.4.2" date="2026-03-07" :count="9" />
+<ChangelogSummary version="0.4.3" date="2026-03-11" :count="10" />
 
 ## March 2026 {#2026-03}
 
-<p class="cl-count">6 releases</p>
+<p class="cl-count">7 releases</p>
+
+<Release version="0.4.3" date="2026-03-11">
+
+### Memoh 0.4.3 {#v0.4.3}
+
+Safer container rebuilds and memory fixes
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Rebuilding a bot's container now recovers data from leftover snapshots instead of losing it.
+- Long-term memory indexing is more reliable.
+- Shortened text no longer breaks Chinese characters, emoji, or other multi-byte characters.
+
+</Release>
 
 <Release version="0.4.2" date="2026-03-07">
 
