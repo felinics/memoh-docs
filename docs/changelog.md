@@ -11,7 +11,39 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.14.0" date="2026-06-24" :count="29" />
+<ChangelogSummary version="0.15.0" date="2026-07-08" :count="30" />
+
+## July 2026 {#2026-07}
+
+<p class="cl-count">1 release</p>
+
+<Release version="0.15.0" date="2026-07-08">
+
+### Memoh 0.15.0 {#v0.15.0}
+
+Fork, edit, and retry turns, plus Hermes
+
+<h4 class="cl-cat">New</h4>
+
+- Fork a conversation from any turn, edit a message you sent, or retry a reply, and switch between the resulting branches.
+- Hermes joins Codex and Claude Code as an agent you can add to a bot.
+- Make Codex or Claude Code the bot's default chat runtime, including for chats from channels like Telegram.
+- Type `/` in the web composer for quick actions and skills, or send `/<skill-name>` in a chat channel to use a skill for that turn.
+- Allow or block a whole group chat on a bot's **Access** page.
+- Sign in to Codex with a device code.
+- New provider templates include Zhipu AI, Z.AI, Together AI, Fireworks AI, Perplexity, Cerebras, Cloudflare Workers AI, and Azure OpenAI.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Workspaces come with Python preinstalled.
+- Right-click a session or file in the sidebar to open it in a new tab or to the side.
+- On macOS, double-click the app in the installer and it copies itself to Applications.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Older messages load in the right order when you scroll back through a session, and the chosen Mermaid theme now applies.
+
+</Release>
 
 ## June 2026 {#2026-06}
 

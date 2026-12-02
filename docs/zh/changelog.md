@@ -11,7 +11,39 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.14.0" date="2026-06-24" :count="29" />
+<ChangelogSummary version="0.15.0" date="2026-07-08" :count="30" />
+
+## 2026 年 7 月 {#2026-07}
+
+<p class="cl-count">1 个版本</p>
+
+<Release version="0.15.0" date="2026-07-08">
+
+### Memoh 0.15.0 {#v0.15.0}
+
+对话分叉、编辑与重试，以及 Hermes
+
+<h4 class="cl-cat">新增</h4>
+
+- 可以从任意一轮对话分叉、编辑你发过的消息或重试回复，并在由此产生的分支之间切换。
+- Hermes 加入 Codex 和 Claude Code 的行列，可以作为 Agent 添加到 Bot。
+- 可以把 Codex 或 Claude Code 设为 Bot 默认的对话运行时，Telegram 等渠道里的对话同样适用。
+- 在网页输入框输入 `/` 可调出快捷操作和技能；在渠道里发送 `/<skill-name>` 即可在本轮使用该技能。
+- 可以在 Bot 的 **Access** 页允许或屏蔽整个群聊。
+- Codex 支持设备码登录。
+- 新增服务商模板：智谱 AI、Z.AI、Together AI、Fireworks AI、Perplexity、Cerebras、Cloudflare Workers AI 和 Azure OpenAI。
+
+<h4 class="cl-cat">改进</h4>
+
+- 工作区预装了 Python。
+- 在侧栏右键点击会话或文件，可以在新标签页或侧边打开。
+- 在 macOS 上，双击安装包里的应用即可自动拷贝到「应用程序」文件夹。
+
+<h4 class="cl-cat">修复</h4>
+
+- 向上翻看会话时，较早的消息会按正确顺序加载；选择的 Mermaid 主题也会生效。
+
+</Release>
 
 ## 2026 年 6 月 {#2026-06}
 
