@@ -11,11 +11,36 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.7.3" date="2026-04-26" :count="19" />
+<ChangelogSummary version="0.8.0" date="2026-04-30" :count="20" />
 
 ## 2026 年 4 月 {#2026-04}
 
-<p class="cl-count">6 个版本</p>
+<p class="cl-count">7 个版本</p>
+
+<Release version="0.8.0" date="2026-04-30">
+
+### Memoh 0.8.0 {#v0.8.0}
+
+工具审批与多标签聊天工作台
+
+<h4 class="cl-cat">新增</h4>
+
+- 工具调用可以设置为需要你批准后才执行。
+- 聊天页面改为 VS Code 风格，支持多标签页，侧边栏也更丰富。
+
+<h4 class="cl-cat">改进</h4>
+
+- Bot 发送的消息和 Markdown 回复样式更清爽，与整体界面保持一致。
+
+<h4 class="cl-cat">修复</h4>
+
+- 回复被中断时，已经生成的内容会被保留。
+- 同名工具的并行调用现在会在聊天中分开显示，Bot 自己读取的图片也不再作为消息出现。
+- 聊天中加载更早的消息恢复正常。
+- 在 macOS 上，桌面客户端会在独立窗口中打开设置。
+- 安装目录有本地改动时，一键升级也能顺利完成；安装脚本默认也不再以 root 身份运行。
+
+</Release>
 
 <Release version="0.7.3" date="2026-04-26">
 

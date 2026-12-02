@@ -11,11 +11,36 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.7.3" date="2026-04-26" :count="19" />
+<ChangelogSummary version="0.8.0" date="2026-04-30" :count="20" />
 
 ## April 2026 {#2026-04}
 
-<p class="cl-count">6 releases</p>
+<p class="cl-count">7 releases</p>
+
+<Release version="0.8.0" date="2026-04-30">
+
+### Memoh 0.8.0 {#v0.8.0}
+
+Tool approvals and a tabbed chat workspace
+
+<h4 class="cl-cat">New</h4>
+
+- Tool calls can require your approval before they run.
+- The chat page has been redesigned in the style of VS Code, with multiple tabs and a richer sidebar.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Messages the bot sends and Markdown replies look cleaner and match the rest of the app.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- When a reply is interrupted, the text generated so far is kept.
+- Parallel calls to the same tool now appear separately in chat, and images the bot reads for itself no longer show up as messages.
+- Loading older messages in a chat works again.
+- On macOS, the desktop app opens settings in a separate window.
+- One-click upgrades succeed even when the install directory has local changes, and the installer no longer runs as root by default.
+
+</Release>
 
 <Release version="0.7.3" date="2026-04-26">
 
