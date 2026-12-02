@@ -11,11 +11,23 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.1.1" date="2026-02-24" :count="2" />
+<ChangelogSummary version="0.1.2" date="2026-02-24" :count="3" />
 
 ## 2026 年 2 月 {#2026-02}
 
-<p class="cl-count">2 个版本</p>
+<p class="cl-count">3 个版本</p>
+
+<Release version="0.1.2" date="2026-02-24">
+
+### Memoh 0.1.2 {#v0.1.2}
+
+发布打包修复
+
+<h4 class="cl-cat">修复</h4>
+
+- 修复发布打包和产物上传的稳定性问题。
+
+</Release>
 
 <Release version="0.1.1" date="2026-02-24">
 
