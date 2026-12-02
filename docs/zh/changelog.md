@@ -11,11 +11,39 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.8.3" date="2026-05-29" :count="23" />
+<ChangelogSummary version="0.10.0" date="2026-05-31" :count="24" />
 
 ## 2026 年 5 月 {#2026-05}
 
-<p class="cl-count">3 个版本</p>
+<p class="cl-count">4 个版本</p>
+
+<Release version="0.10.0" date="2026-05-31" includes="0.10.0-alpha.1">
+
+### Memoh 0.10.0 {#v0.10.0}
+
+Codex Agent、Computer Use 与 Bot 备份
+
+<h4 class="cl-cat">新增</h4>
+
+- Codex 可以通过 ACP 作为 Bot 的 Agent 运行，并能调用 Memoh 的工具。
+- Computer Use 让 Bot 能看到并操作工作区桌面上的应用。
+- 可以把 Bot 导出为备份，之后再导入，并自选要恢复的部分。
+- 管理员可以在新的 **People** 设置页管理成员：添加账号、停用、重置密码或移除。
+- 新用户会进入引导流程，依次设置外观、模型服务商和第一个 Bot。
+- Bot 页面的网址改用 Bot 名称，例如 `/bot/<name>`。
+- 工作区的文件查看器可以切换预览 Markdown 和 HTML 文件。
+
+<h4 class="cl-cat">改进</h4>
+
+- Bot 一开始调用工具，聊天里就会出现对应卡片；模型列表很长时选择器也打开得更快。
+
+<h4 class="cl-cat">修复</h4>
+
+- Computer Use 可以正确输入中文、日文等 CJK 文本，桌面画面的重连也更稳定。
+- Docker 部署的服务端容器会沿用宿主机的代理环境变量。
+- 工作区中的命令会返回真实的退出码，定时任务表单也不会再填错值。
+
+</Release>
 
 <Release version="0.8.3" date="2026-05-29">
 

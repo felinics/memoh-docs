@@ -11,11 +11,39 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.8.3" date="2026-05-29" :count="23" />
+<ChangelogSummary version="0.10.0" date="2026-05-31" :count="24" />
 
 ## May 2026 {#2026-05}
 
-<p class="cl-count">3 releases</p>
+<p class="cl-count">4 releases</p>
+
+<Release version="0.10.0" date="2026-05-31" includes="0.10.0-alpha.1">
+
+### Memoh 0.10.0 {#v0.10.0}
+
+Codex agent, Computer Use, and bot backups
+
+<h4 class="cl-cat">New</h4>
+
+- Codex can run as an agent for your bot over ACP, with access to Memoh's tools.
+- Computer Use lets the bot see and operate apps on its workspace desktop.
+- Export a bot as a backup and import it later, choosing which parts to restore.
+- Admins can manage members from a new **People** settings page: add accounts, disable them, reset passwords, or remove them.
+- New users get a guided setup that walks through appearance, a model provider, and their first bot.
+- Bot pages use the bot's name in the URL, like `/bot/<name>`.
+- Preview Markdown and HTML files rendered in the workspace file viewer.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Tool calls appear in the chat as soon as the bot starts them, and the model picker opens faster with long lists.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Computer Use types Chinese, Japanese, and other CJK text correctly, and the desktop display reconnects more reliably.
+- The Docker server container picks up your host's proxy settings.
+- Commands in the workspace report their real exit codes, and the scheduled task form keeps the values you enter.
+
+</Release>
 
 <Release version="0.8.3" date="2026-05-29">
 
