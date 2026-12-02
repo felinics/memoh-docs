@@ -11,11 +11,29 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.7.1" date="2026-04-23" :count="17" />
+<ChangelogSummary version="0.7.2" date="2026-04-26" :count="18" />
 
 ## April 2026 {#2026-04}
 
-<p class="cl-count">4 releases</p>
+<p class="cl-count">5 releases</p>
+
+<Release version="0.7.2" date="2026-04-26">
+
+### Memoh 0.7.2 {#v0.7.2}
+
+Electron desktop app and usage details
+
+<h4 class="cl-cat">New</h4>
+
+- The desktop app has been rebuilt on Electron.
+- See a workspace's current resource usage at a glance.
+- Token usage is recorded for every model call and shown in a table.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Model selectors now show full model names, and long names no longer break the provider details layout.
+
+</Release>
 
 <Release version="0.7.1" date="2026-04-23">
 

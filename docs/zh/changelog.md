@@ -11,11 +11,29 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.7.1" date="2026-04-23" :count="17" />
+<ChangelogSummary version="0.7.2" date="2026-04-26" :count="18" />
 
 ## 2026 年 4 月 {#2026-04}
 
-<p class="cl-count">4 个版本</p>
+<p class="cl-count">5 个版本</p>
+
+<Release version="0.7.2" date="2026-04-26">
+
+### Memoh 0.7.2 {#v0.7.2}
+
+Electron 桌面客户端与用量明细
+
+<h4 class="cl-cat">新增</h4>
+
+- 桌面客户端改用 Electron 重新打造。
+- 可以一眼看到工作区当前的资源占用。
+- 每次模型调用的 Token 用量都会被记录，并以表格展示。
+
+<h4 class="cl-cat">修复</h4>
+
+- 模型选择器现在会显示完整的模型名称，过长的名称也不会再撑乱服务商详情页的布局。
+
+</Release>
 
 <Release version="0.7.1" date="2026-04-23">
 
