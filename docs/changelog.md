@@ -11,11 +11,42 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.18.0" date="2026-08-17" :count="33" />
+<ChangelogSummary version="0.19.0" date="2026-08-30" :count="34" />
 
 ## August 2026 {#2026-08}
 
-<p class="cl-count">1 release</p>
+<p class="cl-count">2 releases</p>
+
+<Release version="0.19.0" date="2026-08-30">
+
+### Memoh 0.19.0 {#v0.19.0}
+
+Configurable bot agents and drag-and-drop uploads
+
+<h4 class="cl-cat">New</h4>
+
+- Add and manage a bot's agents on its **Agents** tab, then choose which one runs by default, in a session, or for a scheduled task.
+- Drag and drop files to upload them to the workspace file browser or into a chat.
+- Scheduled task runs now show their prompt, progress, and tool calls live while they run.
+- Tool calls made through a connector show that connector's logo.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Testing a provider connection now says it can't confirm when the provider has no model list, instead of failing or reporting an invalid API key.
+- Returning to a tab catches up on a streaming reply instantly.
+- Session titles are now based on your full first message and no longer default to a generic placeholder name.
+- Signing in to Codex now leads with OAuth and uses the same device code panel as other providers.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- On phones, the chat no longer jumps to the Desktop panel each time the bot uses the browser or computer.
+- In the desktop app, the workspace browser panel no longer pops out to your system browser.
+- Messages that arrive from chat channels now appear in the web app while the bot is still replying.
+- A turn that stalls before replying no longer hangs silently or retries endlessly, and the interruption is shown in the conversation.
+- Anthropic providers with a custom base URL now work for chat and every other request, not only for importing models.
+- Images in formats a model can't read are no longer sent to it.
+
+</Release>
 
 <Release version="0.18.0" date="2026-08-17">
 
