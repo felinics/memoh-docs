@@ -11,11 +11,23 @@ pageClass: changelog
 
 Memoh 0.1.0 以降のすべての正式リリースを新しい順に掲載しています。各エントリには使う側に関わる変更だけを載せ、コミット単位の詳細は GitHub にあります。主な新機能だけを見るには[新着情報](./whats-new.md)へ。
 
-<ChangelogSummary version="0.6.0" date="2026-03-30" :count="12" />
+<ChangelogSummary version="0.6.1" date="2026-03-31" :count="13" />
 
 ## 2026 年 3 月 {#2026-03}
 
-<p class="cl-count">9 件のリリース</p>
+<p class="cl-count">10 件のリリース</p>
+
+<Release version="0.6.1" date="2026-03-31">
+
+### Memoh 0.6.1 {#v0.6.1}
+
+返信と添付ファイル表示の改善
+
+<h4 class="cl-cat">修正</h4>
+
+- チャットチャネルと Web チャットの返信に内部タグが表示されなくなり、ページを再読み込みしても添付ファイルが表示されるようになりました。
+
+</Release>
 
 <Release version="0.6.0" date="2026-03-30" includes="0.6.0-beta.1 – 0.6.0-beta.5">
 

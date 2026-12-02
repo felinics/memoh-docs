@@ -11,11 +11,23 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.6.0" date="2026-03-30" :count="12" />
+<ChangelogSummary version="0.6.1" date="2026-03-31" :count="13" />
 
 ## 2026 年 3 月 {#2026-03}
 
-<p class="cl-count">9 个版本</p>
+<p class="cl-count">10 个版本</p>
+
+<Release version="0.6.1" date="2026-03-31">
+
+### Memoh 0.6.1 {#v0.6.1}
+
+更干净的回复与附件显示
+
+<h4 class="cl-cat">修复</h4>
+
+- 聊天渠道和网页聊天中的回复不再显示内部标签，刷新页面后附件也会正常显示。
+
+</Release>
 
 <Release version="0.6.0" date="2026-03-30" includes="0.6.0-beta.1 – 0.6.0-beta.5">
 

@@ -11,11 +11,23 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.6.0" date="2026-03-30" :count="12" />
+<ChangelogSummary version="0.6.1" date="2026-03-31" :count="13" />
 
 ## March 2026 {#2026-03}
 
-<p class="cl-count">9 releases</p>
+<p class="cl-count">10 releases</p>
+
+<Release version="0.6.1" date="2026-03-31">
+
+### Memoh 0.6.1 {#v0.6.1}
+
+Cleaner replies and attachment display
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Replies in chat channels and the web chat no longer show internal tags, and attachments still appear after you refresh the page.
+
+</Release>
 
 <Release version="0.6.0" date="2026-03-30" includes="0.6.0-beta.1 – 0.6.0-beta.5">
 
