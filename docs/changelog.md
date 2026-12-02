@@ -11,11 +11,44 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.12.0" date="2026-06-09" :count="26" />
+<ChangelogSummary version="0.13.0" date="2026-06-17" :count="27" />
 
 ## June 2026 {#2026-06}
 
-<p class="cl-count">2 releases</p>
+<p class="cl-count">3 releases</p>
+
+<Release version="0.13.0" date="2026-06-17">
+
+### Memoh 0.13.0 {#v0.13.0}
+
+Hooks, memory compaction, and Japanese
+
+<h4 class="cl-cat">New</h4>
+
+- Bot hooks run your own commands or tools at set points in a bot's work.
+- Compact a bot's long-term memory: similar memories are merged and the originals are archived.
+- The interface is now available in Japanese.
+- Choose a web fetch provider for reading web pages.
+- Thinking options in the model picker match what each model supports.
+- Subagents can run in the background, and the bot can check on and steer each one.
+- Agents over ACP show their tool calls and thinking in the chat and ask for your approval before using tools.
+- Open and edit scheduled tasks in their own tabs next to the chat.
+- Supermarket plugins can bring their own files, skills, and hooks, and run install scripts.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Bold text, links, mentions, and code from Telegram, Feishu, Discord, and Slack reach the bot with their formatting intact.
+- Channel access and connected accounts have a redesigned settings page.
+- Appearance settings add font family and size plus themes for code highlighting and Mermaid diagrams, and shortcuts get their own settings page.
+- Long chats have a scroll rail with a minimap outline for jumping around the conversation.
+- The workspace desktop gets a polished macOS-like look with a dock.
+- New Docker installs use the packaged Memoh workspace image by default, and the workspace connection is protected by strict mutual TLS.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Streaming replies no longer jitter, and code blocks and tables look right in dark mode.
+
+</Release>
 
 <Release version="0.12.0" date="2026-06-09">
 
