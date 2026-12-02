@@ -11,11 +11,40 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.13.1" date="2026-06-18" :count="28" />
+<ChangelogSummary version="0.14.0" date="2026-06-24" :count="29" />
 
 ## June 2026 {#2026-06}
 
-<p class="cl-count">4 releases</p>
+<p class="cl-count">5 releases</p>
+
+<Release version="0.14.0" date="2026-06-24">
+
+### Memoh 0.14.0 {#v0.14.0}
+
+LINE channel and video generation
+
+<h4 class="cl-cat">New</h4>
+
+- Connect a bot to LINE.
+- Add a video provider so the bot can generate videos.
+- Every workspace comes with built-in skills for creating new skills and setting up hooks.
+- **Recents** can switch between chats, scheduled tasks, and agent sessions, and the session info panel lists active subagents.
+- Files open in preview tabs that are replaced until you edit or pin them, and each session gets its own chat tab.
+- Localhost links in chat or the terminal open in the workspace browser tab.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Replies with rich formatting render natively in each chat app.
+- Very large tool outputs and workspace files are trimmed before they reach the model, so a single result can no longer overflow the context.
+- Email providers belong to each user, and new accounts get a Gmail provider set up by default.
+- Files and the editor refresh right after the bot edits them, and terminal tabs close when the shell exits.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Images are only sent to models that can see them.
+- The workspace desktop display starts, reconnects, and resizes more reliably.
+
+</Release>
 
 <Release version="0.13.1" date="2026-06-18">
 
