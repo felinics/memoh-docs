@@ -11,11 +11,35 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="1.0.1" date="2026-11-01" :count="38" />
+<ChangelogSummary version="1.0.2" date="2026-11-08" :count="39" />
 
 ## November 2026 {#2026-11}
 
-<p class="cl-count">1 release</p>
+<p class="cl-count">2 releases</p>
+
+<Release version="1.0.2" date="2026-11-08">
+
+### Memoh 1.0.2 {#v1.0.2}
+
+Smarter schedule alerts and Claude Code quota
+
+<h4 class="cl-cat">New</h4>
+
+- Scheduled tasks now alert you only when a run needs your attention, or on every run if you prefer, and can also reach you through your connected chat channels.
+- Claude Code agents sign in with your Claude account inside the workspace and show your 5-hour and weekly quota in their settings.
+- Edit a sent message right in its bubble, and on touch screens long-press a message to copy or edit it.
+- Choose whether Enter or Cmd/Ctrl+Enter sends a message in **Keyboard** settings.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Network settings show the auth key and control URL right on the card instead of hiding them under advanced options.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- The bot and its scheduled tasks now use the same time zone, so cron times no longer drift apart.
+- Runs waiting for your decision show their decision card again after a server restart.
+
+</Release>
 
 <Release version="1.0.1" date="2026-11-01" includes="1.0.0-beta.1">
 

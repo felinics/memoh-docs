@@ -11,11 +11,35 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="1.0.1" date="2026-11-01" :count="38" />
+<ChangelogSummary version="1.0.2" date="2026-11-08" :count="39" />
 
 ## 2026 年 11 月 {#2026-11}
 
-<p class="cl-count">1 个版本</p>
+<p class="cl-count">2 个版本</p>
+
+<Release version="1.0.2" date="2026-11-08">
+
+### Memoh 1.0.2 {#v1.0.2}
+
+定时任务按需提醒与 Claude Code 额度
+
+<h4 class="cl-cat">新增</h4>
+
+- 定时任务默认只在运行需要你关注时提醒，也可改为每次运行都提醒，并能通过已配置的聊天渠道联系你。
+- Claude Code Agent 在工作区内用 Claude 账号登录，并在设置页显示 5 小时与每周额度。
+- 已发送的消息可以在气泡里原位编辑，触屏上长按消息即可复制或编辑。
+- 可在 **键盘** 设置中选择用 Enter 还是 Cmd/Ctrl+Enter 发送消息。
+
+<h4 class="cl-cat">改进</h4>
+
+- 网络设置的凭据与控制面地址直接显示在卡片中，不再藏在高级选项里。
+
+<h4 class="cl-cat">修复</h4>
+
+- Bot 与其定时任务现在使用同一时区，cron 时间不再错开。
+- 服务重启后，等待你决策的运行会重新显示决策卡片。
+
+</Release>
 
 <Release version="1.0.1" date="2026-11-01" includes="1.0.0-beta.1">
 
