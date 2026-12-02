@@ -11,11 +11,31 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.3.1" date="2026-03-04" :count="6" />
+<ChangelogSummary version="0.4.0" date="2026-03-07" :count="7" />
 
 ## March 2026 {#2026-03}
 
-<p class="cl-count">3 releases</p>
+<p class="cl-count">4 releases</p>
+
+<Release version="0.4.0" date="2026-03-07">
+
+### Memoh 0.4.0 {#v0.4.0}
+
+Built-in browser and container snapshots
+
+<h4 class="cl-cat">New</h4>
+
+- Bots can browse the web with a built-in browser.
+- Roll a bot's container back to an earlier snapshot, and give snapshots names.
+- When deleting or recreating a bot's container, choose to keep, export, import, or restore its data.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- The web chat now scrolls to the bottom when new messages arrive.
+- Entering the same bind code again from the same account no longer fails.
+- The web app Docker image now builds and runs correctly.
+
+</Release>
 
 <Release version="0.3.1" date="2026-03-04">
 

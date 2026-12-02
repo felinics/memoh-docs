@@ -11,11 +11,31 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.3.1" date="2026-03-04" :count="6" />
+<ChangelogSummary version="0.4.0" date="2026-03-07" :count="7" />
 
 ## 2026 年 3 月 {#2026-03}
 
-<p class="cl-count">3 个版本</p>
+<p class="cl-count">4 个版本</p>
+
+<Release version="0.4.0" date="2026-03-07">
+
+### Memoh 0.4.0 {#v0.4.0}
+
+内置浏览器与容器快照
+
+<h4 class="cl-cat">新增</h4>
+
+- Bot 可以使用内置浏览器浏览网页。
+- 可以把 Bot 的容器回滚到之前的快照，并为快照命名。
+- 删除或重建 Bot 容器时，可以选择保留、导出、导入或恢复其数据。
+
+<h4 class="cl-cat">修复</h4>
+
+- Web 端聊天在有新消息时会自动滚动到底部。
+- 同一账号重复提交同一个绑定码不再报错。
+- Web 端 Docker 镜像现在可以正常构建和运行。
+
+</Release>
 
 <Release version="0.3.1" date="2026-03-04">
 
