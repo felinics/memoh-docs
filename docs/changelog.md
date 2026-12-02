@@ -11,11 +11,32 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.7.0" date="2026-04-16" :count="16" />
+<ChangelogSummary version="0.7.1" date="2026-04-23" :count="17" />
 
 ## April 2026 {#2026-04}
 
-<p class="cl-count">3 releases</p>
+<p class="cl-count">4 releases</p>
+
+<Release version="0.7.1" date="2026-04-23">
+
+### Memoh 0.7.1 {#v0.7.1}
+
+Slack, transcription, and live tool-call updates
+
+<h4 class="cl-cat">New</h4>
+
+- Bots can now join Slack.
+- Voice messages can be transcribed, and more speech providers are supported.
+- In chat channels, tool calls appear as a tidy status message that updates in place.
+- Scheduled tasks are created and edited in a structured form.
+- Each bot can set its own skill paths.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Stopping a reply mid-stream now works reliably, and long histories no longer bloat the context.
+- Browser automation no longer fails when switching between pages.
+
+</Release>
 
 <Release version="0.7.0" date="2026-04-16" includes="0.7.0-beta.1 – 0.7.0-beta.4">
 

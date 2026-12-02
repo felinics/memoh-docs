@@ -11,11 +11,32 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.7.0" date="2026-04-16" :count="16" />
+<ChangelogSummary version="0.7.1" date="2026-04-23" :count="17" />
 
 ## 2026 年 4 月 {#2026-04}
 
-<p class="cl-count">3 个版本</p>
+<p class="cl-count">4 个版本</p>
+
+<Release version="0.7.1" date="2026-04-23">
+
+### Memoh 0.7.1 {#v0.7.1}
+
+Slack、语音转写与实时工具调用展示
+
+<h4 class="cl-cat">新增</h4>
+
+- Bot 现在可以接入 Slack。
+- 语音消息可以转写成文字，并支持更多语音提供方。
+- 在聊天渠道中，工具调用会以结构化的状态消息呈现，并在原消息上实时更新。
+- 定时任务改为通过结构化表单创建和编辑。
+- 每个 Bot 可以设置自己的技能路径。
+
+<h4 class="cl-cat">修复</h4>
+
+- 在流式输出中途停止回复现在更可靠，较长的历史记录也不会再撑爆上下文。
+- 浏览器自动化在切换页面时不再失败。
+
+</Release>
 
 <Release version="0.7.0" date="2026-04-16" includes="0.7.0-beta.1 – 0.7.0-beta.4">
 
