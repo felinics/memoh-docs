@@ -11,7 +11,28 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.6.1" date="2026-03-31" :count="13" />
+<ChangelogSummary version="0.6.2" date="2026-04-01" :count="14" />
+
+## April 2026 {#2026-04}
+
+<p class="cl-count">1 release</p>
+
+<Release version="0.6.2" date="2026-04-01">
+
+### Memoh 0.6.2 {#v0.6.2}
+
+Paged workspace listings and chat fixes
+
+<h4 class="cl-cat">Improved</h4>
+
+- When the bot lists a large folder in its workspace, results are paged and collapsed so it can work through big directories.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Refreshing a chat after tool calls no longer duplicates the bot's reply.
+- The code editor theme no longer clashes with code blocks in chat.
+
+</Release>
 
 ## March 2026 {#2026-03}
 

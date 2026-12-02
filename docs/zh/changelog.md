@@ -11,7 +11,28 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.6.1" date="2026-03-31" :count="13" />
+<ChangelogSummary version="0.6.2" date="2026-04-01" :count="14" />
+
+## 2026 年 4 月 {#2026-04}
+
+<p class="cl-count">1 个版本</p>
+
+<Release version="0.6.2" date="2026-04-01">
+
+### Memoh 0.6.2 {#v0.6.2}
+
+工作区列表分页与聊天修复
+
+<h4 class="cl-cat">改进</h4>
+
+- Bot 列出工作区中的大文件夹时，结果会分页并智能折叠，处理大目录更从容。
+
+<h4 class="cl-cat">修复</h4>
+
+- 包含工具调用的聊天在刷新后不再出现重复的 Bot 回复。
+- 代码编辑器的主题不再与聊天中的代码块冲突。
+
+</Release>
 
 ## 2026 年 3 月 {#2026-03}
 
