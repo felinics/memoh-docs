@@ -11,11 +11,33 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.9.0" date="2026-05-16" :count="21" />
+<ChangelogSummary version="0.9.1" date="2026-05-20" :count="22" />
 
 ## May 2026 {#2026-05}
 
-<p class="cl-count">1 release</p>
+<p class="cl-count">2 releases</p>
+
+<Release version="0.9.1" date="2026-05-20">
+
+### Memoh 0.9.1 {#v0.9.1}
+
+Session renaming and better file uploads
+
+<h4 class="cl-cat">New</h4>
+
+- Rename a session from its menu in the web app.
+
+<h4 class="cl-cat">Improved</h4>
+
+- The file manager handles uploads and archives better.
+- Self-hosters can point the bundled nginx at a custom upstream.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- After creating a bot, the app waits until its workspace is ready before opening it.
+- Bot overview pagination lays out correctly and shows a loading placeholder.
+
+</Release>
 
 <Release version="0.9.0" date="2026-05-16" includes="0.9.0-beta.1 – 0.9.0-beta.5">
 

@@ -11,11 +11,33 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.9.0" date="2026-05-16" :count="21" />
+<ChangelogSummary version="0.9.1" date="2026-05-20" :count="22" />
 
 ## 2026 年 5 月 {#2026-05}
 
-<p class="cl-count">1 个版本</p>
+<p class="cl-count">2 个版本</p>
+
+<Release version="0.9.1" date="2026-05-20">
+
+### Memoh 0.9.1 {#v0.9.1}
+
+会话重命名与更好用的文件上传
+
+<h4 class="cl-cat">新增</h4>
+
+- 在网页端可以通过会话菜单重命名会话。
+
+<h4 class="cl-cat">改进</h4>
+
+- 文件管理器的上传和压缩包处理更好用了。
+- 自部署时可以为内置的 nginx 配置自定义上游地址。
+
+<h4 class="cl-cat">修复</h4>
+
+- 创建 Bot 后会等工作区准备好再跳转。
+- Bot 概览的分页布局恢复正常，加载时也会显示占位骨架。
+
+</Release>
 
 <Release version="0.9.0" date="2026-05-16" includes="0.9.0-beta.1 – 0.9.0-beta.5">
 
