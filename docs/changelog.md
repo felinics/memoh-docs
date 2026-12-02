@@ -11,7 +11,47 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.20.0" date="2026-09-15" :count="35" />
+<ChangelogSummary version="0.21.0" date="2026-10-05" :count="36" />
+
+## October 2026 {#2026-10}
+
+<p class="cl-count">1 release</p>
+
+<Release version="0.21.0" date="2026-10-05">
+
+### Memoh 0.21.0 {#v0.21.0}
+
+Bots install their own Apps, sessions survive restarts
+
+<h4 class="cl-cat">New</h4>
+
+- The bot can add MCP connections and find and install Supermarket Apps on its own while working on a task.
+- OpenCode Go is available as a model provider, you can declare a model's supported reasoning efforts when adding it, and memory can use its own model.
+- Scheduled tasks have a maximum run time, 60 minutes by default and adjustable from 5 minutes to 24 hours.
+- Codex Agents signed in with ChatGPT show your remaining Codex quota and when it resets.
+- QQ direct messages now stream replies as they are written.
+- Links in replies open in the right place: workspace files in Files, local servers in the workspace browser, and websites in your browser with their site icon.
+- Self-hosters can turn on OpenTelemetry tracing and metrics, which are off by default.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Sessions interrupted by a server shutdown pick up where they left off once the server is back.
+- On the desktop app, turning on your local computer lets you choose which bots may use it, and turning it off now pauses access instead of removing it.
+- Remote computers can connect as a background service, offline ones can be reconnected with their existing access, and you can browse their folders when creating a Folder.
+- The WeChat channel works for its owner without access control setup, and the owner can run commands without `/link`.
+- Codex, Claude Code, and other external Agents now save memories themselves instead of triggering extra model calls.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Agents you install from the workspace terminal are now found in chat.
+- The browser terminal no longer closes after 5 minutes.
+- Switching back to the window no longer clears unsaved changes in settings forms.
+
+<h4 class="cl-cat">Removed</h4>
+
+- Built-in bot email support has been removed.
+
+</Release>
 
 ## September 2026 {#2026-09}
 
