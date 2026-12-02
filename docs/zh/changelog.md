@@ -11,11 +11,31 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.1.0" date="2026-02-23" :count="1" />
+<ChangelogSummary version="0.1.1" date="2026-02-24" :count="2" />
 
 ## 2026 年 2 月 {#2026-02}
 
-<p class="cl-count">1 个版本</p>
+<p class="cl-count">2 个版本</p>
+
+<Release version="0.1.1" date="2026-02-24">
+
+### Memoh 0.1.1 {#v0.1.1}
+
+保持登录与预构建二进制包
+
+<h4 class="cl-cat">新增</h4>
+
+- 发布版本现在提供内置 Web 端的预构建二进制包。
+
+<h4 class="cl-cat">改进</h4>
+
+- Web 端会自动刷新登录状态，不再频繁要求重新登录。
+
+<h4 class="cl-cat">修复</h4>
+
+- MCP 工具列表现在可以正常加载。
+
+</Release>
 
 <Release version="0.1.0" date="2026-02-23" includes="0.1.0-beta.1 – 0.1.0-beta.7">
 

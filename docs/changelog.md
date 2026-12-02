@@ -11,11 +11,31 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.1.0" date="2026-02-23" :count="1" />
+<ChangelogSummary version="0.1.1" date="2026-02-24" :count="2" />
 
 ## February 2026 {#2026-02}
 
-<p class="cl-count">1 release</p>
+<p class="cl-count">2 releases</p>
+
+<Release version="0.1.1" date="2026-02-24">
+
+### Memoh 0.1.1 {#v0.1.1}
+
+Stay signed in and prebuilt binaries
+
+<h4 class="cl-cat">New</h4>
+
+- Releases now include prebuilt binaries with the web app built in.
+
+<h4 class="cl-cat">Improved</h4>
+
+- The web app refreshes your session automatically, so you stay signed in.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- MCP tool lists now load correctly.
+
+</Release>
 
 <Release version="0.1.0" date="2026-02-23" includes="0.1.0-beta.1 – 0.1.0-beta.7">
 
