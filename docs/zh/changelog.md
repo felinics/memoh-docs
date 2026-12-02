@@ -11,11 +11,41 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.2.0" date="2026-03-01" :count="4" />
+<ChangelogSummary version="0.3.0" date="2026-03-04" :count="5" />
 
 ## 2026 年 3 月 {#2026-03}
 
-<p class="cl-count">1 个版本</p>
+<p class="cl-count">2 个版本</p>
+
+<Release version="0.3.0" date="2026-03-04">
+
+### Memoh 0.3.0 {#v0.3.0}
+
+MCP OAuth 与循环检测
+
+<h4 class="cl-cat">新增</h4>
+
+- 支持连接需要 OAuth 登录的 MCP 服务器。
+- 新增循环检测：Bot 反复输出相同内容或重复调用同一工具时会收到提醒，持续循环则会停止运行。
+- Bot 可以查看工作区中的图片。
+- 支持批量导入模型，无需逐个添加，并可通过搜索快速找到模型。
+- 可以单独测试每个模型，并直接看到其状态和延迟。
+- 聊天消息显示时间，悬停可查看完整日期和时间。
+- Web 端聊天中，内置工具调用会以易读的卡片展示。
+
+<h4 class="cl-cat">改进</h4>
+
+- Telegram 私聊的流式回复更流畅，Bot 能知道消息是回复谁、转发自谁，并支持为反向代理设置自定义 API 地址。
+- Bot 容器中的文件访问和命令执行更加可靠，自部署用户需要更新 MCP 容器镜像。
+
+<h4 class="cl-cat">修复</h4>
+
+- 过长的流式回复现在会拆分成多条消息发送，不再在渠道中发送失败。
+- 使用 OpenAI Chat Completions 接口的模型现在也能正常思考。
+- Bot 容器重启后仍能保持网络连接。
+- 生成绑定码时现在可以选择 Discord，并修复了 Web 端多处布局问题。
+
+</Release>
 
 <Release version="0.2.0" date="2026-03-01" includes="0.2.0-beta.1">
 

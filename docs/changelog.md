@@ -11,11 +11,41 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.2.0" date="2026-03-01" :count="4" />
+<ChangelogSummary version="0.3.0" date="2026-03-04" :count="5" />
 
 ## March 2026 {#2026-03}
 
-<p class="cl-count">1 release</p>
+<p class="cl-count">2 releases</p>
+
+<Release version="0.3.0" date="2026-03-04">
+
+### Memoh 0.3.0 {#v0.3.0}
+
+MCP OAuth and loop detection
+
+<h4 class="cl-cat">New</h4>
+
+- Connect MCP servers that require OAuth sign-in.
+- Loop detection warns a bot that keeps repeating itself or the same tool call, and stops the run if it continues.
+- Bots can open and look at images in their workspace.
+- Import models in bulk instead of adding them one by one, and find them quickly with model search.
+- Test each model individually and see its status and latency at a glance.
+- Chat messages show timestamps, with the full date and time on hover.
+- Built-in tool calls are shown as readable cards in the web chat.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Telegram streams replies in private chats more smoothly, tells the bot which message is being replied to or forwarded, and supports a custom API base URL for reverse proxies.
+- File access and commands in bot containers are more reliable, and self-hosters need to update the MCP container image.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Long streamed replies are now split into multiple messages instead of failing on channels.
+- Thinking now works with OpenAI Chat Completions models.
+- Bot containers keep their network access after a restart.
+- Discord can now be chosen when generating a bind code, and several layout issues in the web app are resolved.
+
+</Release>
 
 <Release version="0.2.0" date="2026-03-01" includes="0.2.0-beta.1">
 
