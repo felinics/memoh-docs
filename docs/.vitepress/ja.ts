@@ -4,6 +4,7 @@ const references = [
     items: [
       { text: '総覧', link: '/ja/guides/' },
       { text: '新着情報', link: '/ja/whats-new.md' },
+      { text: '変更履歴', link: '/ja/changelog.md' },
     ],
   },
   {
@@ -72,4 +73,5 @@ export const ja = {
   '/ja/integrations/': references,
   '/ja/self-hosted/': references,
   '/ja/whats-new': references,
+  '/ja/changelog': references,
 }

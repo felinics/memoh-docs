@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # What's new
 
-A digest of Memoh features that can change how you work. For every versioned change and bug fix, see the [release notes on GitHub](https://github.com/felinics/Memoh/releases).
+A digest of Memoh features that can change how you work. For every versioned change and bug fix, see the [Changelog](./changelog.md).
 
 ## October 19, 2026 {#2026-10-19}
 

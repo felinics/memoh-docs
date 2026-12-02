@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # 最新动态
 
-Memoh 新功能速览，只收录会改变你使用方式的更新。每个版本的完整改动和 Bug 修复，见 [GitHub 上的更新日志](https://github.com/felinics/Memoh/releases)。
+Memoh 新功能速览，只收录会改变你使用方式的更新。每个版本的完整改动和 Bug 修复，见[更新日志](./changelog.md)。
 
 ## 2026 年 10 月 19 日 {#2026-10-19}
 

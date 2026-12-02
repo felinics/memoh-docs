@@ -4,6 +4,7 @@ const references = [
     items: [
       { text: '总览', link: '/zh/guides/' },
       { text: '最新动态', link: '/zh/whats-new.md' },
+      { text: '更新日志', link: '/zh/changelog.md' },
     ],
   },
   {
@@ -72,4 +73,5 @@ export const zh = {
   '/zh/integrations/': references,
   '/zh/self-hosted/': references,
   '/zh/whats-new': references,
+  '/zh/changelog': references,
 }

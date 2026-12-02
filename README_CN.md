@@ -26,7 +26,8 @@
 - **集成**：渠道和提供方，包括消息平台、LLM、记忆提供方、TTS 和网页搜索。
 - **自托管**：Desktop、Server Deploy、workspace backend、Kata 和 SQLite 等开源部署文档。
 - 英文、中文、日文和俄文文档，分别位于 `docs/`、`docs/zh/`、`docs/ja/` 和 `docs/ru/`。
-- 最新动态，位于 `docs/whats-new.md`：精选的版本更新速览。按版本的完整更新日志见 [GitHub Releases](https://github.com/felinics/Memoh/releases)。
+- 最新动态，位于 `docs/whats-new.md`：精选的版本更新速览。
+- 更新日志，位于 `docs/changelog.md`：自 0.1.0 起每个正式版本的改动，一个版本一条，链接到对应的 [GitHub Release](https://github.com/felinics/Memoh/releases)。
 - 截图、logo 等静态资源，位于 `docs/public/`。
 - VitePress 配置，位于 `docs/.vitepress/`。
 
@@ -102,6 +103,7 @@ pnpm preview
 │   ├── zh/                # 中文文档和重定向页面
 │   ├── ja/                # 日文文档和重定向页面
 │   ├── ru/                # 俄文文档和重定向页面
+│   ├── changelog.md       # 按版本的更新日志
 │   ├── whats-new.md       # 版本更新速览
 │   └── *.md               # 入口和兼容页面
 ├── package.json
@@ -109,6 +111,10 @@ pnpm preview
 ```
 
 ## 更新日志
+
+### 2026-12
+
+- **更新日志页面**：各语言新增从 0.1.0 到最新版的每个正式版本，顶栏可直达。每个版本一条，带一句话概括和 新增 / 改进 / 修复 列表，按月分组，链接到对应的 GitHub Release。最新动态改为指向这里。
 
 ### 2026-10
 
