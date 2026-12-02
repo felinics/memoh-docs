@@ -11,11 +11,43 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.5.0" date="2026-03-16" :count="11" />
+<ChangelogSummary version="0.6.0" date="2026-03-30" :count="12" />
 
 ## March 2026 {#2026-03}
 
-<p class="cl-count">8 releases</p>
+<p class="cl-count">9 releases</p>
+
+<Release version="0.6.0" date="2026-03-30" includes="0.6.0-beta.1 – 0.6.0-beta.5">
+
+### Memoh 0.6.0 {#v0.6.0}
+
+New web UI, desktop app, and WeChat
+
+<h4 class="cl-cat">New</h4>
+
+- A completely redesigned web UI, with a resizable session sidebar and a file manager panel beside the chat.
+- Memoh is now available as a desktop app.
+- Bots can now join WeChat by scanning a QR code, and early Matrix support has arrived.
+- Context compaction automatically summarizes older messages in long sessions, and a ratio setting controls how much gets compacted.
+- Pick a different model and reasoning effort for an individual message.
+- OpenAI Codex can be used as a model provider, along with 15 new provider presets.
+- Scheduled tasks follow a timezone, and each bot can have its own timezone, picked from a searchable list.
+- Access control has been redesigned, so rules can be scoped to specific conversations.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Model cards show capability icons and the context window size.
+- The chat input handles IME composition properly and makes sending and uploading files easier.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Images now reach vision models correctly, including Anthropic models.
+- Each session now streams on its own, so switching sessions no longer mixes up replies in progress.
+- Downloading files from chat no longer fails with an authorization error.
+- The web terminal now supports line editing and command history.
+- Self-hosted installs now include provider presets in the Docker image, and the install script keeps only the files needed to run.
+
+</Release>
 
 <Release version="0.5.0" date="2026-03-16" includes="0.5.0-beta.1">
 
