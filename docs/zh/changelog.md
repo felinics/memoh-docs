@@ -11,7 +11,36 @@ pageClass: changelog
 
 自 0.1.0 起 Memoh 的每个正式版本，最新的在最上面。每条只写对你有影响的变化，提交级别的明细在 GitHub 上。只看亮点，见[最新动态](./whats-new.md)。
 
-<ChangelogSummary version="0.10.0" date="2026-05-31" :count="24" />
+<ChangelogSummary version="0.11.0" date="2026-06-03" :count="25" />
+
+## 2026 年 6 月 {#2026-06}
+
+<p class="cl-count">1 个版本</p>
+
+<Release version="0.11.0" date="2026-06-03">
+
+### Memoh 0.11.0 {#v0.11.0}
+
+Claude Code Agent 与 Bot 主动提问
+
+<h4 class="cl-cat">新增</h4>
+
+- Claude Code 可以通过 ACP 作为 Bot 的 Agent 运行。
+- Bot 可以暂停下来向你提问，等你回答后再继续。
+- 可以在 Bot 的 **Access** 页为工作区成员授予权限。
+- 网页端新增浏览器标签页，可以查看 Bot 工作区里的浏览器。
+- 支持 MiniMax 对话模型。
+
+<h4 class="cl-cat">改进</h4>
+
+- 斜杠命令全面改版：Telegram 支持交互按钮，回复跟随你的语言，不支持按钮的平台也能用文本完成同样的操作。
+
+<h4 class="cl-cat">修复</h4>
+
+- 渠道有新消息时会话列表会及时刷新，微信也能重新正常发送文件。
+- 从服务商导入模型更可靠，聊天里的 Markdown 样式也恢复正常。
+
+</Release>
 
 ## 2026 年 5 月 {#2026-05}
 

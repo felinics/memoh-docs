@@ -11,7 +11,36 @@ pageClass: changelog
 
 Every stable Memoh release since 0.1.0, newest first. Each entry lists what changed for you; commit-level notes are on GitHub. For the highlights only, see [What's new](./whats-new.md).
 
-<ChangelogSummary version="0.10.0" date="2026-05-31" :count="24" />
+<ChangelogSummary version="0.11.0" date="2026-06-03" :count="25" />
+
+## June 2026 {#2026-06}
+
+<p class="cl-count">1 release</p>
+
+<Release version="0.11.0" date="2026-06-03">
+
+### Memoh 0.11.0 {#v0.11.0}
+
+Claude Code agent and bot questions
+
+<h4 class="cl-cat">New</h4>
+
+- Claude Code can run as an agent for your bot over ACP.
+- The bot can stop to ask you a question and continue once you answer.
+- Grant workspace members access to a bot from its **Access** page.
+- A browser tab in the web app shows the bot's workspace browser.
+- MiniMax chat models are supported.
+
+<h4 class="cl-cat">Improved</h4>
+
+- Slash commands are reworked: Telegram gets interactive buttons, replies follow your language, and platforms without buttons get the same options as text.
+
+<h4 class="cl-cat">Fixed</h4>
+
+- Sessions refresh when new messages arrive from chat channels, and WeChat delivers files again.
+- Model import from providers is more reliable, and Markdown in chat is styled correctly again.
+
+</Release>
 
 ## May 2026 {#2026-05}
 
