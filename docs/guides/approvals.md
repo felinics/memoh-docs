@@ -39,7 +39,7 @@ Actions that stay inside the bot's own workspace (drafting, organizing, reading)
 
 When a bot working in its visible desktop hits a login wall or a CAPTCHA, you take over the screen and type the password, passkey, or one-time code yourself, then hand control back. The credential goes from your keyboard into the site — you never have to tell it to the bot.
 
-The browser session stays in that workspace afterwards, so later tasks remain signed in without repeating the takeover. See [Browser / Computer Use](./browser-computer-use.md) and [Quick Start](./quick-start.md#step-5-let-it-use-the-workspace-and-browser).
+The browser session stays in that workspace afterwards, so later tasks remain signed in without repeating the takeover. See [Browser / Computer Use](./browser-computer-use.md) and [Quick Start](./quick-start.md#step-5).
 
 ## An honest boundary note
 

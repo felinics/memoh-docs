@@ -4,8 +4,6 @@ The Supermarket is Memoh's built-in App catalog. An **App** here is a packaged u
 
 Open **Supermarket** from the client sidebar: Apps are laid out by category, searchable, and filterable by tag. An App's detail page shows its description, component makeup (how many Skills, dependencies, and connectors), author, version, source registry, and links.
 
----
-
 ## Install an App
 
 1. Pick an App in the **Supermarket** and open its detail page.
@@ -14,8 +12,6 @@ Open **Supermarket** from the client sidebar: Apps are laid out by category, sea
 4. Confirm the installation.
 
 Installing and updating needs the bot's workspace running: Skills are written into the workspace, dependencies are installed into it, and connectors are bound. Installation shows progress; an interrupted install can be **resumed** or **restored**.
-
----
 
 ## After installing: the bot's Apps tab
 
@@ -29,13 +25,9 @@ The **Apps** tab on the bot detail page lists installed Apps with per-component 
 
 Common actions: **Check for updates**, **Update**, **Remove**. When some components failed or still need authorization, the App is flagged as needing attention — open its component list to finish setup.
 
----
-
 ## Where the catalog comes from
 
 Supermarket content is served from an upstream registry, `supermarket.memoh.ai` by default. Self-hosted instances can point `supermarket.base_url` at another trusted catalog; see the configuration reference in [Server Deploy](../self-hosted/docker.md).
-
----
 
 ## Contributing
 

@@ -1,4 +1,4 @@
-# 工作区后端（Workspace backend）
+# Workspace 后端
 
 每个 Memoh Bot 都在一个 workspace 里工作。workspace 可以是隔离容器，也可以是在 Desktop/local 场景下明确受信任的本机目录。Backend 决定 workspace 跑在哪里，以及隔离、网络、快照和 display 能力是否可用。
 
@@ -112,11 +112,11 @@ Overlay provider 在 Bot 界面里配置，不在全局 TOML 里配。全局 bac
 
 ## CDI 设备（GPU 透传）
 
-要把宿主机设备通过 **CDI**（最常见是 GPU）透进容器型 workspace，在该 Bot 的 **工作区** → **Advanced** 里配置。一般只有确实要在工作区里跑 CUDA/ROCm 等才要动。
+要把宿主机设备通过 **CDI**（最常见是 GPU）透进容器型 workspace，在该 Bot 的 **workspace** → **Advanced** 里配置。一般只有确实要在 workspace 里跑 CUDA/ROCm 等才要动。
 
 ### 配法
 
-1. 打开 **工作区** 标签页；没有容器先 **创建**。
+1. 打开 **workspace** 标签页；没有容器先 **创建**。
 2. 展开 **Advanced**，开 **GPU**，在 **CDI devices** 里写设备名，每行一个或逗号分隔：
    - `nvidia.com/gpu=0`、`nvidia.com/gpu=all`
    - `amd.com/gpu=0`、`amd.com/gpu=all`
@@ -135,5 +135,5 @@ Overlay provider 在 Bot 界面里配置，不在全局 TOML 里配。全局 bac
 
 - CDI 在**创建**时生效：改配置后通常要**重建**容器，只停再起**不会**换已挂设备。
 - 镜像里仍要装对的用户态库和工具，才能真正跑 CUDA/ROCm 软件。
-- 建好后 **工作区** 标签页会显示当前挂上的设备，便于核对。
+- 建好后 **workspace** 标签页会显示当前挂上的设备，便于核对。
 - 后端支持情况见上表——只有 `containerd` 支持 CDI。

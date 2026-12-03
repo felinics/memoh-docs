@@ -40,7 +40,7 @@ const references = [
       { text: 'Agents / ACP', link: '/zh/guides/acp.md' },
       { text: '审批与信任', link: '/zh/guides/approvals.md' },
       { text: '访问控制', link: '/zh/guides/access.md' },
-      { text: '工作区', link: '/zh/guides/container.md' },
+      { text: 'Workspace', link: '/zh/guides/container.md' },
       { text: 'Browser / Computer Use', link: '/zh/guides/browser-computer-use.md' },
       { text: '技能', link: '/zh/guides/skills.md' },
       { text: '应用市场', link: '/zh/guides/supermarket.md' },
