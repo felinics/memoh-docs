@@ -7,8 +7,6 @@ Bot 靠 `generate_video` 工具生成视频。要用上它，两步缺一不可�
 
 没选视频模型的 Bot 根本不会拿到 `generate_video` 这个工具。
 
----
-
 ## 支持的提供方
 
 | 提供方 | Client Type | 默认 Base URL |
@@ -27,8 +25,6 @@ Bot 靠 `generate_video` 工具生成视频。要用上它，两步缺一不可�
 
 OpenRouter 支持 **Import Models** 在线拉模型列表；ModelArk 和火山引擎没有在线列表，模型来自模板或手动添加。
 
----
-
 ## 配置步骤
 
 1. 打开 **设置 → 集成 → Video**。
@@ -36,8 +32,6 @@ OpenRouter 支持 **Import Models** 在线拉模型列表；ModelArk 和火山�
 3. 填 API Key，非默认接入点才需要改 Base URL，保存。
 4. 看 **Video Models** 区：列表空的话从提供方导入或手动加一个。
 5. 去 Bot **设置 → 多媒体**，选上**视频生成模型**。
-
----
 
 ## Bot 怎么用
 
@@ -49,8 +43,6 @@ OpenRouter 支持 **Import Models** 在线拉模型列表；ModelArk 和火山�
 - 视频**不会自动发出去**——Bot 以消息附件形式交付，你也可以去 workspace 的 **Files** tab 拿。
 
 生成完成时如果 workspace 不可达，任务照样算完成，会带 warning 和提供方的输出 URL，只是没存盘。
-
----
 
 ## 相关页面
 

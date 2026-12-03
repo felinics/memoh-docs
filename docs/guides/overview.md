@@ -4,7 +4,7 @@ Memoh gives every bot its own cloud computer: a workspace with a real filesystem
 
 You work with a bot by messaging it — in the Memoh app, or on Telegram, Slack, Discord, Feishu, DingTalk, WeCom, WeChat, QQ, and LINE. Every entry point reaches the same bot and the same memory.
 
-Getting in takes a download and a Memoh Cloud sign-in. Hosted models (DeepSeek, Kimi, GPT, Claude, and more) are ready to use; to run your own keys or model service, see [BYOK](./quick-start.md#bring-your-own-key-byok).
+Getting in takes a download and a Memoh Cloud sign-in. Hosted models (DeepSeek, Kimi, GPT, Claude, and more) are ready to use; to run your own keys or model service, see [BYOK](./quick-start.md#byok).
 
 ## What makes Memoh different
 
@@ -42,7 +42,7 @@ In that bot's isolated container workspace (`/data`), kept across sessions and b
 
 **Can I use my own models?**
 
-Yes. Add your own API keys under Providers (see [BYOK](./quick-start.md#bring-your-own-key-byok)); for coding agents, sign in with your own Claude Code or Codex subscription on the bot's **Agent** tab.
+Yes. Add your own API keys under Providers (see [BYOK](./quick-start.md#byok)); for coding agents, sign in with your own Claude Code or Codex subscription on the bot's **Agent** tab.
 
 **Where do plan and billing questions go?**
 
