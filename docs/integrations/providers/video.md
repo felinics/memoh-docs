@@ -40,7 +40,7 @@ Ask the bot for a video in plain language. Under the hood:
 - `generate_video` starts a **background task** and returns immediately with a task ID; generation usually takes minutes, and the bot checks progress with its background-task tools.
 - The tool accepts a text `prompt` plus optional `duration_seconds`, `resolution` (such as `720p`/`1080p`), `aspect_ratio` (such as `16:9`, `9:16`, `1:1`), provider-specific `size`, and `generate_audio`.
 - The finished video is downloaded into the bot workspace under `/data/generated-videos/<task_id>.mp4` (`.webm`/`.mov` depending on the provider output).
-- The video is **not sent anywhere automatically** — the bot delivers it as a message attachment, and you can also grab it from the workspace **Files** tab.
+- The video is **not sent anywhere automatically**. The bot delivers it as a message attachment, and you can also grab it from the workspace **Files** tab.
 
 If the workspace is unreachable when generation finishes, the task still completes with a warning and the provider's output URL, but nothing is saved to disk.
 

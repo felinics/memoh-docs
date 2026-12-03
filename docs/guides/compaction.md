@@ -6,7 +6,7 @@ This page is about **session context**, not long-term memory storage. If you wan
 
 ## Compaction Is On By Default
 
-New bots ship with automatic context compaction **enabled and zero-config**. You do not need to pick a threshold, a ratio, or a summarization model — Memoh sizes everything relative to the chat model's `context_window`:
+New bots ship with automatic context compaction **enabled and zero-config**. You do not need to pick a threshold, a ratio, or a summarization model. Memoh sizes everything relative to the chat model's `context_window`:
 
 - When the compactable session history passes about **50%** of the model's context window, Memoh compacts in the **background** after the turn.
 - If a session grows past about **75%** before the background pass catches up, Memoh compacts **synchronously** before sending the next turn.
@@ -24,12 +24,12 @@ The bot's compaction settings still exist for tuning and overrides:
 |-------|-------------|
 | **Compaction Enabled** | On by default. Turn off to disable automatic compaction for this bot. |
 | **Compaction Threshold** | Input-token threshold. `0` (the default) means the automatic model-relative policy above. A value **greater than 0** switches to the legacy absolute-threshold mode. |
-| **Compaction Ratio** | How aggressively to reduce the session. Only used in legacy mode — the field is hidden while the threshold is `0`. |
+| **Compaction Ratio** | How aggressively to reduce the session. Only used in legacy mode; the field is hidden while the threshold is `0`. |
 | **Compaction Model** | Optional dedicated summarization model. Defaults to the chat model; you can clear an override back to **Use chat model (default)**. |
 
 ### Choosing A Compaction Model
 
-Any enabled chat model can summarize, with one restriction: the provider must respect output-token limits. **OpenAI Codex models cannot be used as the summarizer** — the model dropdown filters them out.
+Any enabled chat model can summarize, with one restriction: the provider must respect output-token limits. **OpenAI Codex models cannot be used as the summarizer**, and the model dropdown filters them out.
 
 This matters when a bot's main chat model is a Codex model: automatic compaction quietly stands down because there is nothing valid to inherit. Assign an explicit Compaction Model in that case.
 
@@ -65,7 +65,7 @@ Manual compaction compacts as much of the session as possible (rather than stopp
 
 The summarizer works on typed conversation records, which keeps the summary faithful:
 
-- Tool calls and their results are never split apart — a tool exchange either stays in the raw history or is summarized as a whole.
+- Tool calls and their results are never split apart: a tool exchange either stays in the raw history or is summarized as a whole.
 - Media are summarized as `[image]` / `[file]` markers rather than raw data.
 - Summaries that come back empty, truncated, or not actually smaller than the original are rejected instead of being stored.
 - In sessions that run on multiple workspaces, the summary keeps track of which workspace each part of the conversation happened on.
@@ -78,11 +78,11 @@ The **Compaction** tab in the bot detail page provides an audit trail for contex
 
 Typical fields include:
 
-- **Status** — whether the compaction finished successfully or failed
-- **Summary** — the compacted summary text or a summary preview
-- **Message Count** — how many messages were involved
-- **Started / Completed Time** — when the run happened
-- **Model / Usage** — metadata about the model and token usage when available
+- **Status**: whether the compaction finished successfully or failed
+- **Summary**: the compacted summary text or a summary preview
+- **Message Count**: how many messages were involved
+- **Started / Completed Time**: when the run happened
+- **Model / Usage**: metadata about the model and token usage when available
 
 The log list is useful when you want to verify that automatic compaction is actually running or diagnose a failure.
 

@@ -50,7 +50,7 @@ Workspace access is for registered Memoh users. It is separate from IM chat acce
 
 Channel Members is the IM-side access surface.
 
-Each row represents a **channel identity** — one Telegram user or Discord member — or a **group** (see below). Members are added from the inline picker in the card header; identity and group candidates appear in the same dropdown, grouped by section. A row can have two independent permissions:
+Each row represents a **channel identity** (one Telegram user or Discord member) or a **group** (see below). Members are added from the inline picker in the card header; identity and group candidates appear in the same dropdown, grouped by section. A row can have two independent permissions:
 
 | Permission | Meaning |
 |------------|---------|
@@ -83,9 +83,9 @@ Manage is used by IM commands. It lets a channel identity act as a bot manager f
 
 Besides individual identities, you can add an entire **group chat** as a member row. Group candidates come from conversations the bot has observed on its channels, and rows carry a "Group" badge.
 
-- A group row's **Chat** checkbox means "everyone in this group" — in Whitelist Mode it allows the whole group to trigger the bot, in Blacklist Mode it blocks the whole group.
+- A group row's **Chat** checkbox means "everyone in this group": in Whitelist Mode it allows the whole group to trigger the bot, in Blacklist Mode it blocks the whole group.
 - **Manage is not available for groups.** Managers are always individual channel identities.
-- Rules that combine both — "this person, in this group" — are still possible through the advanced ACL rules.
+- Rules that combine both ("this person, in this group") are still possible through the advanced ACL rules.
 
 ### Platform Members
 

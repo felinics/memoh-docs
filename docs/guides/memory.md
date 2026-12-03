@@ -46,8 +46,8 @@ This operation is provider-level memory maintenance. It is useful when you want 
 
 Parameters:
 
-- **Ratio** — Compression ratio such as `0.8`, `0.5`, or `0.3`. Lower values make compaction more aggressive.
-- **Decay Days** — Optionally restrict compaction to older memories only.
+- **Ratio**: Compression ratio such as `0.8`, `0.5`, or `0.3`. Lower values make compaction more aggressive.
+- **Decay Days**: Optionally restrict compaction to older memories only.
 
 This is different from [Context Compaction](./compaction.md), which compresses the active prompt for one session rather than rewriting stored memories.
 
@@ -65,8 +65,8 @@ Click **Rebuild** in the Memory tab to start the process. You can monitor the re
 
 The Memory tab shows the current **status** of the memory provider for this bot:
 
-- **Connected** — The memory backend is reachable and operational.
-- **Error** — There is an issue with the memory provider configuration or connectivity.
+- **Connected**: The memory backend is reachable and operational.
+- **Error**: There is an issue with the memory provider configuration or connectivity.
 
 Use the status indicator to quickly verify that the memory system is working before troubleshooting other issues.
 
@@ -74,8 +74,8 @@ Use the status indicator to quickly verify that the memory system is working bef
 
 The Memory tab displays storage usage information:
 
-- **Total Memories** — The number of memory entries stored for this bot.
-- **Index Status** — Whether the vector index is up-to-date.
+- **Total Memories**: The number of memory entries stored for this bot.
+- **Index Status**: Whether the vector index is up-to-date.
 
 ## Memory vs Session Context
 
@@ -94,5 +94,5 @@ If you are trying to shorten the currently active conversation history, use **Co
 
 - The bot automatically searches and retrieves memories during chat.
 - The assigned **Memory Provider** controls the memory backend used by the bot.
-- Provider-specific settings (such as embedding model or API keys) are configured in the provider itself — see [Memory Providers](../integrations/providers/memory/builtin.md).
+- Provider-specific settings (such as embedding model or API keys) are configured in the provider itself. See [Memory Providers](../integrations/providers/memory/builtin.md).
 - Memories provide the long-term knowledge that makes each bot unique to its owner.

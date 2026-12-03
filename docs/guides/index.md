@@ -8,7 +8,7 @@ Start here if you are new to Memoh. Learn how to install the app, create your fi
 
 - **[Overview](./overview.md)**: What Memoh is and how the pieces fit together.
 - **[Quick Start](./quick-start.md)**: Install the app, sign in, create your first bot, give it real work, and connect a chat platform.
-- **[Working with Bots](./working-with-bots.md)**: What to hand off, how to state a request, when to split bots — plus the full tab-by-tab configuration reference.
+- **[Working with Bots](./working-with-bots.md)**: What to hand off, how to state a request, when to split bots, plus the full tab-by-tab configuration reference.
 - **[Sessions](./sessions.md)**: Understand chat and discuss sessions, routing, and status panels.
 - **[Files](./files.md)**: Browse and edit files in a bot workspace.
 - **[Slash Commands](./slash-commands.md)**: Use command shortcuts for daily control.
@@ -18,7 +18,7 @@ Start here if you are new to Memoh. Learn how to install the app, create your fi
 
 Deepen your usage once the basics are in place. These pages cover capabilities, automation, and external providers.
 
-- **[Choosing an Extension](./extensions.md)**: Skills, hooks, MCP, connectors, or Supermarket — which to reach for.
+- **[Choosing an Extension](./extensions.md)**: Skills, hooks, MCP, connectors, or Supermarket: which to reach for.
 - **[Agents / ACP](./acp.md)**: Build multi-agent workflows and interoperate with the Agent Client Protocol.
 - **[Boundaries of Responsibility](./approvals.md)**: What a bot can touch, when it asks you, and what to keep behind approval.
 - **[Access Control](./access.md)**: Configure ACL presets, access modes, and scoped rules.

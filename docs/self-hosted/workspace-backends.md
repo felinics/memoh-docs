@@ -133,7 +133,7 @@ An `unresolvable CDI devices` error almost always means a name mismatch.
 
 ### Notes
 
-- CDI takes effect at **creation** time: after changing the configuration you usually need to **recreate** the container — stop/start does **not** swap attached devices.
+- CDI takes effect at **creation** time: after changing the configuration you usually need to **recreate** the container, because stop/start does **not** swap attached devices.
 - The image still needs the right userspace libraries and tools to actually run CUDA/ROCm software.
 - Once created, the **Workspace** tab lists the attached devices for verification.
-- Backend support is in the table above — only `containerd` supports CDI.
+- Backend support is in the table above: only `containerd` supports CDI.

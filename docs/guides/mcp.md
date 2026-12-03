@@ -45,8 +45,8 @@ Some MCP servers require OAuth-based authentication. Memoh supports the full MCP
 
 You can also:
 
-- **Check status** — View the current OAuth token status.
-- **Revoke** — Remove the stored OAuth token.
+- **Check status**: View the current OAuth token status.
+- **Revoke**: Remove the stored OAuth token.
 
 ## Operations
 

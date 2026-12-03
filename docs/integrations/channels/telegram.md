@@ -1,6 +1,6 @@
 # Telegram Channel Configuration
 
-Connect your Memoh bot to Telegram — one of the most fully supported channels in Memoh, with streaming responses, Markdown formatting, and attachments.
+Connect your Memoh bot to Telegram, one of the most fully supported channels in Memoh, with streaming responses, Markdown formatting, and attachments.
 
 ## Prerequisites
 

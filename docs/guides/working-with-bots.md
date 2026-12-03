@@ -1,12 +1,12 @@
 # Working with Bots
 
-[Quick Start](./quick-start.md) gets a bot running; this page is about working with one well — what to delegate, how to phrase it, where rules should live, and when one bot should become two — followed by the configuration reference: creating a bot and every tab on its detail page.
+[Quick Start](./quick-start.md) gets a bot running; this page is about working with one well (what to delegate, how to phrase it, where rules should live, and when one bot should become two), followed by the configuration reference: creating a bot and every tab on its detail page.
 
 ## What to hand off
 
 A task is a good fit for a bot when three things hold:
 
-- **A clear outcome.** You can say what should exist when the work is done — a file, a message, a table.
+- **A clear outcome.** You can say what should exist when the work is done: a file, a message, a table.
 - **Reachable sources.** The files, sites, or conversations involved are ones the bot can actually get to: uploaded into its workspace, connected as a channel or service, or public.
 - **A checkable result.** You can tell at a glance whether the output is right, so reviewing stays cheap.
 
@@ -14,7 +14,7 @@ When all three hold, start read-only anyway: let the bot read and organize first
 
 ## State the request
 
-A good request answers five questions — outcome, source, constraints, format, checkpoint. The table is in [Quick Start](./quick-start.md#step-4); here is what the difference looks like in practice.
+A good request answers five questions: outcome, source, constraints, format, checkpoint. The table is in [Quick Start](./quick-start.md#step-4); here is what the difference looks like in practice.
 
 ::: warning Vague
 > Keep an eye on tech news and send me anything interesting.
@@ -46,8 +46,8 @@ The pattern in both rewrites: name the sources, bound the actions, and make the 
 
 Two kinds of instruction, two homes:
 
-- **Permanent rules** belong in the bot's instructions on its detail page — its role, format standards, standing constraints. They apply to every future session.
-- **One-off asks** belong in the message — today's file, this week's exception.
+- **Permanent rules** belong in the bot's instructions on its detail page: its role, format standards, standing constraints. They apply to every future session.
+- **One-off asks** belong in the message: today's file, this week's exception.
 
 When a correction should stick, promote it: phrase it as a durable rule and move it into the instructions, exactly as [Quick Start](./quick-start.md#step-7) step 7 shows. When a whole routine repeats, save it as a [Skill](./skills.md) so one sentence invokes it; preferences the bot should recall on its own belong in [Memory](./memory.md).
 
@@ -55,17 +55,17 @@ When a correction should stick, promote it: phrase it as a durable rule and move
 
 One bot, one job. A bot with a single focused job accumulates context that keeps helping it; a do-everything bot dilutes its own instructions and memory. Both [Quick Start](./quick-start.md) and the [Overview](./overview.md) make the same point, so here is only the practical test: when a new request has a different audience, different sources, or needs different permissions than the bot's current job, create a second bot.
 
-Each bot gets its own workspace, memory, channels, and permission boundary, and bots cannot see into each other. Splitting also keeps permissions honest — the bot that only reads release notes never needs the right to execute commands.
+Each bot gets its own workspace, memory, channels, and permission boundary, and bots cannot see into each other. Splitting also keeps permissions honest: the bot that only reads release notes never needs the right to execute commands.
 
 ## Approval habits
 
-Grant the level a job needs and no more — workspace access is tiered from chat through read, write, execute, and manage; see [Access Control](./access.md).
+Grant the level a job needs and no more. Workspace access is tiered from chat through read, write, execute, and manage; see [Access Control](./access.md).
 
 In practice:
 
 1. Start new routines read-only and keep write and execute tool calls behind approval.
 2. Review the first few runs before widening anything.
-3. Keep actions that leave the workspace — messages to other people, anything external — behind approval even after the routine feels safe.
+3. Keep actions that leave the workspace (messages to other people, anything external) behind approval even after the routine feels safe.
 
 The arithmetic is simple: approving a few requests costs far less than undoing a wrong write.
 
@@ -105,7 +105,7 @@ Once created, clicking on a bot card takes you to its **Detail Page**, where you
 | **Schedule** | Cron-based scheduled tasks and execution logs. |
 | **Skills** | Markdown-based skill files that define bot personality and capabilities. |
 
-Files, Terminal, and the desktop/browser panes are also available inside the chat workspace UI — use the workspace side of a chat when you want to inspect files, run shell commands, or watch the bot's browser and desktop without leaving the conversation.
+Files, Terminal, and the desktop/browser panes are also available inside the chat workspace UI. Use the workspace side of a chat when you want to inspect files, run shell commands, or watch the bot's browser and desktop without leaving the conversation.
 
 ## Configuring the Bot's Core Settings
 

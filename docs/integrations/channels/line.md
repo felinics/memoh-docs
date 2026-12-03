@@ -3,11 +3,11 @@
 Connect your Memoh bot to a LINE Official Account: users add the linked account as a friend and chat with the bot one-on-one.
 
 ::: warning Limits
-- Private chats only. Group and multi-person room messages are ignored — inviting the bot into a LINE group has no effect.
+- Private chats only. Group and multi-person room messages are ignored, so inviting the bot into a LINE group has no effect.
 - Output is plain text; Markdown is not rendered.
 - Outbound media is limited to PNG/JPEG images. Images must be publicly reachable over HTTPS and within LINE's size limits (10 MB original, 1 MB preview); non-image attachments cannot be sent.
 - Inbound audio, video, stickers, and location messages are not processed. Inbound images must be hosted by LINE itself (the normal case for photos sent from the app).
-- Responses arrive as complete messages — LINE does not support incremental streaming output — and long replies are split into multiple messages at LINE's 5000-character limit.
+- Responses arrive as complete messages (LINE does not support incremental streaming output), and long replies are split into multiple messages at LINE's 5000-character limit.
 - Replies are delivered through the LINE **Push API**, so they count against your LINE plan's push message quota.
 :::
 
@@ -50,7 +50,7 @@ https://<your-public-base>/channels/line/webhook/<config_id>
 
 Register it in one of two ways:
 
-- Click **Set in LINE** — Memoh writes the webhook endpoint into your LINE channel directly through the Messaging API. Save any pending changes first, otherwise the button reports an error.
+- Click **Set in LINE**. Memoh writes the webhook endpoint into your LINE channel directly through the Messaging API. Save any pending changes first, otherwise the button reports an error.
 - Or click **Copy** and paste the URL into **Messaging API → Webhook URL** in the LINE Developers Console manually.
 
 Then, in the LINE Developers Console, make sure **Use webhook** is enabled for the channel.

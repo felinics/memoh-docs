@@ -56,7 +56,7 @@ If an attachment cannot be delivered to the agent, Memoh reports a clear error i
 
 ## Default Agent
 
-In the bot's interaction settings you can pick a **Default Agent** — Memoh itself or any enabled, fully configured ACP agent. The default applies to newly created one-on-one sessions only; existing sessions and group discuss conversations are not affected.
+In the bot's interaction settings you can pick a **Default Agent**: Memoh itself or any enabled, fully configured ACP agent. The default applies to newly created one-on-one sessions only; existing sessions and group discuss conversations are not affected.
 
 ## ACP Agent Sessions
 

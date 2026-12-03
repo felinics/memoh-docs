@@ -5,13 +5,13 @@ One complete tutorial from zero: install the app, sign in, create your first bot
 ## Prerequisites
 
 - A computer running macOS, Windows, or Linux.
-- A [Memoh Cloud](https://app.memoh.net) account — you can create one during sign-in.
+- A [Memoh Cloud](https://app.memoh.net) account. You can create one during sign-in.
 
 That is all. Memoh Cloud comes with hosted models (DeepSeek, Kimi, GPT, Claude, and more), so you do not need an API key to start.
 
 ## Step 1: Install Memoh
 
-Download the app for your platform from the [download page](https://memoh.ai/desktop) — macOS (.dmg), Windows (.exe), or Linux (.AppImage/.deb/.rpm) — and open it.
+Download the app for your platform from the [download page](https://memoh.ai/desktop): macOS (.dmg), Windows (.exe), or Linux (.AppImage/.deb/.rpm). Then open it.
 
 ## Step 2: Sign in
 
@@ -21,7 +21,7 @@ On the connect screen, choose **Memoh Cloud** and sign in, or create an account.
 
 Go to **Bots → New Bot**, give it a name and display name, then select its chat model on the **General** tab. Hosted models are ready to use.
 
-Now write its instructions. This step matters most, and it is where people most often go wrong — usually by being too vague. Describe one job clearly:
+Now write its instructions. This step matters most, and it is where people most often go wrong, usually by being too vague. Describe one job clearly:
 
 > **Name:** Digest
 >
@@ -29,7 +29,7 @@ Now write its instructions. This step matters most, and it is where people most 
 >
 > **Instructions:** Collect the articles I send you during the week. Every Friday, produce a digest grouped by theme: one sentence per article with its original link, followed by a "worth re-reading" section. Keep original links unchanged. Never publish anything publicly.
 
-A bot with one focused job accumulates far more useful context than a bot that does everything. When work genuinely splits into separate roles, create another bot instead of overloading this one — each bot has its own workspace, memory, and configuration. For a walkthrough of every tab, see [Bot](./working-with-bots.md).
+A bot with one focused job accumulates far more useful context than a bot that does everything. When work genuinely splits into separate roles, create another bot instead of overloading this one. Each bot has its own workspace, memory, and configuration. For a walkthrough of every tab, see [Bot](./working-with-bots.md).
 
 Click **Chat** and say hello. A reply confirms the model path works.
 
@@ -74,7 +74,7 @@ Remove every row with an empty email column from the CSV I just uploaded.
 Give me the cleaned file and tell me how many rows you dropped.
 ```
 
-When a task needs a real browser — a site that breaks in headless mode, or a page behind a login — enable the visible desktop on the bot's **Desktop** tab. Once started, the bot drives a headed Chrome and you can watch it work in the desktop panel.
+When a task needs a real browser (a site that breaks in headless mode, or a page behind a login), enable the visible desktop on the bot's **Desktop** tab. Once started, the bot drives a headed Chrome and you can watch it work in the desktop panel.
 
 When it hits a login wall, take over the screen yourself: type the password, passkey, or one-time code, then hand control back. The browser session stays in that workspace, so later tasks remain signed in.
 
@@ -89,7 +89,7 @@ For details, see [Workspace](./container.md) and [Browser / Computer Use](./brow
 A bot is most useful where you already talk.
 
 1. Open the bot's **Platforms** tab and click **Add**.
-2. Choose a platform — Telegram, Slack, Discord, Feishu, DingTalk, WeCom, WeChat, QQ, or LINE — and paste that platform's credentials.
+2. Choose a platform (Telegram, Slack, Discord, Feishu, DingTalk, WeCom, WeChat, QQ, or LINE) and paste that platform's credentials.
 3. Message it from that platform. The first message creates a session; send `/help` to see the available [slash commands](./slash-commands.md) (not available on every platform).
 
 From then on you can hand off a task from your phone and collect the result in the same conversation. For per-platform setup, see [Channels](../integrations/channels/index.md).
@@ -122,5 +122,5 @@ Once a routine is stable, there's no need to retype it:
 | Control who can talk to the bot | [Access Control](./access.md) |
 
 ::: tip Need help?
-Questions about plans, credits, or your account — or anything this site doesn't cover — are answered in the [Help Center](https://memoh.ai/help), where you can also reach the Memoh team.
+Questions about plans, credits, or your account, or anything this site doesn't cover, are answered in the [Help Center](https://memoh.ai/help), where you can also reach the Memoh team.
 :::

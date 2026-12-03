@@ -18,8 +18,8 @@ Connect your Memoh bot to QQ through QQ's official bot platform, for private cha
 In the QQ Bot Open Platform:
 
 1. Go to the [QQ Bot Open Platform](https://q.qq.com/qqbot/openclaw/) and log in with your QQ account.
-2. Click **Create Bot** (创建机器人) — no approval is required.
-3. Copy the **AppID** and **AppSecret** displayed on the page. **AppSecret** is shown only once — save it securely.
+2. Click **Create Bot** (创建机器人). No approval is required.
+3. Copy the **AppID** and **AppSecret** displayed on the page. **AppSecret** is shown only once, so save it securely.
 
 > Official resources: [QQ Bot Open Platform](https://q.qq.com/) · [QQ Bot Documentation](https://bot.q.qq.com/wiki/)
 
