@@ -10,7 +10,7 @@ Memoh has five ways to extend what a bot can do. They sound alike until you put 
 | [Connectors](../self-hosted/connectors.md) | OAuth or API-key bindings to services such as GitHub or Notion | Arrive as components of an App; authorized and managed on the bot's **Apps** tab; the service's tools appear in conversation | Letting the bot act on your account of a hosted service |
 | [Supermarket](./supermarket.md) | Memoh's built-in catalog: one-click install of packaged apps — skills plus their dependencies and connectors | Opened from the sidebar; what you install lands in the target bot's workspace and **Apps** tab | Getting a ready-made capability without assembling the parts |
 
-However the capability arrives, it converges in the same place: connector and MCP tools appear alongside the bot's workspace tools in conversation, and installed skills show up on the bot's **Skills** tab like hand-written ones.
+Whichever extension you use, it all converges in the same place: connector and MCP tools appear alongside the bot's workspace tools in conversation, and installed skills show up on the bot's **Skills** tab.
 
 ## Which should I use?
 
