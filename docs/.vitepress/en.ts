@@ -73,8 +73,8 @@ const references = [
 ]
 
 export const en = {
+  '/glossary': references,
   '/guides/': references,
   '/integrations/': references,
   '/self-hosted/': references,
-  '/glossary': references,
 }

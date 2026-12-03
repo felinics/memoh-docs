@@ -73,8 +73,8 @@ const references = [
 ]
 
 export const ja = {
+  '/ja/glossary': references,
   '/ja/guides/': references,
   '/ja/integrations/': references,
   '/ja/self-hosted/': references,
-  '/ja/glossary': references,
 }

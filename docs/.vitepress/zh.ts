@@ -73,8 +73,8 @@ const references = [
 ]
 
 export const zh = {
+  '/zh/glossary': references,
   '/zh/guides/': references,
   '/zh/integrations/': references,
   '/zh/self-hosted/': references,
-  '/zh/glossary': references,
 }
