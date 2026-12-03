@@ -1,6 +1,6 @@
 # Quick Start
 
-One complete tutorial from zero: install the app, sign in, create your first bot, give it real work, and reach it from a chat platform. It takes about fifteen minutes.
+One complete tutorial from zero: install the app, sign in, create your first bot, give it real work, and reach it from a chat platform.
 
 ## Prerequisites
 
@@ -55,7 +55,7 @@ A good first request answers five questions:
 | **Format** | How should the answer be delivered? |
 | **Checkpoint** | When should it stop and confirm with you? |
 
-For a result in minutes with no external logins, upload a document and try:
+For a result in minutes with no external logins, upload a document in the **Files** tab and try:
 
 ```text
 Summarize this document into five key points. In a separate section, list every
