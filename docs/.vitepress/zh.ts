@@ -38,7 +38,7 @@ const references = [
     items: [
       { text: '扩展能力怎么选', link: '/zh/guides/extensions.md' },
       { text: 'Agents / ACP', link: '/zh/guides/acp.md' },
-      { text: '审批与信任', link: '/zh/guides/approvals.md' },
+      { text: '责任边界', link: '/zh/guides/approvals.md' },
       { text: '访问控制', link: '/zh/guides/access.md' },
       { text: 'Workspace', link: '/zh/guides/container.md' },
       { text: 'Browser / Computer Use', link: '/zh/guides/browser-computer-use.md' },

@@ -1,4 +1,4 @@
-# Approvals and Trust
+# Boundaries of Responsibility
 
 A bot that can write files, run commands, and message people needs a boundary you actually understand. This page explains that boundary from the user's side: what a bot can reach, when it stops to ask, and what approval does and does not cover. The mechanics — member lists, modes, and rules — live in [Access Control](./access.md).
 

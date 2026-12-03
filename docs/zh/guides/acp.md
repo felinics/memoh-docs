@@ -34,7 +34,6 @@ ACP 智能体在 Bot 的容器 workspace 里运行，所以 Bot 必须使用容�
 
 Codex 和 Claude Code 的 adapter 是 npm 包。Memoh 每次服务进程启动后（按 bot）解析一次 npm 上的最新版本并启动它，adapter 的修复不需要升级 Memoh 就能拿到。解析或启动失败时回退到 workspace 镜像里内置的版本，直到下次服务重启。
 
-
 ## Reasoning Effort
 
 智能体支持时，可以在 composer 的模型选择器里悬停 **Reasoning** 按会话选择推理力度。
