@@ -14,7 +14,7 @@ When all three hold, start read-only anyway: let the bot read and organize first
 
 ## State the request
 
-A good request answers five questions — outcome, source, constraints, format, checkpoint. The table is in [Quick Start](./quick-start.md#step-4); here is what the difference looks like in practice.
+A good request answers five questions — outcome, source, constraints, format, checkpoint. The table is in [Quick Start](./quick-start.md#step-4-give-it-a-task); here is what the difference looks like in practice.
 
 ::: warning Vague
 > Keep an eye on tech news and send me anything interesting.
@@ -49,7 +49,7 @@ Two kinds of instruction, two homes:
 - **Permanent rules** belong in the bot's instructions on its detail page — its role, format standards, standing constraints. They apply to every future session.
 - **One-off asks** belong in the message — today's file, this week's exception.
 
-When a correction should stick, promote it: phrase it as a durable rule and move it into the instructions, exactly as [Quick Start](./quick-start.md#step-7) step 7 shows. When a whole routine repeats, save it as a [Skill](./skills.md) so one sentence invokes it; preferences the bot should recall on its own belong in [Memory](./memory.md).
+When a correction should stick, promote it: phrase it as a durable rule and move it into the instructions, exactly as [Quick Start](./quick-start.md#step-7-review-then-make-it-stick) step 7 shows. When a whole routine repeats, save it as a [Skill](./skills.md) so one sentence invokes it; preferences the bot should recall on its own belong in [Memory](./memory.md).
 
 ## When to split bots
 
@@ -69,6 +69,8 @@ In practice:
 
 The arithmetic is simple: approving a few requests costs far less than undoing a wrong write.
 
+---
+
 ## Creating a Bot
 
 1. Navigate to the **Bots** page from the sidebar.
@@ -79,6 +81,8 @@ The arithmetic is simple: approving a few requests costs far less than undoing a
    - **Timezone**: Optional per-bot timezone. If left empty, the bot inherits the user or system timezone.
    - **ACL Preset**: Quick-start access policy such as `allow_all` or `private_only`.
 4. Click **Create**.
+
+---
 
 ## Bot Detail Page
 
@@ -107,6 +111,8 @@ Once created, clicking on a bot card takes you to its **Detail Page**, where you
 
 Files, Terminal, and the desktop/browser panes are also available inside the chat workspace UI — use the workspace side of a chat when you want to inspect files, run shell commands, or watch the bot's browser and desktop without leaving the conversation.
 
+---
+
 ## Configuring the Bot's Core Settings
 
 After creating a bot, the most important step is configuring its runtime settings. These settings are split across a few tabs instead of living in one giant form.
@@ -123,6 +129,8 @@ If you have not created these resources yet, set them up first:
 - [Built-in Memory Provider](../integrations/providers/memory/builtin.md)
 - [Search Providers](../integrations/providers/web-search.md)
 - [Agents / ACP](./acp.md)
+
+---
 
 ## General Tab Reference
 
@@ -146,6 +154,8 @@ Notes:
 - The **TTS Model** comes from the **Speech** settings page and uses `speech` models from the configured speech provider.
 - The selected chat model's `context_window` influences session status reporting and [Context Compaction](./compaction.md).
 
+---
+
 ## Compaction Tab Reference
 
 Compaction is now about **session context compaction**, not memory maintenance.
@@ -161,6 +171,8 @@ The Compaction tab also exposes compaction logs so you can see recent successful
 
 For the runtime behavior, see [Context Compaction](./compaction.md).
 
+---
+
 ## Access And ACL
 
 At creation time, the bot starts from an **ACL preset**. After that, use the **Access** tab for fine-grained control.
@@ -172,11 +184,15 @@ Two layers matter:
 
 Use the **Access** tab to refine conversation, group, and thread rules after the initial setup.
 
+---
+
 ## Discuss-Related Advanced Settings
 
 Most users only need the `chat` and `discuss` behavior described in [Sessions](./sessions.md).
 
 If you manage bot settings through the API or custom automation, the settings schema also includes `discuss_probe_model_id` for discuss-mode specific setups. Treat it as an advanced setting rather than a required field for normal bot creation.
+
+---
 
 ## Workspace Files And Terminal
 
@@ -187,6 +203,8 @@ Workspace files and terminals are available from the chat workspace UI after the
 - Use display/browser tools when the bot workspace has display support enabled.
 
 For file workflows, see [Files](./files.md). For headed browser and desktop workflows, see [Browser / Computer Use](./browser-computer-use.md).
+
+---
 
 ## Deleting a Bot
 

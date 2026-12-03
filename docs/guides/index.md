@@ -20,7 +20,7 @@ Deepen your usage once the basics are in place. These pages cover capabilities, 
 
 - **[Choosing an Extension](./extensions.md)**: Skills, hooks, MCP, connectors, or Supermarket — which to reach for.
 - **[Agents / ACP](./acp.md)**: Build multi-agent workflows and interoperate with the Agent Client Protocol.
-- **[Boundaries of Responsibility](./approvals.md)**: What a bot can touch, when it asks you, and what to keep behind approval.
+- **[Approvals and Trust](./approvals.md)**: What a bot can touch, when it asks you, and what to keep behind approval.
 - **[Access Control](./access.md)**: Configure ACL presets, access modes, and scoped rules.
 - **[Workspace](./container.md)**: Understand workspace behavior from the product UI.
 - **[Browser / Computer Use](./browser-computer-use.md)**: Work with headed browsers and visible desktop sessions.

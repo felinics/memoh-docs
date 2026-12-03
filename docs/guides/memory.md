@@ -13,11 +13,15 @@ Before using the **Memory** tab, make sure your bot already has a **Memory Provi
 
 Without a memory provider, the bot will not have an active memory backend configuration.
 
+---
+
 ## Concept: Memory Retrieval
 
 Memories are stored and retrieved through the assigned memory provider. Depending on the provider type, retrieval may use the built-in memory graph, pgvector embeddings, or an external API. When a user sends a message, Memoh finds the most relevant memories and includes them in the bot's runtime context.
 
 This page is about **long-term memory**. It is separate from **session context compaction**, which reduces the prompt footprint of a single conversation session. See [Context Compaction](./compaction.md).
+
+---
 
 ## Operations
 
@@ -33,6 +37,8 @@ Manage your bot's memories from the **Memory** tab in the Bot Detail page.
 - **Search**: Filter memories by ID or text content.
 - **Edit**: Modify existing memory entries directly in the list.
 - **Delete**: Remove memories that are no longer needed.
+
+---
 
 ## Memory Compaction
 
@@ -51,6 +57,8 @@ Parameters:
 
 This is different from [Context Compaction](./compaction.md), which compresses the active prompt for one session rather than rewriting stored memories.
 
+---
+
 ## Rebuild
 
 The **Rebuild** feature re-indexes all memories from scratch. This is useful when:
@@ -61,6 +69,8 @@ The **Rebuild** feature re-indexes all memories from scratch. This is useful whe
 
 Click **Rebuild** in the Memory tab to start the process. You can monitor the rebuild status in real-time.
 
+---
+
 ## Status
 
 The Memory tab shows the current **status** of the memory provider for this bot:
@@ -70,12 +80,16 @@ The Memory tab shows the current **status** of the memory provider for this bot:
 
 Use the status indicator to quickly verify that the memory system is working before troubleshooting other issues.
 
+---
+
 ## Usage Statistics
 
 The Memory tab displays storage usage information:
 
 - **Total Memories** — The number of memory entries stored for this bot.
 - **Index Status** — Whether the vector index is up-to-date.
+
+---
 
 ## Memory vs Session Context
 
@@ -89,6 +103,8 @@ Memoh has two different "compaction" concepts:
 If you are trying to reduce retrieval noise across many conversations, use **Memory Compaction**.
 
 If you are trying to shorten the currently active conversation history, use **Context Compaction**.
+
+---
 
 ## Bot Interaction
 

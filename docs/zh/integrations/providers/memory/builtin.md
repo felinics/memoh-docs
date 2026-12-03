@@ -7,9 +7,11 @@
 - 手建、手改
 - 记忆压缩、整库重建
 
+---
+
 ## 工作方式
 
-内置提供方运行在 **graph** 模式：记忆节点与边存放在 PostgreSQL 中作为唯一真源，并派生出一份 Markdown 视图（Bot workspace 里的 `memory/` bundle 和 `MEMORY.md`）供 Agent 读写。
+内置提供方运行在 **graph** 模式：记忆节点与边存放在 PostgreSQL 中作为唯一真源，并派生出一份 Markdown 视图（Bot 工作区里的 `memory/` bundle 和 `MEMORY.md`）供 Agent 读写。
 
 语义检索是可选的加层：
 
@@ -20,12 +22,16 @@
 
 没选 embedding 模型，或没配 `pgvector`，提供方照样以纯 graph 模式工作，只是跳过语义检索。
 
+---
+
 ## 建一个
 
 1. **Memory Providers**。
 2. **Add Memory Provider**。
 3. **Name**、**Provider Type** 选 `builtin`。
 4. **Create**。
+
+---
 
 ## 配置
 
@@ -34,6 +40,8 @@
 | **Embedding Model** | 可选。来自某个模型服务商的 embedding 模型。选了（且 `pgvector` 可用）就会给记忆节点做向量并开启语义检索；留空即纯 graph 模式。 |
 
 **Edit**、**Delete** 如常。
+
+---
 
 ## 依赖
 
@@ -58,6 +66,8 @@ sslmode = "disable"
 
 然后在提供方里选一个 **Embedding Model**。向量由所选模型服务商（OpenAI、Gemini、Ollama……）生成，因此该提供方需要有 embedding 模型可用。
 
+---
+
 ## 绑到 Bot
 
 1. **Bots** → Bot
@@ -65,6 +75,8 @@ sslmode = "disable"
 3. 保存
 
 若未选，运行层面不会用这条提供方。
+
+---
 
 ## 配好之后
 

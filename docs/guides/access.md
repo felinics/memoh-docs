@@ -7,6 +7,8 @@ Memoh access control has two layers:
 
 The old ACL rule model still exists, but it is now the advanced engine behind Channel chat access. Most day-to-day changes should start from the bot's **Access** tab, using **Channel Members** and **Workspace Members**.
 
+---
+
 ## The Mental Model
 
 | Layer | Identity | Controls |
@@ -17,6 +19,8 @@ The old ACL rule model still exists, but it is now the advanced engine behind Ch
 These layers can be connected by account binding. A workspace user can bind a channel identity from **Profile -> Connected Accounts** by generating a one-time code and sending `/link <code>` to a Memoh bot in IM. After binding, Memoh can tell that the IM identity belongs to that workspace user.
 
 Binding does not grant access by itself. It only connects identities. Permissions still come from Channel Members, Workspace Members, bot ownership, or system admin status.
+
+---
 
 ## Quick Start
 
@@ -45,6 +49,8 @@ Whitelist Mode means the ACL default effect is `deny`. Only matching allow rules
 3. Select the permissions that member should have.
 
 Workspace access is for registered Memoh users. It is separate from IM chat access unless the user links their IM identity.
+
+---
 
 ## Channel Members
 
@@ -99,6 +105,8 @@ When the linked workspace member has **Manage** in Workspace Members, the channe
 
 Only local-only channel rows can be removed from Channel Members. Platform member rows come from their workspace binding and are managed by permissions or by disconnecting the binding.
 
+---
+
 ## Workspace Members
 
 Workspace Members is the web/workspace access surface.
@@ -124,6 +132,8 @@ Workspace Manage also flows into Channel Members for linked channel identities. 
 
 Workspace **Can chat** is not the same as Channel **Chat**. Workspace permissions authorize app and workspace APIs; Channel Chat authorizes IM inbound messages through the ACL engine.
 
+---
+
 ## Linking Channel Identities
 
 Users link IM identities from **Profile -> Connected Accounts**:
@@ -141,6 +151,8 @@ Important details:
 - binding does not grant Chat or Manage by itself
 
 After linking, Workspace Manage can be inherited by the matching Channel Members row.
+
+---
 
 ## Access Mode And Advanced ACL Rules
 
@@ -173,6 +185,8 @@ The rule target handles platform filtering. Source scope handles conversation an
 
 Unlike older ACL documentation, current versions do not expose manual rule priority or drag-to-reorder behavior. Think in terms of the current default mode plus matching opposite-effect rules.
 
+---
+
 ## Creation Presets
 
 When creating a bot, the ACL preset only initializes Channel Chat behavior. You can change it later from **Channel Members**.
@@ -186,6 +200,8 @@ When creating a bot, the ACL preset only initializes Channel Chat behavior. You 
 | `deny_all` | Default effect `deny`; no extra allow rules |
 
 Presets do not configure Workspace Members and do not create account bindings.
+
+---
 
 ## Examples
 
@@ -204,6 +220,8 @@ Use **Workspace Members**. Add specific users or Everyone, then choose `Can chat
 ### Workspace Manager Also Manages From Telegram
 
 Grant the user **Can manage** in Workspace Members. Ask them to link their Telegram account with `/link <code>`. Their Telegram identity will inherit Manage in Channel Members. If you need to disable Telegram-side management for that identity only, turn off Manage in Channel Members to create a local override.
+
+---
 
 ## Debugging
 

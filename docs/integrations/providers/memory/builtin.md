@@ -7,6 +7,8 @@ The built-in memory provider is the standard memory backend shipped with Memoh. 
 - Manual memory creation and editing
 - Memory compaction and rebuild workflows
 
+---
+
 ## How It Works
 
 The built-in provider runs in **graph** mode. Memory nodes and edges are stored in PostgreSQL as the source of truth, and a Markdown view (the `memory/` bundle plus `MEMORY.md` in the bot workspace) is derived from them for the agent to read and edit.
@@ -20,6 +22,8 @@ Semantic retrieval is optional and layered on top:
 
 If no embedding model is set, or the `pgvector` database is not configured, the provider still works in graph-only mode; semantic search is skipped.
 
+---
+
 ## Creating a Built-in Provider
 
 1. Navigate to the **Memory Providers** page.
@@ -28,6 +32,8 @@ If no embedding model is set, or the `pgvector` database is not configured, the 
    - **Name**: A display name for this provider.
    - **Provider Type**: Select `builtin`.
 4. Click **Create**.
+
+---
 
 ## Configuring a Built-in Provider
 
@@ -41,6 +47,8 @@ After creating a provider, select it from the list and configure its settings.
 
 - **Edit**: Select a provider and update its settings.
 - **Delete**: Remove a provider you no longer use.
+
+---
 
 ## Infrastructure Requirements
 
@@ -65,6 +73,8 @@ sslmode = "disable"
 
 Then pick an **Embedding Model** on the provider. Embeddings are generated through the selected LLM provider (OpenAI, Gemini, Ollama, ...), so that provider must expose an embedding-capable model.
 
+---
+
 ## Assigning a Memory Provider to a Bot
 
 1. Navigate to the **Bots** page and open your bot.
@@ -74,6 +84,8 @@ Then pick an **Embedding Model** on the provider. Embeddings are generated throu
 5. Click **Save**.
 
 If no memory provider is selected, the bot will not use that provider configuration in its runtime settings.
+
+---
 
 ## Using Memory After Setup
 

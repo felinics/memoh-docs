@@ -2,11 +2,15 @@
 
 A **Session** is an independent conversation thread between a user and a bot. Each session maintains its own context window and message history, allowing the bot to focus on a specific topic or task without interference from other conversations.
 
+---
+
 ## Concept: Conversation Isolation
 
 When you chat with a bot, your messages are grouped into a session. The bot uses the session's history to maintain context. Starting a new session resets this context, giving you a fresh conversation without losing the previous one.
 
 Sessions are scoped per bot — each bot manages its own set of sessions independently.
+
+---
 
 ## Session Types
 
@@ -40,6 +44,8 @@ Only **Chat** and **Discuss** sessions are directly created from normal user con
 - staying silent is valid and often desirable
 
 In practice, `discuss` is what makes Memoh feel less like a synchronous chatbot and more like a participant that can decide whether to join in.
+
+---
 
 ## Starting a New Session with `/new`
 
@@ -87,6 +93,8 @@ The app provides a session sidebar where you can:
 - Filter sessions by type (`chat`, `discuss`, `schedule`, `subagent`, `acp_agent`).
 - Rename or delete sessions.
 
+---
+
 ## Managing Sessions
 
 ### Viewing Sessions
@@ -107,6 +115,8 @@ Click on a session title to rename it. This helps organize conversations by topi
 
 Remove sessions you no longer need. Deleting a session removes its message history permanently.
 
+---
+
 ## Session Status Panel
 
 The session status panel provides a compact runtime summary for the active session. It is the same information surfaced by `/status`.
@@ -120,6 +130,8 @@ Key fields include:
 - **Skills** — effective skills used by the session
 
 The panel also exposes **Compact Now**, which triggers immediate [Context Compaction](./compaction.md) for the current session.
+
+---
 
 ## How Sessions Relate to Other Features
 

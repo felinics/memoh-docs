@@ -4,7 +4,7 @@ Memoh はすべての Bot に、それぞれ専用のクラウドコンピュー
 
 Bot との協働は、メッセージを送ることから始まります。Memoh アプリで話しかけることも、Telegram、Slack、Discord、Feishu、DingTalk、WeCom、WeChat、QQ、LINE に接続することもできます。どの入り口から入っても、相手は同じ Bot、同じメモリです。
 
-始めるのに必要なのは、アプリをダウンロードして Memoh Cloud にサインインすることだけです。ホスト済みモデル（DeepSeek、Kimi、GPT、Claude など）はそのまま使えます。自分の API Key やモデルサービスを使いたい場合は [BYOK](./quick-start.md#byok) を参照してください。
+始めるのに必要なのは、アプリをダウンロードして Memoh Cloud にサインインすることだけです。ホスト済みモデル（DeepSeek、Kimi、GPT、Claude など）はそのまま使えます。自分の API Key やモデルサービスを使いたい場合は [BYOK](./quick-start.md#自分のモデルを使う-byok) を参照してください。
 
 ## Memoh は何が違うのか
 
@@ -42,7 +42,7 @@ Bot は自分でスケジュールタスクを登録し、毎週届けてくれ�
 
 **自分のモデルを使えますか？**
 
-使えます。モデルプロバイダーに自分の API Key を追加してください（[BYOK](./quick-start.md#byok) を参照）。コーディングエージェントは、Bot の **エージェント** タブで自分の Claude Code / Codex サブスクリプションにサインインします。
+使えます。モデルプロバイダーに自分の API Key を追加してください（[BYOK](./quick-start.md#自分のモデルを使う-byok) を参照）。コーディングエージェントは、Bot の **エージェント** タブで自分の Claude Code / Codex サブスクリプションにサインインします。
 
 **サブスクリプションや課金の質問はどこで聞けますか？**
 

@@ -44,4 +44,4 @@ Desktop 可以把它所在的机器注册成服务端 Bot 可用的 **Computer**
 - 到所选服务端的连接及其缓存的登录状态
 - **这台电脑** 对应的可选 Remote Runtime 连接
 
-其它一切（Bot、会话、记忆、workspace、渠道）都在你连接的服务端上。workspace 运行时在服务端配置，见 [Workspace Backends](./workspace-backends.md)。
+其它一切（Bot、会话、记忆、工作区、渠道）都在你连接的服务端上。工作区运行时在服务端配置，见 [Workspace Backends](./workspace-backends.md)。

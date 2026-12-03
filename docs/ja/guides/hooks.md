@@ -8,6 +8,8 @@ Bot Hooks を使うと、ツール呼び出し、会話の turn、メモリ、�
 
 Bot の**詳細ページ**を開いて **Hooks** タブに進むと、このファイルを UI から編集できます。
 
+---
+
 ## Hooks タブ
 
 Hooks タブは、Bot の hook 設定の JSON エディターです。できることは次のとおりです:
@@ -32,6 +34,8 @@ Hooks タブは、Bot の hook 設定の JSON エディターです。できる�
 ```
 
 このタブにビジュアルなルールビルダーはありません。JSON を直接編集する必要があります。
+
+---
 
 ## 設定の構造
 
@@ -102,6 +106,8 @@ Hook のフィールド:
 - `extra.command`、`extra.path`、`extra.operation`、または `extra.scope`
 - イベント名
 
+---
+
 ## Action の種類
 
 現在サポートされている action は `command` と `tool` の 2 種類です。
@@ -167,6 +173,8 @@ stdout が JSON でない場合、Memoh はその action を `allow` として�
 
 `mcp_tool` はコード内では予約された型ですが、現在は拒否されます。
 
+---
+
 ## 決定とエラー
 
 action は次の decision を返せます:
@@ -185,6 +193,8 @@ action は次の decision を返せます:
 | `ignore` | 記録して、次の action に進みます。 |
 | `fail` | action エラーを返します。デフォルト値です。 |
 | `block` | 失敗を `deny` decision に変換します。 |
+
+---
 
 ## イベントカタログ
 
@@ -227,6 +237,8 @@ Hooks タブは `/bots/{bot_id}/hooks/events` からイベントカタログを�
 | `AfterOutboundMessage` | メッセージ | いいえ | 現在はイベントカタログにのみ存在します。 |
 | `ChannelDeliveryFailed` | メッセージ | いいえ | 現在はイベントカタログにのみ存在します。 |
 
+---
+
 ## Hooks のテスト
 
 Hooks タブの **Test** セクションで、合成イベントを 1 件実行できます:
@@ -238,6 +250,8 @@ Hooks タブの **Test** セクションで、合成イベントを 1 件実行�
 
 テストパスは effective config を使い、action を実際に実行します。破壊的なコマンドやツール呼び出しの検証がまさに目的である場合を除き、テスト payload でそれらをトリガーしないでください。
 
+---
+
 ## セキュリティ上の注意
 
 Hooks は Bot のワークスペース内で実際に実行されます。そこで動くコードと同じものとして扱ってください。
@@ -248,6 +262,8 @@ Hooks は Bot のワークスペース内で実際に実行されます。そこ
 - 長期間有効な secrets を `hooks.json` に直接書かないでください。
 - リスクの高い hooks には、できるだけ狭い `matcher` を使ってください。
 - command action は stdin から hook リクエストを受け取り、そこにはメッセージテキスト、ツール入力、パス、エラー情報が含まれ得ることを覚えておいてください。
+
+---
 
 ## 関連ページ
 

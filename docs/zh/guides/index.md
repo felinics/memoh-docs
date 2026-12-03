@@ -20,7 +20,7 @@
 
 - **[扩展能力怎么选](./extensions.md)**：技能、Hooks、MCP、连接器、应用市场，该用哪个。
 - **[Agents / ACP](./acp.md)**：构建多智能体工作流，并接入 Agent Client Protocol。
-- **[责任边界](./approvals.md)**：Bot 能碰什么、什么时候会问你、哪些动作留在审批后面。
+- **[审批与信任](./approvals.md)**：Bot 能碰什么、什么时候会问你、哪些动作留在审批后面。
 - **[访问控制](./access.md)**：配置 ACL 预设、访问模式和来源限定。
 - **[Workspace](./container.md)**：从产品界面理解 workspace 行为。
 - **[Browser / Computer Use](./browser-computer-use.md)**：使用有头浏览器和可见桌面会话。

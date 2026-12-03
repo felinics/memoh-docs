@@ -1,6 +1,6 @@
 # Quick Start
 
-One complete tutorial from zero: install the app, sign in, create your first bot, give it real work, and reach it from a chat platform.
+One complete tutorial from zero: install the app, sign in, create your first bot, give it real work, and reach it from a chat platform. It takes about fifteen minutes.
 
 ## Prerequisites
 
@@ -33,7 +33,7 @@ A bot with one focused job accumulates far more useful context than a bot that d
 
 Click **Chat** and say hello. A reply confirms the model path works.
 
-## Bring Your Own Key (BYOK) {#byok}
+## Bring Your Own Key (BYOK)
 
 Hosted models aside, you can bring your own models at any time:
 
@@ -43,7 +43,7 @@ Hosted models aside, you can bring your own models at any time:
 
 BYOK usage is billed by your provider at its own rates. The same idea applies to coding agents: on the bot's **Agent** tab, sign in to Claude Code or Codex with your own subscription or API key. Provider-specific fields and notes are in [LLM Providers](../integrations/providers/llm.md).
 
-## Step 4: Give it a task {#step-4}
+## Step 4: Give it a task
 
 A good first request answers five questions:
 
@@ -55,7 +55,7 @@ A good first request answers five questions:
 | **Format** | How should the answer be delivered? |
 | **Checkpoint** | When should it stop and confirm with you? |
 
-For a result in minutes with no external logins, upload a document in the **Files** tab and try:
+For a result in minutes with no external logins, upload a document and try:
 
 ```text
 Summarize this document into five key points. In a separate section, list every
@@ -65,7 +65,7 @@ Do not modify the original file.
 
 The bot reads the file inside its own workspace and writes the result back to the conversation. Everything it produces stays in the workspace, where you can browse and edit it under [Files](./files.md).
 
-## Step 5: Let it use the workspace and browser {#step-5}
+## Step 5: Let it use the workspace and browser
 
 The workspace is where a bot does its work. It has a Linux filesystem, a terminal, and a preinstalled toolchain (Python, Node.js, uv, npm), so it can run data cleanups, scripts, and builds directly:
 
@@ -90,11 +90,11 @@ A bot is most useful where you already talk.
 
 1. Open the bot's **Platforms** tab and click **Add**.
 2. Choose a platform — Telegram, Slack, Discord, Feishu, DingTalk, WeCom, WeChat, QQ, or LINE — and paste that platform's credentials.
-3. Message it from that platform. The first message creates a session; send `/help` to see the available [slash commands](./slash-commands.md) (not available on every platform).
+3. Message it from that platform. The first message creates a session; send `/help` to see the available [slash commands](./slash-commands.md).
 
 From then on you can hand off a task from your phone and collect the result in the same conversation. For per-platform setup, see [Channels](../integrations/channels/index.md).
 
-## Step 7: Review, then turn it into a lasting rule {#step-7}
+## Step 7: Review, then make it stick
 
 When something is not right, say so. Phrase corrections as durable rules rather than one-off fixes:
 
@@ -103,7 +103,7 @@ For all future digests, use this format: grouped by theme, one line per article,
 links inline, and a "worth re-reading" section at the end.
 ```
 
-Once a routine is stable, there's no need to retype it:
+Once a routine is stable, stop retyping it:
 
 - Save it as a [Skill](./skills.md) so one sentence invokes the whole routine.
 - Turn it into a [Scheduled Task](./schedule.md) that runs on cron with no chat at all.
@@ -118,7 +118,7 @@ Once a routine is stable, there's no need to retype it:
 | Run scheduled or recurring tasks | [Schedule](./schedule.md) |
 | Connect external tools and data | [MCP](./mcp.md), [Connectors](../self-hosted/connectors.md) |
 | Install prebuilt capabilities | [Supermarket](./supermarket.md) |
-| Run your own rules before or after tool calls, approvals, and other steps | [Hooks](./hooks.md) |
+| Hook into lifecycle events | [Hooks](./hooks.md) |
 | Control who can talk to the bot | [Access Control](./access.md) |
 
 ::: tip Need help?

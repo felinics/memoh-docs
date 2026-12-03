@@ -8,6 +8,8 @@ Bot Hooks let a bot run small automation rules around tools, conversation turns,
 
 Open a bot's **Detail Page** and go to the **Hooks** tab to edit this file from the UI.
 
+---
+
 ## Hooks Tab
 
 The Hooks tab is a JSON editor for the bot's hook configuration. It can:
@@ -32,6 +34,8 @@ If the file is missing, the UI and service create an empty enabled config:
 ```
 
 The tab does not provide a visual rule builder. Edit the JSON directly.
+
+---
 
 ## Configuration Structure
 
@@ -102,6 +106,8 @@ The `matcher` target is selected from the hook request in this order:
 - `extra.command`, `extra.path`, `extra.operation`, or `extra.scope`
 - the event name
 
+---
+
 ## Action Types
 
 Two action types are supported: `command` and `tool`.
@@ -167,6 +173,8 @@ A `tool` action calls an available bot tool by name with the configured `input`.
 
 `mcp_tool` is reserved in the codebase but currently rejected.
 
+---
+
 ## Decisions And Errors
 
 Actions may return one of these decisions:
@@ -185,6 +193,8 @@ Actions may return one of these decisions:
 | `ignore` | Log and continue to the next action. |
 | `fail` | Return the action error. This is the default. |
 | `block` | Convert the failure into a `deny` decision. |
+
+---
 
 ## Event Catalog
 
@@ -227,6 +237,8 @@ The Hooks tab loads the event catalog from `/bots/{bot_id}/hooks/events`. Events
 | `AfterOutboundMessage` | Messaging | No | Catalog-only for now. |
 | `ChannelDeliveryFailed` | Messaging | No | Catalog-only for now. |
 
+---
+
 ## Testing Hooks
 
 Use the **Test** section in the Hooks tab to run a synthetic event:
@@ -238,6 +250,8 @@ Use the **Test** section in the Hooks tab to run a synthetic event:
 
 The test path uses the effective config and runs real actions. Avoid destructive commands or tool calls in test payloads unless that is what you intend to verify.
 
+---
+
 ## Safety Notes
 
 Hooks execute inside the bot workspace. Treat them like any other code that runs there.
@@ -248,6 +262,8 @@ Hooks execute inside the bot workspace. Treat them like any other code that runs
 - Do not store long-lived secrets directly in `hooks.json`.
 - Prefer narrow `matcher` expressions for risky hooks.
 - Remember that command actions receive the hook request on stdin, which can include message text, tool inputs, paths, and errors.
+
+---
 
 ## Related Pages
 

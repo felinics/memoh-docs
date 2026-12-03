@@ -6,6 +6,8 @@ Memoh 支持 **Model Context Protocol (MCP)**，让 Bot 接外部工具与上下
 
 MCP 把「外部数据、外部工具」用相对统一的方式接进来。你在 Bot **MCP** tab 里手配，或从 [应用市场](./supermarket.md) 装模板再进编辑器改。
 
+---
+
 ## 连接类型
 
 ### 1. Stdio（本机进程）
@@ -29,6 +31,8 @@ MCP 把「外部数据、外部工具」用相对统一的方式接进来。你�
 | **Headers** | 如鉴权头 |
 | **Transport** | `http` 或 `sse` |
 
+---
+
 ## OAuth
 
 有的 MCP 服要走 OAuth。Memoh 支持完整的 MCP OAuth 流程：
@@ -40,6 +44,8 @@ MCP 把「外部数据、外部工具」用相对统一的方式接进来。你�
 
 也可看状态、**Revoke** 清掉 token。
 
+---
+
 ## 操作
 
 - **Add Connection**：加一条，选类型，填表。
@@ -49,9 +55,13 @@ MCP 把「外部数据、外部工具」用相对统一的方式接进来。你�
 - **Search**：按名或 id 找。
 - **Batch Delete**：多选删除。
 
+---
+
 ## 工具发现
 
 连接 active 后，Memoh 会拉该服暴露的工具。点进连接可看 **Tools** 列表。需要时点 **Probe** 手动刷新。
+
+---
 
 ## 和 Bot 怎么配合
 

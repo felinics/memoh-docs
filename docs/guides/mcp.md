@@ -8,6 +8,8 @@ MCP provides a standardized way for bots to access external data sources and too
 
 You can configure connections manually from the **MCP** tab, or start from a curated template in **[Supermarket](./supermarket.md)** and then review the prefilled draft in the bot editor.
 
+---
+
 ## Connection Types
 
 Configure MCP connections from the **MCP** tab in the Bot Detail page.
@@ -33,6 +35,8 @@ This type of connection connects to a remote MCP server over the network.
 | **Headers** | Custom HTTP headers (e.g., for authentication). |
 | **Transport** | Choose between `http` or `sse` (Server-Sent Events). |
 
+---
+
 ## OAuth Authentication
 
 Some MCP servers require OAuth-based authentication. Memoh supports the full MCP OAuth flow:
@@ -48,6 +52,8 @@ You can also:
 - **Check status** — View the current OAuth token status.
 - **Revoke** — Remove the stored OAuth token.
 
+---
+
 ## Operations
 
 - **Add Connection**: Click **Add**, choose the type, and fill in the configuration.
@@ -56,6 +62,8 @@ You can also:
 - **Toggle Active**: Enable or disable specific connections without deleting them.
 - **Search**: Quickly find a connection by name or ID.
 - **Batch Delete**: Select multiple connections and delete them at once.
+
+---
 
 ## Tool Discovery
 
@@ -66,6 +74,8 @@ Once an MCP connection is active, Memoh automatically discovers the tools expose
 3. The bot will use these tools automatically during conversations when relevant.
 
 You can also use the **Probe** button to manually refresh the tool list from the server.
+
+---
 
 ## Bot Interaction
 

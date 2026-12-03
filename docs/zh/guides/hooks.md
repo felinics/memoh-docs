@@ -8,6 +8,8 @@ Bot Hooks 可以让 Bot 在工具调用、对话 turn、记忆、workspace 活�
 
 打开 Bot **详情页**，进入 **Hooks** tab，就可以从 UI 编辑这个文件。
 
+---
+
 ## Hooks Tab
 
 Hooks tab 是 Bot hook 配置的 JSON 编辑器。它可以：
@@ -32,6 +34,8 @@ Hooks tab 是 Bot hook 配置的 JSON 编辑器。它可以：
 ```
 
 这个 tab 不提供可视化规则构建器，需要直接编辑 JSON。
+
+---
 
 ## 配置结构
 
@@ -102,6 +106,8 @@ Hook 字段：
 - `extra.command`、`extra.path`、`extra.operation` 或 `extra.scope`
 - 事件名称
 
+---
+
 ## Action 类型
 
 目前支持两类 action：`command` 和 `tool`。
@@ -167,6 +173,8 @@ Hook 字段：
 
 `mcp_tool` 在代码里是保留类型，但目前会被拒绝。
 
+---
+
 ## 决策与错误
 
 action 可以返回这些 decision：
@@ -185,6 +193,8 @@ action 可以返回这些 decision：
 | `ignore` | 记录并继续下一个 action。 |
 | `fail` | 返回 action 错误。默认值。 |
 | `block` | 把失败转换为 `deny` decision。 |
+
+---
 
 ## 事件目录
 
@@ -227,6 +237,8 @@ Hooks tab 会从 `/bots/{bot_id}/hooks/events` 加载事件目录。标记为 ru
 | `AfterOutboundMessage` | 消息 | 否 | 目前仅存在于事件目录。 |
 | `ChannelDeliveryFailed` | 消息 | 否 | 目前仅存在于事件目录。 |
 
+---
+
 ## 测试 Hooks
 
 在 Hooks tab 的 **Test** 区域可以运行一条合成事件：
@@ -238,6 +250,8 @@ Hooks tab 会从 `/bots/{bot_id}/hooks/events` 加载事件目录。标记为 ru
 
 测试路径使用 effective config，并且会真正执行 action。除非你就是要验证破坏性命令或工具调用，否则不要在测试 payload 里触发它们。
 
+---
+
 ## 安全注意事项
 
 Hooks 会在 Bot workspace 里实际执行。请把它们当成跑在那里的代码来对待。
@@ -248,6 +262,8 @@ Hooks 会在 Bot workspace 里实际执行。请把它们当成跑在那里的�
 - 不要把长期有效的 secrets 直接写进 `hooks.json`。
 - 对高风险 hooks 使用尽量窄的 `matcher`。
 - 记住 command action 会通过 stdin 收到 hook 请求，其中可能包含消息文本、工具输入、路径和错误信息。
+
+---
 
 ## 相关页面
 

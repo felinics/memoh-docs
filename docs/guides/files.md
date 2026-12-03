@@ -2,6 +2,8 @@
 
 Every Memoh bot has its own workspace filesystem. In server deployments this usually lives inside the bot's container-backed workspace; in trusted desktop/local mode it may be a local workspace directory. You can manage this filesystem directly from the **Files** tab in the bot detail page.
 
+---
+
 ## Operations
 
 The **FileManager** component provides a familiar file-browsing experience with a toolbar, directory tree, and integrated editor.
@@ -19,6 +21,8 @@ The **FileManager** component provides a familiar file-browsing experience with 
 - **Delete**: Remove files or folders (with recursive support for directories).
 - **Download**: Retrieve a file from the bot workspace back to your local machine.
 
+---
+
 ## Viewing and Editing
 
 The integrated **FileViewer** allows you to interact with the bot's files without leaving the app.
@@ -32,6 +36,8 @@ The integrated **FileViewer** allows you to interact with the bot's files withou
 ### Images
 
 - **Preview**: Click an image file (e.g., `.png`, `.jpg`, `.webp`) to see a visual preview directly in the file manager.
+
+---
 
 ## Bot Interaction with Files
 
