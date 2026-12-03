@@ -45,11 +45,11 @@ Grok Build 的内置工具遵循它自己的权限模式：
 | **自动判断** | 由 Grok 判断哪些操作可以安全执行，不再逐一询问。 |
 | **全部批准** | 所有操作直接批准，不再询问；Memoh 工具权限仍然生效。 |
 
-Bot 的 **工具审核** 规则只约束 Memoh 提供的工具。Grok Build 发来的询问会以卡片展示，由持有对应 workspace 权限的用户决定。Grok Build 只能从最新一轮分叉对话。
+Bot 的 **工具审核** 规则只约束 Memoh 提供的工具。Grok Build 发来的询问会以卡片展示，由持有对应 workspace 权限的用户决定。Grok Build 只能从最新一轮分叉对话。Grok Build 不需要 adapter：它原生支持 ACP，Memoh 运行的是作为受管 workspace 依赖提供的 `grok` CLI。
 
 ## Adapter 自动升级
 
-Codex 和 Claude Code 的 adapter 是 npm 包。Memoh 每次服务进程启动后（按 bot）解析一次 npm 上的最新版本并启动它，adapter 的修复不需要升级 Memoh 就能拿到。解析或启动失败时回退到 workspace 镜像里内置的版本，直到下次服务重启。Grok Build 不需要 adapter：它原生支持 ACP，Memoh 运行的是作为受管 workspace 依赖提供的 `grok` CLI。
+Codex 和 Claude Code 的 adapter 是 npm 包。Memoh 每次服务进程启动后（按 bot）解析一次 npm 上的最新版本并启动它，adapter 的修复不需要升级 Memoh 就能拿到。解析或启动失败时回退到 workspace 镜像里内置的版本，直到下次服务重启。
 
 ---
 

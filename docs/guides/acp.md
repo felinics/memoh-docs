@@ -35,7 +35,7 @@ In the Codex settings, click **Use Device Code**. Memoh shows a verification URL
 
 ### Grok Build {#grok-build}
 
-Grok Build authenticates with an xAI API key or your Grok account. While creating a bot you can only provide an API key; Grok account sign-in is available in the agent's settings once the bot exists. Memoh shows a verification page and a one-time code — confirm it only on the accounts.x.ai address shown there — and finishes authorization automatically. Memoh encrypts the agent's Grok credentials and provides them to Grok Build only at runtime.
+Grok Build authenticates with an xAI API key or your Grok account. While creating a bot you can only provide an API key; Grok account sign-in is available in the agent's settings once the bot exists. Memoh shows a verification page and a one-time code (confirm it only on the accounts.x.ai address shown there) and finishes authorization automatically. Memoh encrypts the agent's Grok credentials and provides them to Grok Build only at runtime.
 
 Grok Build applies its own permission mode to its built-in tools:
 
@@ -45,11 +45,11 @@ Grok Build applies its own permission mode to its built-in tools:
 | **Auto** | Let Grok decide which operations are safe to run without asking. |
 | **Always approve** | Approve every operation without asking. Memoh's own tool permissions still apply. |
 
-The bot's **Tool Approval** rules govern only the tools Memoh provides. When Grok Build asks for approval, Memoh shows the request as a card for a user with the matching workspace permission to decide. Grok Build can fork a conversation only from its latest turn.
+The bot's **Tool Approval** rules govern only the tools Memoh provides. When Grok Build asks for approval, Memoh shows the request as a card for a user with the matching workspace permission to decide. Grok Build can fork a conversation only from its latest turn. Grok Build needs no adapter: it speaks ACP natively, and Memoh runs the `grok` CLI provided as a managed workspace dependency.
 
 ## Adapter Updates
 
-The Codex and Claude Code adapters are npm-backed. Memoh resolves the adapter's latest published version once per server run (per bot) and launches that version, so adapter fixes arrive without upgrading Memoh itself. If the lookup or launch fails, Memoh falls back to the adapter version bundled in the workspace image until the next server restart. Grok Build needs no adapter: it speaks ACP natively, and Memoh runs the `grok` CLI provided as a managed workspace dependency.
+The Codex and Claude Code adapters are npm-backed. Memoh resolves the adapter's latest published version once per server run (per bot) and launches that version, so adapter fixes arrive without upgrading Memoh itself. If the lookup or launch fails, Memoh falls back to the adapter version bundled in the workspace image until the next server restart.
 
 ---
 

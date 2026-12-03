@@ -30,7 +30,7 @@ See [Browser / Computer Use](./guides/browser-computer-use.md).
 
 ### Keep scheduled-task sessions tidy {#2026-10-19-schedule-sessions}
 
-Tasks that start a new session on every run no longer crowd **Recents**. In the **Schedule** panel, click a task's card to list the session from each run — failed runs are marked — and open any of them. **Edit** now lives in the card's **…** menu.
+Tasks that start a new session on every run no longer crowd **Recents**. In the **Schedule** panel, click a task's card to list the session from each run (failed runs are marked) and open any of them. **Edit** now lives in the card's **…** menu.
 
 Cleaning up is quicker too: choose **Select** from a session's menu (or right-click it; long-press on mobile), tick as many sessions as you like, and delete them in one go.
 
