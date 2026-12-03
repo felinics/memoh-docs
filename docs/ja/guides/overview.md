@@ -50,7 +50,7 @@ Bot は自分でスケジュールタスクを登録し、毎週届けてくれ�
 
 ## 次のステップ
 
-- [クイックスタート](./quick-start.md) — アプリのインストールからチャットプラットフォームへの接続まで、約 15 分。
-- [Bot](./working-with-bots.md) — Bot をタブごとに設定します。
-- [チャネル](../integrations/channels/index.md) — 各チャットプラットフォームの接続方法。
-- [ヘルプセンター](https://memoh.ai/help) — サブスクリプション、請求、アカウントの質問。
+- [クイックスタート](./quick-start.md)：アプリのインストールからチャットプラットフォームへの接続まで、約 15 分。
+- [Bot](./working-with-bots.md)：Bot をタブごとに設定します。
+- [チャネル](../integrations/channels/index.md)：各チャットプラットフォームの接続方法。
+- [ヘルプセンター](https://memoh.ai/help)：サブスクリプション、請求、アカウントの質問。
