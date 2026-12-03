@@ -64,10 +64,17 @@ const references = [
       { text: 'Коннекторы (Connect-It)', link: '/ru/self-hosted/connectors.md' },
     ],
   },
+  {
+    text: 'Приложение',
+    items: [
+      { text: 'Глоссарий', link: '/ru/glossary.md' },
+    ],
+  },
 ]
 
 export const ru = {
   '/ru/guides/': references,
   '/ru/integrations/': references,
   '/ru/self-hosted/': references,
+  '/ru/glossary': references,
 }

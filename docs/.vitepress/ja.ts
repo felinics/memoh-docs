@@ -64,10 +64,17 @@ const references = [
       { text: 'コネクター（Connect-It）', link: '/ja/self-hosted/connectors.md' },
     ],
   },
+  {
+    text: '付録',
+    items: [
+      { text: '用語集', link: '/ja/glossary.md' },
+    ],
+  },
 ]
 
 export const ja = {
   '/ja/guides/': references,
   '/ja/integrations/': references,
   '/ja/self-hosted/': references,
+  '/ja/glossary': references,
 }

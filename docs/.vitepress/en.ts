@@ -64,10 +64,17 @@ const references = [
       { text: 'Connectors (Connect-It)', link: '/self-hosted/connectors.md' },
     ],
   },
+  {
+    text: 'Appendix',
+    items: [
+      { text: 'Glossary', link: '/glossary.md' },
+    ],
+  },
 ]
 
 export const en = {
   '/guides/': references,
   '/integrations/': references,
   '/self-hosted/': references,
+  '/glossary': references,
 }

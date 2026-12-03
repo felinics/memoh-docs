@@ -64,10 +64,17 @@ const references = [
       { text: '连接器（Connect-It）', link: '/zh/self-hosted/connectors.md' },
     ],
   },
+  {
+    text: '附录',
+    items: [
+      { text: '术语表', link: '/zh/glossary.md' },
+    ],
+  },
 ]
 
 export const zh = {
   '/zh/guides/': references,
   '/zh/integrations/': references,
   '/zh/self-hosted/': references,
+  '/zh/glossary': references,
 }
