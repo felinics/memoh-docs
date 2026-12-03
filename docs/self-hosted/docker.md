@@ -26,13 +26,13 @@ The Docker Compose stack consists of multiple services. Some are always started,
 
 ### Connect-It Connectors
 
-The **connect-it** container runs [Connect-It](https://github.com/memohai/connect-it), the service behind bot [connectors](./connectors.md) — it links third-party services such as GitHub and Notion to bots via OAuth or API keys. It shares Memoh's PostgreSQL instance with its data isolated in a separate `connect_it` schema, and manages its own migrations.
+The **connect-it** container runs [Connect-It](https://github.com/memohai/connect-it), the service behind bot [connectors](./connectors.md). It links third-party services such as GitHub and Notion to bots via OAuth or API keys. It shares Memoh's PostgreSQL instance with its data isolated in a separate `connect_it` schema, and manages its own migrations.
 
 The install script manages Connect-It end to end:
 
-- **Fresh installs** enable it by default (`MEMOH_CONNECT_IT_MODE=embedded`, Compose profile `connectors`); connectors work out of the box without creating a token in the Connect-It admin console by hand.
+- **Fresh installs** enable it by default (`MEMOH_CONNECT_IT_MODE=embedded`, Compose profile `connectors`); connectors work right after install, without creating a token in the Connect-It admin console by hand.
 - **Upgrades** keep it off unless it was already enabled; to turn it on, rerun the install script with `MEMOH_CONNECT_IT_MODE=embedded`.
-- All credentials — admin password, AES key, cookie secret, and the server-to-server API token — are generated once, written to `.env`, and reused across upgrades. Switching modes later does not lose existing connections.
+- All credentials (admin password, AES key, cookie secret, and the server-to-server API token) are generated once, written to `.env`, and reused across upgrades. Switching modes later does not lose existing connections.
 
 After install, the Connect-It admin console is at `http://localhost:8421` (user `admin`; the generated password is printed at the end of the install and stored in `.env`).
 
@@ -72,7 +72,7 @@ The script will:
 7. Generate `config.toml` from the Docker template with your settings when needed
 8. Refuse to upgrade legacy SQLite installs (PostgreSQL is the only supported database; choose a clean reinstall instead)
 9. Pin Memoh Docker image versions to the release (for example, `v0.13.0` uses image tag `0.13.0`)
-10. Provision co-hosted Connect-It on fresh installs — generate its credentials once, persist them in `.env`, and add the `connectors` profile (see [Connect-It Connectors](#connect-it-connectors))
+10. Provision co-hosted Connect-It on fresh installs: generate its credentials once, persist them in `.env`, and add the `connectors` profile (see [Connect-It Connectors](#connect-it-connectors))
 11. Start `docker-compose.yml` (core services), adding the `connectors` and `webhook-tunnel` profiles when enabled
 12. Print recent database, migration, and server logs automatically if startup fails
 
@@ -152,11 +152,11 @@ cd Memoh
 cp conf/app.docker.toml config.toml
 ```
 
-Edit `config.toml` — at minimum change:
+Edit `config.toml`. At minimum, change:
 
-- `admin.password` — Admin password
-- `auth.jwt_secret` — Generate with `openssl rand -base64 32`
-- `postgres.password` — Database password (also set `POSTGRES_PASSWORD` env var to match)
+- `admin.password`: Admin password
+- `auth.jwt_secret`: Generate with `openssl rand -base64 32`
+- `postgres.password`: Database password (also set `POSTGRES_PASSWORD` env var to match)
 
 Then start the core services:
 
@@ -168,7 +168,7 @@ Add `--profile connectors` for co-hosted Connect-It and `--profile webhook-tunne
 
 > On macOS or if your user is in the `docker` group, `sudo` is not required.
 
-> **Important**: `docker-compose.yml` mounts `./config.toml` by default. You must create this file before starting — running without it will fail.
+> **Important**: `docker-compose.yml` mounts `./config.toml` by default. You must create this file before starting; running without it will fail.
 
 To enable [connectors](./connectors.md) in a manual deployment, generate the Connect-It credentials yourself and add the `connectors` profile:
 
@@ -182,7 +182,7 @@ POSTGRES_PASSWORD=your-db-password \
 docker compose --profile connectors up -d
 ```
 
-Keep the same values across restarts (for example in an `.env` file) — the API token is what Memoh presents to Connect-It, and the secret key encrypts stored credentials. The install script does all of this automatically.
+Keep the same values across restarts (for example in an `.env` file). The API token is what Memoh presents to Connect-It, and the secret key encrypts stored credentials. The install script does all of this automatically.
 
 ### China Mainland Mirror
 
@@ -244,7 +244,7 @@ The `config.toml` file controls all server behavior. Here is a summary of the av
 
 ## Multi-Instance Deployments
 
-A single-instance deployment needs none of this — session state lives in process memory by default, with a durable ledger in the database.
+A single-instance deployment needs none of this: session state lives in process memory by default, with a durable ledger in the database.
 
 To run more than one Memoh server instance behind a load balancer, agent-turn session state must move to a shared backend. Configure the `[session_runtime]` block:
 
@@ -262,7 +262,7 @@ url = "redis://redis:6379/0"
 
 Notes:
 
-- `redis` speaks the Redis protocol; Valkey works too. The bundled Docker Compose stack does not include a Redis/Valkey service — add your own.
+- `redis` speaks the Redis protocol; Valkey works too. The bundled Docker Compose stack does not include a Redis/Valkey service, so add your own.
 - Setting `cluster = true` with the `memory` backend fails at startup by design.
 - With the Redis backend, the server checks Redis health at startup and refuses to start if it is unreachable.
 

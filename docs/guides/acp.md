@@ -6,8 +6,6 @@ Two agent profiles ship with Memoh: **Codex** and **Claude Code**. Treat them as
 
 ACP agents run inside the bot's container workspace, so the bot must use a container-backed workspace backend.
 
----
-
 ## Setup Flow
 
 1. Open a bot's **Detail Page** and go to the **Agents** tab.
@@ -30,13 +28,11 @@ A row shows one of three states: **Needs setup** (enabled but missing credential
 
 In the Codex settings, click **Use Device Code**. Memoh shows a verification URL and a one-time user code, and finishes authorization automatically once you approve it on OpenAI's page.
 
-> Only enter the code on the displayed OpenAI verification URL — device codes can be used for phishing.
+> Only enter the code on the displayed OpenAI verification URL.
 
 ## Adapter Updates
 
 The Codex and Claude Code adapters are npm-backed. Memoh resolves the adapter's latest published version once per server run (per bot) and launches that version, so adapter fixes arrive without upgrading Memoh itself. If the lookup or launch fails, Memoh falls back to the adapter version bundled in the workspace image until the next server restart.
-
----
 
 ## Reasoning Effort
 
@@ -48,8 +44,6 @@ When the active agent supports it, you can pick a reasoning effort per session f
 
 If a previously chosen effort becomes unavailable, Memoh refreshes the agent's options and asks you to pick again instead of failing silently.
 
----
-
 ## Attachments
 
 ACP agent sessions support message attachments:
@@ -60,19 +54,13 @@ ACP agent sessions support message attachments:
 
 If an attachment cannot be delivered to the agent, Memoh reports a clear error in chat instead of silently dropping it.
 
----
-
 ## Default Agent
 
-In the bot's interaction settings you can pick a **Default Agent** — Memoh itself or any enabled, fully configured ACP agent. The default applies to newly created one-on-one sessions only; existing sessions and group discuss conversations are not affected.
-
----
+In the bot's interaction settings you can pick a **Default Agent**: Memoh itself or any enabled, fully configured ACP agent. The default applies to newly created one-on-one sessions only; existing sessions and group discuss conversations are not affected.
 
 ## ACP Agent Sessions
 
 ACP work uses the `acp_agent` session type. These sessions are created and managed by the Agents/ACP workflow, not through normal `/new chat` or `/new discuss` routing. In the app, you can filter sessions by `acp_agent` to find coding-agent work separately from everyday conversations.
-
----
 
 ## Related Pages
 

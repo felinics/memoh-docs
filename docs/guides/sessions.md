@@ -2,15 +2,11 @@
 
 A **Session** is an independent conversation thread between a user and a bot. Each session maintains its own context window and message history, allowing the bot to focus on a specific topic or task without interference from other conversations.
 
----
-
 ## Concept: Conversation Isolation
 
 When you chat with a bot, your messages are grouped into a session. The bot uses the session's history to maintain context. Starting a new session resets this context, giving you a fresh conversation without losing the previous one.
 
-Sessions are scoped per bot — each bot manages its own set of sessions independently.
-
----
+Sessions are scoped per bot: each bot manages its own set of sessions independently.
 
 ## Session Types
 
@@ -45,17 +41,15 @@ Only **Chat** and **Discuss** sessions are directly created from normal user con
 
 In practice, `discuss` is what makes Memoh feel less like a synchronous chatbot and more like a participant that can decide whether to join in.
 
----
-
 ## Starting a New Session with `/new`
 
 The `/new` slash command creates a fresh session on the current conversation route, resetting the active session context without deleting old history.
 
 Supported forms:
 
-- `/new` — create a new session using the default session type for the current context
-- `/new chat` — force a normal chat session
-- `/new discuss` — force a discuss session
+- `/new`: create a new session using the default session type for the current context
+- `/new chat`: force a normal chat session
+- `/new discuss`: force a discuss session
 
 ACP Agent sessions are not created through `/new`. They are started from the chat workspace after an ACP-compatible agent has been enabled on the bot.
 
@@ -93,17 +87,15 @@ The app provides a session sidebar where you can:
 - Filter sessions by type (`chat`, `discuss`, `schedule`, `subagent`, `acp_agent`).
 - Rename or delete sessions.
 
----
-
 ## Managing Sessions
 
 ### Viewing Sessions
 
 In the app, the session sidebar lists all sessions for the currently selected bot. Each entry shows:
 
-- **Title** — The session name (auto-generated or user-defined).
-- **Type** — The session type icon.
-- **Last Activity** — When the session was last active.
+- **Title**: The session name (auto-generated or user-defined).
+- **Type**: The session type icon.
+- **Last Activity**: When the session was last active.
 
 For everyday chat use, `chat` and `discuss` sessions are intentionally shown together because they both represent user-facing conversation threads.
 
@@ -115,28 +107,24 @@ Click on a session title to rename it. This helps organize conversations by topi
 
 Remove sessions you no longer need. Deleting a session removes its message history permanently.
 
----
-
 ## Session Status Panel
 
 The session status panel provides a compact runtime summary for the active session. It is the same information surfaced by `/status`.
 
 Key fields include:
 
-- **Messages** — total message count in the session
-- **Context Usage** — current used tokens relative to the selected model's `context_window`
-- **Cache Hit Rate** — how much of the input came from cache reads
-- **Cache Read / Cache Write** — token counts associated with caching
-- **Skills** — effective skills used by the session
+- **Messages**: total message count in the session
+- **Context Usage**: current used tokens relative to the selected model's `context_window`
+- **Cache Hit Rate**: how much of the input came from cache reads
+- **Cache Read / Cache Write**: token counts associated with caching
+- **Skills**: effective skills used by the session
 
 The panel also exposes **Compact Now**, which triggers immediate [Context Compaction](./compaction.md) for the current session.
-
----
 
 ## How Sessions Relate to Other Features
 
 - **Discuss** sessions are optimized for channels where the bot should observe and selectively speak, especially in group conversations.
 - **Schedule** sessions are created when a scheduled task runs. Check these to see the results of cron-triggered commands.
-- **Subagent** sessions track delegated tasks. They show the independent work context of each subagent invocation. Subagents get nearly the parent bot's full tool set — including workspace, browser, memory, and MCP tools — but they cannot message users directly, ask the user questions, or spawn further subagents. When delegating, the bot can pick a different chat model per subagent and optionally fork its current conversation context into the subagent. The session info panel shows the bot's currently active subagents.
+- **Subagent** sessions track delegated tasks. They show the independent work context of each subagent invocation. Subagents get nearly the parent bot's full tool set (including workspace, browser, memory, and MCP tools), but they cannot message users directly, ask the user questions, or spawn further subagents. When delegating, the bot can pick a different chat model per subagent and optionally fork its current conversation context into the subagent. The session info panel shows the bot's currently active subagents.
 - **ACP Agent** sessions track coding-agent work started from the chat workspace through the Agents/ACP integration.
-- **Memory** is shared across all sessions for a bot — memories extracted from one session are available in all others.
+- **Memory** is shared across all sessions for a bot: memories extracted from one session are available in all others.

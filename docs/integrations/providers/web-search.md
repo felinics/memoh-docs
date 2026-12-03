@@ -6,8 +6,6 @@ Memoh allows you to connect your Bot to various search engines, enabling it to b
 
 A **Search Provider** is a connection to a specific search API (like Brave, Google, or Bing). Once configured, it becomes a tool that your Bot can use during conversation.
 
----
-
 ## Supported Search Engines
 
 Configure your search engines from the **Search Provider** page in the sidebar.
@@ -21,8 +19,6 @@ Configure your search engines from the **Search Provider** page in the sidebar.
 | **SearxNG** | Connect to your own self-hosted search aggregator. |
 | **DuckDuckGo** | Privacy-focused search. |
 | **Other Providers**| Sogou, Serper, Jina, Exa, Bocha, Yandex. |
-
----
 
 ## Configuration Flow
 
@@ -40,16 +36,12 @@ Configure your search engines from the **Search Provider** page in the sidebar.
 - **Edit**: Select a provider from the sidebar and update its configuration in the form on the right.
 - **Delete**: Use the **Delete Provider** button in the provider settings form.
 
----
-
 ## Assigning a Search Provider to a Bot
 
 1. Navigate to the **Bots** page and select your bot.
 2. Go to the **General** tab.
 3. Find the **Search Provider** dropdown and select the provider you created.
 4. Click **Save**.
-
----
 
 ## Bot Interaction
 

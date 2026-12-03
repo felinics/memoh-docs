@@ -38,7 +38,7 @@ const references = [
     items: [
       { text: '拡張機能の選び方', link: '/ja/guides/extensions.md' },
       { text: 'Agents / ACP', link: '/ja/guides/acp.md' },
-      { text: '承認と信頼', link: '/ja/guides/approvals.md' },
+      { text: '責任の範囲', link: '/ja/guides/approvals.md' },
       { text: 'アクセス制御', link: '/ja/guides/access.md' },
       { text: 'ワークスペース', link: '/ja/guides/container.md' },
       { text: 'Browser / Computer Use', link: '/ja/guides/browser-computer-use.md' },
@@ -64,9 +64,16 @@ const references = [
       { text: 'コネクター（Connect-It）', link: '/ja/self-hosted/connectors.md' },
     ],
   },
+  {
+    text: '付録',
+    items: [
+      { text: '用語集', link: '/ja/glossary.md' },
+    ],
+  },
 ]
 
 export const ja = {
+  '/ja/glossary': references,
   '/ja/guides/': references,
   '/ja/integrations/': references,
   '/ja/self-hosted/': references,

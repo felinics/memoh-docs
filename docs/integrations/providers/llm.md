@@ -9,8 +9,6 @@ To use Memoh effectively, you usually configure:
 
 Chat and embedding providers/models are managed from the **Models** page in the app. Speech models are managed from the **Speech** settings page, and transcription models are managed from the Transcription settings page.
 
----
-
 ## Provider Basics
 
 A **provider** stores connection information for one upstream service, such as:
@@ -26,11 +24,11 @@ Typical examples include OpenAI-compatible endpoints, Anthropic, Google Gemini, 
 Providers are created from a **template catalog**. Each template carries the right client type, base URL, and a curated model list, so you usually only fill in an API key.
 
 1. Open the **Models** page from the settings sidebar.
-2. Click **Add Provider** and pick a template — the list only shows templates you have not configured yet, and it is searchable (including localized vendor names).
+2. Click **Add Provider** and pick a template. The list only shows templates you have not configured yet, and it is searchable (including localized vendor names).
 3. Fill in the credentials the template asks for.
 4. Save. The provider and its preset models materialize on save.
 
-Bundled templates include OpenAI, Anthropic, Google, OpenRouter, DeepSeek, **Zhipu AI (bigmodel.cn)**, Z.AI, Azure OpenAI, Cerebras, Cloudflare, Fireworks, Perplexity, Together, and more. Note that **Zhipu AI** (`open.bigmodel.cn`, mainland-China accounts) and **Z.AI** (`api.z.ai`, international accounts) are separate templates with separate API-key namespaces — pick the one matching where your key was issued.
+Bundled templates include OpenAI, Anthropic, Google, OpenRouter, DeepSeek, **Zhipu AI (bigmodel.cn)**, Z.AI, Azure OpenAI, Cerebras, Cloudflare, Fireworks, Perplexity, Together, and more. Note that **Zhipu AI** (`open.bigmodel.cn`, mainland-China accounts) and **Z.AI** (`api.z.ai`, international accounts) are separate templates with separate API-key namespaces, so pick the one matching where your key was issued.
 
 You can still create a fully custom provider when no template fits.
 
@@ -72,17 +70,15 @@ Memoh currently supports these client types:
 
 Speech and transcription client types are for audio workflows, not for chat. Configure speech through the **Speech** settings page and transcription through the Transcription settings page. Exact model and voice availability depends on the configured provider template and upstream account.
 
----
-
 ## OAuth-Based Providers
 
 Most provider types use a normal API key. Two notable exceptions are `openai-codex` and `github-copilot`. Both authenticate with **device authorization** through the same flow, and neither shows an API key field:
 
-1. Create and **save** the provider first — authorization is only available from the saved provider's details panel.
+1. Create and **save** the provider first. Authorization is only available from the saved provider's details panel.
 2. In the **Account** section, click **Connect**. Memoh shows a verification URL and a one-time user code with an expiry countdown.
 3. Click **Copy & Open**, enter the code on the provider's verification page, and Memoh completes authorization automatically.
 
-> Only enter the code on the displayed verification URL — device codes can be used for phishing.
+> Only enter the code on the displayed verification URL.
 
 The connected account is shown on the provider afterwards, and **Revoke** disconnects it.
 
@@ -106,13 +102,11 @@ Copilot credentials used to be stored per user. They are now a single provider-l
 
 ### Managed Model Catalogs
 
-For both OAuth providers, the model list is a **managed catalog** fetched live from the upstream service (Codex has no static model list at all — it always reflects what your ChatGPT account can use):
+For both OAuth providers, the model list is a **managed catalog** fetched live from the upstream service (Codex has no static model list at all; it always reflects what your ChatGPT account can use):
 
 - The catalog syncs automatically after device authorization, and you can re-import at any time.
 - Models that disappear from the upstream catalog are marked unavailable rather than deleted.
 - Re-importing is an upsert: newly discovered capabilities are filled in without overwriting your own model configuration.
-
----
 
 ## Importing Models
 
@@ -133,9 +127,7 @@ Each model row on the provider detail page has an **enable switch**. Disabled mo
 The defaults differ by how the model was created:
 
 - Models you add **manually** start enabled.
-- Models created by **bulk import** start **disabled**, so importing a large catalog does not flood every picker — enable the ones you actually want to expose.
-
----
+- Models created by **bulk import** start **disabled**, so importing a large catalog does not flood every picker. Enable the ones you actually want to expose.
 
 ## Model Types
 
@@ -153,8 +145,6 @@ Important distinction:
 - The **Models** page is primarily where you manage `chat` and `embedding` models.
 - `speech` models are exposed through the **Speech** settings page.
 - `transcription` models are exposed through the Transcription settings page.
-
----
 
 ## Chat Model Configuration
 
@@ -198,8 +188,6 @@ Memoh now lets you assign an **Image Generation Model** to a bot. This model mus
 
 That keeps image generation separate from your default chat model when needed.
 
----
-
 ## Embedding Models
 
 Embedding models are used for semantic indexing and retrieval.
@@ -211,8 +199,6 @@ The required field is:
 | **Dimensions** | Vector size for the embedding output, such as `1536`. |
 
 Use embedding models with memory providers or any feature that relies on vector search.
-
----
 
 ## Speech And Transcription Models
 
@@ -240,8 +226,6 @@ Transcription models are managed from the Transcription settings page. Current t
 
 This separation matters because audio models have provider-specific voice, format, speed, pitch, language, and recognition settings that do not apply to chat or embedding models.
 
----
-
 ## Recommended Mental Model
 
 For most bots, think in terms of parallel model roles:
@@ -251,8 +235,6 @@ For most bots, think in terms of parallel model roles:
 - **Speech / transcription / image models** for side capabilities such as TTS, speech-to-text, and image generation
 
 You do not need to force one model to do everything.
-
----
 
 ## Next Steps
 

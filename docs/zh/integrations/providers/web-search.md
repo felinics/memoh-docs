@@ -6,8 +6,6 @@
 
 每个 Search Provider 是某一家的搜索 API（如 Brave、Google）。配好并绑到 Bot 后，需要新鲜事实时由模型去调。
 
----
-
 ## 支持哪些
 
 在侧栏 **Search Provider** 页配置搜索引擎。支持的引擎：
@@ -22,8 +20,6 @@
 | **DuckDuckGo** | 偏隐私 |
 | 其它 | 如搜狗、Serper、Jina、Exa、Bocha、Yandex 等 |
 
----
-
 ## 建一个
 
 1. 侧栏 **Search Provider**。
@@ -32,16 +28,12 @@
 
 **Edit** 改、**Delete** 删。
 
----
-
 ## 绑到 Bot
 
 1. **Bots** → Bot
 2. **General**
 3. **Search Provider** 下拉选中
 4. 保存
-
----
 
 ## Bot 怎么用
 

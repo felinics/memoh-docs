@@ -38,7 +38,7 @@ const references = [
     items: [
       { text: 'Choosing an Extension', link: '/guides/extensions.md' },
       { text: 'Agents / ACP', link: '/guides/acp.md' },
-      { text: 'Approvals and Trust', link: '/guides/approvals.md' },
+      { text: 'Boundaries of Responsibility', link: '/guides/approvals.md' },
       { text: 'Access Control', link: '/guides/access.md' },
       { text: 'Workspace', link: '/guides/container.md' },
       { text: 'Browser / Computer Use', link: '/guides/browser-computer-use.md' },
@@ -64,9 +64,16 @@ const references = [
       { text: 'Connectors (Connect-It)', link: '/self-hosted/connectors.md' },
     ],
   },
+  {
+    text: 'Appendix',
+    items: [
+      { text: 'Glossary', link: '/glossary.md' },
+    ],
+  },
 ]
 
 export const en = {
+  '/glossary': references,
   '/guides/': references,
   '/integrations/': references,
   '/self-hosted/': references,

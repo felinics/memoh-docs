@@ -26,13 +26,13 @@ Compose 里有多组服务。有的默认就起，有的通过 `--profile` 打�
 
 ### Connect-It 连接器
 
-**connect-it** 容器跑的是 [Connect-It](https://github.com/memohai/connect-it)，Bot [连接器](./connectors.md)背后的服务——通过 OAuth 或 API Key 把第三方服务（GitHub、Notion 这类）连给 Bot。它共用 Memoh 的 PostgreSQL，数据隔离在单独的 `connect_it` schema 里，迁移自己管。
+**connect-it** 容器跑的是 [Connect-It](https://github.com/memohai/connect-it)，Bot [连接器](./connectors.md)背后的服务，通过 OAuth 或 API Key 把第三方服务（GitHub、Notion 这类）连给 Bot。它共用 Memoh 的 PostgreSQL，数据隔离在单独的 `connect_it` schema 里，迁移自己管。
 
 安装脚本把 Connect-It 全程管起来：
 
-- **全新安装**默认启用（`MEMOH_CONNECT_IT_MODE=embedded`，Compose profile `connectors`），装完连接器功能开箱即用，不用手动进 Connect-It 管理台建 token 再抄回配置。
+- **全新安装**默认启用（`MEMOH_CONNECT_IT_MODE=embedded`，Compose profile `connectors`），装完就能用连接器，不用手动进 Connect-It 管理台建 token 再抄回配置。
 - **升级**时保持关闭，除非之前已经开过；想开的话带 `MEMOH_CONNECT_IT_MODE=embedded` 重跑一次安装脚本。
-- 全套凭据——管理台密码、AES 密钥、cookie secret、服务端之间的 API token——只生成一次，写进 `.env`，升级复用。之后切换模式也不会丢已有连接。
+- 全套凭据（管理台密码、AES 密钥、cookie secret、服务端之间的 API token）只生成一次，写进 `.env`，升级复用。之后切换模式也不会丢已有连接。
 
 装完后 Connect-It 管理台在 `http://localhost:8421`（账号 `admin`，密码是生成的，安装结束时会打印，也存在 `.env` 里）。
 
@@ -59,7 +59,7 @@ curl -fsSL https://memoh.sh | sh
 需要提权，脚本会只对 `docker` 命令使用 `sudo`。如果确实要以 root
 运行整个安装脚本，需要显式设置 `MEMOH_ALLOW_ROOT_INSTALL=true`。
 
-脚本会：检查 Docker/Compose；判断首次安装、升级或重装；交互问配置（工作区、数据目录、管理员、JWT、Postgres 密码、workspace backend 提示）；升级时自动复用已有 `config.toml`，保持数据库凭据和已有 PostgreSQL volume 一致；可选择清理重装并删除 Memoh 容器、volume 和 network；从 GitHub 取最新发布并克隆；按 Docker 模板生成 `config.toml`；拒绝升级遗留的 SQLite 安装（仅支持 PostgreSQL，需选择重装）；把 Memoh 镜像钉到发布版本（例如 `v0.13.0` 对应镜像 tag `0.13.0`）；全新安装时带起同机部署的 Connect-It——凭据只生成一次、写进 `.env`，并加上 `connectors` profile（见[上面](#connect-it-连接器)）；启动失败时打印数据库、迁移和 server 的近期日志。
+脚本会：检查 Docker/Compose；判断首次安装、升级或重装；交互问配置（workspace、数据目录、管理员、JWT、Postgres 密码、workspace backend 提示）；升级时自动复用已有 `config.toml`，保持数据库凭据和已有 PostgreSQL volume 一致；可选择清理重装并删除 Memoh 容器、volume 和 network；从 GitHub 取最新发布并克隆；按 Docker 模板生成 `config.toml`；拒绝升级遗留的 SQLite 安装（仅支持 PostgreSQL，需选择重装）；把 Memoh 镜像钉到发布版本（例如 `v0.13.0` 对应镜像 tag `0.13.0`）；全新安装时带起同机部署的 Connect-It，凭据只生成一次、写进 `.env`，并加上 `connectors` profile（见[上面](#connect-it-连接器)）；启动失败时打印数据库、迁移和 server 的近期日志。
 
 **静默安装**（全默认、无提问）：
 
@@ -67,7 +67,7 @@ curl -fsSL https://memoh.sh | sh
 curl -fsSL https://memoh.sh | sh -s -- -y
 ```
 
-静默时默认：工作区 `~/memoh`；数据 `~/memoh/data`；管理员 `admin` / `admin123`；JWT 随机；数据库 PostgreSQL（含 `pgvector` 边车）；Postgres 密码 `memoh123`；webhook 隧道默认关闭，除非设置 `MEMOH_WEBHOOK_TUNNEL_MODE=external`。
+静默时默认：workspace `~/memoh`；数据 `~/memoh/data`；管理员 `admin` / `admin123`；JWT 随机；数据库 PostgreSQL（含 `pgvector` 边车）；Postgres 密码 `memoh123`；webhook 隧道默认关闭，除非设置 `MEMOH_WEBHOOK_TUNNEL_MODE=external`。
 
 如果静默模式发现已有 Memoh 安装，会默认进入**升级**并复用之前的 `config.toml`。如果只发现 Docker 状态、但找不到可复用的 `config.toml`，脚本会退出并要求显式选择重装。
 
@@ -159,7 +159,7 @@ POSTGRES_PASSWORD=你的库密码 \
 docker compose --profile connectors up -d
 ```
 
-这些值要跨重启保持一致（比如放进 `.env`）——API token 是 Memoh 出示给 Connect-It 的凭证，密钥用来加密存储的凭据。一键脚本会把这些全部自动处理。
+这些值要跨重启保持一致（比如放进 `.env`）。API token 是 Memoh 出示给 Connect-It 的凭证，密钥用来加密存储的凭据。一键脚本会把这些全部自动处理。
 
 ### 大陆镜像源
 
@@ -219,7 +219,7 @@ docker compose -f docker-compose.yml -f docker/docker-compose.cn.yml up -d
 
 ## 多实例部署
 
-单实例部署完全不用管这节——会话状态默认在进程内存里，持久账本在数据库里。
+单实例部署完全不用管这节：会话状态默认在进程内存里，持久账本在数据库里。
 
 要在负载均衡后面跑多个 Memoh server 实例，agent turn 的会话状态必须挪到共享后端。配置 `[session_runtime]` 块：
 

@@ -38,9 +38,9 @@ const references = [
     items: [
       { text: '扩展能力怎么选', link: '/zh/guides/extensions.md' },
       { text: 'Agents / ACP', link: '/zh/guides/acp.md' },
-      { text: '审批与信任', link: '/zh/guides/approvals.md' },
+      { text: '责任边界', link: '/zh/guides/approvals.md' },
       { text: '访问控制', link: '/zh/guides/access.md' },
-      { text: '工作区', link: '/zh/guides/container.md' },
+      { text: 'Workspace', link: '/zh/guides/container.md' },
       { text: 'Browser / Computer Use', link: '/zh/guides/browser-computer-use.md' },
       { text: '技能', link: '/zh/guides/skills.md' },
       { text: '应用市场', link: '/zh/guides/supermarket.md' },
@@ -64,9 +64,16 @@ const references = [
       { text: '连接器（Connect-It）', link: '/zh/self-hosted/connectors.md' },
     ],
   },
+  {
+    text: '附录',
+    items: [
+      { text: '术语表', link: '/zh/glossary.md' },
+    ],
+  },
 ]
 
 export const zh = {
+  '/zh/glossary': references,
   '/zh/guides/': references,
   '/zh/integrations/': references,
   '/zh/self-hosted/': references,

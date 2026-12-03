@@ -33,7 +33,7 @@ Go to **Capabilities** > **Bot** and click **Enable Bot**.
 1. Go to your bot's **Platforms** tab and add a **Feishu** channel.
 2. Keep **Inbound Mode** at its default: `websocket`.
 3. Fill in your **App ID** and **App Secret**; if you use international Lark, switch **Region** to `lark`.
-4. Click **Save**. Messages arrive over Feishu's **WebSocket long connection** — no public callback URL and no event-subscription setup needed.
+4. Click **Save**. Messages arrive over Feishu's **WebSocket long connection**, with no public callback URL and no event-subscription setup needed.
 
 ### 5. Optional: switch to webhook mode
 
@@ -44,7 +44,7 @@ This mode round-trips between Memoh and the Feishu console: Memoh generates a ca
 :::
 
 1. In Memoh, set **Inbound Mode** to `webhook`; besides the **App ID** and **App Secret**, also fill in the **Encrypt Key** and **Verification Token** matching your Event Subscriptions settings in the Feishu console.
-2. Click **Save**. Memoh generates a **Webhook Callback URL** — copy it.
+2. Click **Save**. Memoh generates a **Webhook Callback URL**. Copy it.
 3. In the Feishu console, go to **App Settings** > **Event Subscriptions**, paste the URL into the **Verification URL** field, and save.
 4. Add events like **Receive Message** (`im.message.receive_v1`).
 

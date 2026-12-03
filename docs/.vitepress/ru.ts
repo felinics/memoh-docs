@@ -38,7 +38,7 @@ const references = [
     items: [
       { text: 'Выбор расширения', link: '/ru/guides/extensions.md' },
       { text: 'Agents / ACP', link: '/ru/guides/acp.md' },
-      { text: 'Подтверждения и доверие', link: '/ru/guides/approvals.md' },
+      { text: 'Границы ответственности', link: '/ru/guides/approvals.md' },
       { text: 'Контроль доступа', link: '/ru/guides/access.md' },
       { text: 'Рабочее пространство', link: '/ru/guides/container.md' },
       { text: 'Browser / Computer Use', link: '/ru/guides/browser-computer-use.md' },
@@ -64,9 +64,16 @@ const references = [
       { text: 'Коннекторы (Connect-It)', link: '/ru/self-hosted/connectors.md' },
     ],
   },
+  {
+    text: 'Приложение',
+    items: [
+      { text: 'Глоссарий', link: '/ru/glossary.md' },
+    ],
+  },
 ]
 
 export const ru = {
+  '/ru/glossary': references,
   '/ru/guides/': references,
   '/ru/integrations/': references,
   '/ru/self-hosted/': references,

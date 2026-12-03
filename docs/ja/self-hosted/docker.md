@@ -26,13 +26,13 @@ Compose には複数のサービスがあります。既定で起動するもの
 
 ### Connect-It コネクター
 
-**connect-it** コンテナが動かすのは [Connect-It](https://github.com/memohai/connect-it)——Bot の[コネクター](./connectors.md)の裏側にあるサービスで、OAuth または API Key で GitHub・Notion のようなサードパーティサービスを Bot につなぎます。Memoh の PostgreSQL を共用し、データは独立した `connect_it` スキーマに隔離され、マイグレーションは自前で管理します。
+**connect-it** コンテナが動かすのは [Connect-It](https://github.com/memohai/connect-it) です。これは Bot の[コネクター](./connectors.md)の裏側にあるサービスで、OAuth または API Key で GitHub・Notion のようなサードパーティサービスを Bot につなぎます。Memoh の PostgreSQL を共用し、データは独立した `connect_it` スキーマに隔離され、マイグレーションは自前で管理します。
 
 インストールスクリプトが Connect-It の面倒を一貫して見ます：
 
 - **新規インストール**では既定で有効（`MEMOH_CONNECT_IT_MODE=embedded`、Compose profile `connectors`）。インストール直後からコネクター機能が使え、Connect-It の管理コンソールでトークンを手動で作って設定に書き戻す必要はありません。
 - **アップグレード**では、以前から有効だった場合を除き無効のまま維持します。有効化したければ `MEMOH_CONNECT_IT_MODE=embedded` を付けてインストールスクリプトをもう一度実行してください。
-- 一式の資格情報——管理コンソールのパスワード、AES キー、cookie secret、サーバー間 API トークン——は一度だけ生成されて `.env` に書かれ、アップグレードでも再利用されます。後からモードを切り替えても既存の接続は失われません。
+- 一式の資格情報（管理コンソールのパスワード、AES キー、cookie secret、サーバー間 API トークン）は一度だけ生成されて `.env` に書かれ、アップグレードでも再利用されます。後からモードを切り替えても既存の接続は失われません。
 
 インストール後、Connect-It の管理コンソールは `http://localhost:8421` です（アカウント `admin`、パスワードは生成されたもの。インストール終了時に表示され、`.env` にも保存されます）。
 
@@ -60,7 +60,7 @@ curl -fsSL https://memoh.sh | sh
 コマンドに対してだけ `sudo` を使います。どうしても root でスクリプト全体を
 実行するなら、明示的に `MEMOH_ALLOW_ROOT_INSTALL=true` を設定する必要があります。
 
-スクリプトは次を行います：Docker/Compose の確認；新規・アップグレード・再インストールの判定；対話での設定質問（ワークスペース、データディレクトリ、管理者、JWT、Postgres パスワード、workspace backend の案内）；アップグレード時は既存の `config.toml` を自動で再利用し、データベース資格情報と既存 PostgreSQL volume の整合を維持；クリーン再インストールを選べば Memoh のコンテナ・volume・network を削除；GitHub から最新リリースを取得してクローン；Docker テンプレートから `config.toml` を生成；レガシーな SQLite インストールのアップグレードは拒否（PostgreSQL のみ対応。再インストールを選ぶ必要あり）；Memoh イメージをリリース版にピン留め（例：`v0.13.0` はイメージタグ `0.13.0`）；新規インストールでは同居の Connect-It を立ち上げ——資格情報は一度だけ生成して `.env` に保存し、`connectors` profile を追加（[上記参照](#connect-it-コネクター)）；起動に失敗したらデータベース・マイグレーション・server の直近ログを表示。
+スクリプトは次を行います：Docker/Compose の確認；新規・アップグレード・再インストールの判定；対話での設定質問（ワークスペース、データディレクトリ、管理者、JWT、Postgres パスワード、workspace backend の案内）；アップグレード時は既存の `config.toml` を自動で再利用し、データベース資格情報と既存 PostgreSQL volume の整合を維持；クリーン再インストールを選べば Memoh のコンテナ・volume・network を削除；GitHub から最新リリースを取得してクローン；Docker テンプレートから `config.toml` を生成；レガシーな SQLite インストールのアップグレードは拒否（PostgreSQL のみ対応。再インストールを選ぶ必要あり）；Memoh イメージをリリース版にピン留め（例：`v0.13.0` はイメージタグ `0.13.0`）；新規インストールでは同居の Connect-It を立ち上げ、資格情報は一度だけ生成して `.env` に保存し、`connectors` profile を追加（[上記参照](#connect-it-コネクター)）；起動に失敗したらデータベース・マイグレーション・server の直近ログを表示。
 
 **サイレントインストール**（すべて既定値、質問なし）：
 
@@ -160,7 +160,7 @@ POSTGRES_PASSWORD=あなたのDBパスワード \
 docker compose --profile connectors up -d
 ```
 
-これらの値は再起動をまたいで一貫している必要があります（`.env` に置くなど）——API トークンは Memoh が Connect-It に提示する資格情報で、キーは保存される資格情報の暗号化に使われます。ワンライナースクリプトはこれらをすべて自動処理します。
+これらの値は再起動をまたいで一貫している必要があります（`.env` に置くなど）。API トークンは Memoh が Connect-It に提示する資格情報で、キーは保存される資格情報の暗号化に使われます。ワンライナースクリプトはこれらをすべて自動処理します。
 
 ### 中国本土ミラー
 
@@ -220,7 +220,7 @@ docker compose -f docker-compose.yml -f docker/docker-compose.cn.yml up -d
 
 ## マルチインスタンスデプロイ
 
-単一インスタンスならこの節は一切気にしなくて構いません——セッション状態は既定でプロセスメモリにあり、永続的な台帳はデータベースにあります。
+単一インスタンスならこの節は一切気にしなくて構いません。セッション状態は既定でプロセスメモリにあり、永続的な台帳はデータベースにあります。
 
 ロードバランサーの背後で複数の Memoh server インスタンスを動かすには、agent turn のセッション状態を共有バックエンドへ移す必要があります。`[session_runtime]` ブロックを設定します：
 

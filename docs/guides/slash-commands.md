@@ -4,8 +4,6 @@ Memoh bots support **slash commands** that are intercepted before the LLM runs. 
 
 Slash commands work in channel adapters and in the app's built-in chat. They do not consume model tokens just to parse the command itself.
 
----
-
 ## Command Model
 
 Most commands follow a resource-group pattern:
@@ -31,10 +29,8 @@ Key ideas:
 
 Two commands are **top-level** instead of resource groups:
 
-- `/new` — create a new session for the current conversation route
-- `/stop` — abort the currently running generation for the current conversation
-
----
+- `/new`: create a new session for the current conversation route
+- `/stop`: abort the currently running generation for the current conversation
 
 ## Skill Activation And Quick Actions
 
@@ -46,7 +42,7 @@ Besides fixed commands, the slash system can activate the bot's [Skills](./skill
 
 - In the **app composer**, typing `/` opens a panel with **Quick actions** (`/help`, `/skill list`, `/new`, `/compact`, `/model`) and the bot's skills. Selecting a skill attaches it as a removable chip; you can also type the form above directly.
 - In **IM channels**, the same `/<skill-name>` form works, and `/skill list` renders the available skills as tappable buttons.
-- The activated skill's content is injected into the **current turn only** — it does not persist into history, session titles, or memory.
+- The activated skill's content is injected into the **current turn only**. It does not persist into history, session titles, or memory.
 
 Skill names are resolved **server-side** against the bot's current effective skill catalog on every send. Slash-shaped input that matches no known command or skill is rejected with a clear error instead of being passed to the model, while ordinary text that merely starts with `/` (paths, URLs) still goes through as normal chat.
 
@@ -75,8 +71,6 @@ Examples:
 
 This is the fastest way to discover the exact live command surface for your current Memoh version.
 
----
-
 ## Parsing Rules
 
 Slash commands support a few convenience forms:
@@ -91,15 +85,11 @@ Slash commands support a few convenience forms:
 
 If the text does not resolve to a known command, Memoh treats it as a normal chat message instead of a slash command.
 
----
-
 ## Permissions
 
 Read-only actions are available to users who can already chat with the bot. Write actions such as `set`, `create`, `update`, `delete`, `enable`, and `disable` are **owner-only**.
 
 In `/help` output, owner-only actions are marked with `[owner]`.
-
----
 
 ## Quick Reference
 
@@ -133,8 +123,6 @@ In `/help` output, owner-only actions are marked with `[owner]`.
 | `/language` | View or set the command UI language (`auto`, `en`, `zh`, `ja`) | `show` |
 | `/link <code>` | Link this channel account to your Memoh user with a code generated in the app | `consume` |
 
----
-
 ## Session Commands
 
 ### `/new`
@@ -143,9 +131,9 @@ Creates a fresh session for the current conversation route. It is the fastest wa
 
 Supported forms:
 
-- `/new` — use the default session type for the current context
-- `/new chat` — force a normal chat session
-- `/new discuss` — force a discuss session
+- `/new`: use the default session type for the current context
+- `/new chat`: force a normal chat session
+- `/new discuss`: force a discuss session
 
 Default behavior:
 
@@ -164,8 +152,6 @@ Stops the current in-progress generation for the current conversation. This is u
 - the bot is still streaming and you already have what you need
 - a tool loop is taking too long
 - you want to interrupt the current turn before sending a follow-up
-
----
 
 ## Status And Inspection Commands
 
@@ -231,8 +217,6 @@ Actions:
 | `bindings` | `/email bindings` |
 | `outbox` | `/email outbox` |
 
----
-
 ## Configuration Commands
 
 ### `/settings`
@@ -252,7 +236,7 @@ Supported `update` options:
 |--------|-------------|
 | `--language` | Bot language, such as `en` or `zh` |
 | `--acl_default_effect` | `allow` or `deny` |
-| `--reasoning_effort` | Effort level such as `low`, `medium`, `high`, `xhigh` — usable values depend on the selected model's declared reasoning efforts |
+| `--reasoning_effort` | Effort level such as `low`, `medium`, `high`, `xhigh`. Usable values depend on the selected model's declared reasoning efforts |
 | `--chat_model_id` | Chat model UUID |
 
 Example:
@@ -319,8 +303,6 @@ Actions:
 | `get` | `/mcp get <name>` | All |
 | `delete` | `/mcp delete <name>` | Owner |
 
----
-
 ## Automation And Filesystem Commands
 
 ### `/schedule`
@@ -349,7 +331,7 @@ Examples:
 
 ### `/skill`
 
-Lists the currently available bot skills. Only **runtime-usable** skills appear — disabled or shadowed sources are omitted.
+Lists the currently available bot skills. Only **runtime-usable** skills appear; disabled or shadowed sources are omitted.
 
 Actions:
 
@@ -357,7 +339,7 @@ Actions:
 |--------|-------|
 | `list` | `/skill` or `/skill list` |
 
-To activate a skill for one turn, use `/<skill-name> [prompt]` — see [Skill Activation And Quick Actions](#skill-activation-and-quick-actions).
+To activate a skill for one turn, use `/<skill-name> [prompt]`. See [Skill Activation And Quick Actions](#skill-activation-and-quick-actions).
 
 ### `/fs`
 
@@ -379,8 +361,6 @@ Examples:
 ```
 
 Read output is truncated when the file is very large.
-
----
 
 ## Context Compaction Command
 

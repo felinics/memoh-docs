@@ -9,8 +9,6 @@
 
 聊天与 embedding 在 **Models** 页管理；语音合成模型在 TTS 流程里单走，语音转写模型在 Transcription 设置页管理。
 
----
-
 ## 模型服务商基础
 
 **模型服务商**里存的是某一类上游的连法，例如：
@@ -26,11 +24,11 @@
 模型服务商现在从**模板目录**建。模板自带对的 client type、base URL 和一份精选模型清单，通常你只需要填个 API Key。
 
 1. 侧栏打开 **Models**。
-2. 点 **Add Provider**，从模板列表挑——只显示你还没配过的，可搜索（中文厂商名也能搜到）。
+2. 点 **Add Provider**，从模板列表挑：只显示你还没配过的，可搜索（中文厂商名也能搜到）。
 3. 填模板要的凭据。
 4. 保存。模型服务商和它的预置模型在保存时一起生成。
 
-内置模板包括 OpenAI、Anthropic、Google、OpenRouter、DeepSeek、**智谱 AI（bigmodel.cn）**、Z.AI、Azure OpenAI、Cerebras、Cloudflare、Fireworks、Perplexity、Together 等。注意**智谱 AI**（`open.bigmodel.cn`，国内账号）和 **Z.AI**（`api.z.ai`，国际账号）是两个模板、两套 key 体系——按你的 key 是哪边发的来选。
+内置模板包括 OpenAI、Anthropic、Google、OpenRouter、DeepSeek、**智谱 AI（bigmodel.cn）**、Z.AI、Azure OpenAI、Cerebras、Cloudflare、Fireworks、Perplexity、Together 等。注意**智谱 AI**（`open.bigmodel.cn`，国内账号）和 **Z.AI**（`api.z.ai`，国际账号）是两个模板、两套 key 体系，按你的 key 是哪边发的来选。
 
 没有合适模板时，仍可以建全自定义模型服务商。
 
@@ -70,17 +68,15 @@
 
 语音合成与语音转写类型不能当主聊天用。语音合成走 **语音合成** 设置页，语音转写走 Transcription 设置页。具体模型、音色和语言取决于 provider 模板与上游账号。
 
----
-
 ## 走 OAuth 的模型服务商
 
-多数类型用普通 API Key。`openai-codex` 和 `github-copilot` 例外——两个都走**设备码授权**，同一套流程，都没有 API Key 输入框：
+多数类型用普通 API Key。`openai-codex` 和 `github-copilot` 例外：两个都走**设备码授权**，同一套流程，都没有 API Key 输入框：
 
-1. 先建好并**保存**模型服务商——授权入口只在已保存模型服务商的详情面板里。
+1. 先建好并**保存**模型服务商。授权入口只在已保存模型服务商的详情面板里。
 2. **Account** 区点 **Connect**，界面给出验证 URL、一次性用户码和过期倒计时。
 3. 点 **Copy & Open**，去验证页输码，Memoh 自动完成收尾。
 
-> 一次性码只在显示的官方验证 URL 上输——设备码可能被用于钓鱼。
+> 一次性码只在显示的官方验证 URL 上输。
 
 连上后模型服务商上会显示当前账号，**Revoke** 断开。
 
@@ -110,8 +106,6 @@ Copilot 凭据以前按用户存，现在和 Codex 一样是模型服务商级�
 - 上游目录里消失的模型标记为不可用，不会被删。
 - 重复导入是增量合并：补上新发现的能力，不覆盖你自己的模型配置。
 
----
-
 ## 导入模型
 
 建完模型服务商后，可以在它下面导入或手动添加模型。
@@ -131,9 +125,7 @@ Copilot 凭据以前按用户存，现在和 Codex 一样是模型服务商级�
 默认值看模型怎么来的：
 
 - **手动**添加的模型默认启用。
-- **批量导入**的模型默认**禁用**——导一大目录不至于把每个选择器刷爆，要用哪个自己开哪个。
-
----
+- **批量导入**的模型默认**禁用**，这样导一大目录不至于把每个选择器刷爆，要用哪个自己开哪个。
 
 ## 模型类型
 
@@ -145,8 +137,6 @@ Copilot 凭据以前按用户存，现在和 Codex 一样是模型服务商级�
 | `transcription` | 语音转文字，挂在 Transcription |
 
 **Models** 页主要管 chat / embedding；speech 在 **语音合成** 设置页，transcription 在 Transcription 设置页。
-
----
 
 ## 聊天模型上要注意的项
 
@@ -184,8 +174,6 @@ Memoh 用来：
 
 Bot 上可单挂 **Image Generation Model**，须是带 `image-output` 的 chat 模型。需要时与默认聊天模型分开。
 
----
-
 ## Embedding 模型
 
 Embedding 模型用于语义索引与检索。
@@ -197,8 +185,6 @@ Embedding 模型用于语义索引与检索。
 | **Dimensions** | embedding 输出的向量维数，如 `1536`。 |
 
 配合记忆提供方，或任何依赖向量检索的能力使用。
-
----
 
 ## 语音合成与转写模型
 
@@ -224,8 +210,6 @@ Embedding 模型用于语义索引与检索。
 
 音频模型有 provider 专属的音色、格式、语速、音高、语言和识别设置，和 chat/embedding 不是一路设置。
 
----
-
 ## 怎么记省事
 
 对多数 Bot，可以分几条线想：
@@ -235,8 +219,6 @@ Embedding 模型用于语义索引与检索。
 - **Speech / Transcription / 生图模型**：边能力
 
 不必强行一模型全包。
-
----
 
 ## 接下来
 

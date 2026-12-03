@@ -6,8 +6,6 @@ Memoh 可以把 Bot 连接到 ACP 兼容的编码智能体。ACP 智能体是外
 
 ACP 智能体在 Bot 的容器 workspace 里运行，所以 Bot 必须使用容器类 workspace backend。
 
----
-
 ## 设置流程
 
 1. 打开 Bot**详情页** → **Agents** tab。
@@ -30,13 +28,11 @@ ACP 智能体在 Bot 的容器 workspace 里运行，所以 Bot 必须使用容�
 
 在 Codex 设置里点 **Use Device Code**，Memoh 显示验证 URL 和一次性代码，你在 OpenAI 页面确认后授权自动完成。
 
-> 一次性代码只在显示的 OpenAI 验证 URL 上输入——设备码可能被用于钓鱼。
+> 一次性代码只在显示的 OpenAI 验证 URL 上输入。
 
 ## Adapter 自动升级
 
 Codex 和 Claude Code 的 adapter 是 npm 包。Memoh 每次服务进程启动后（按 bot）解析一次 npm 上的最新版本并启动它，adapter 的修复不需要升级 Memoh 就能拿到。解析或启动失败时回退到 workspace 镜像里内置的版本，直到下次服务重启。
-
----
 
 ## Reasoning Effort
 
@@ -48,8 +44,6 @@ Codex 和 Claude Code 的 adapter 是 npm 包。Memoh 每次服务进程启动�
 
 之前选的力度失效时，Memoh 会刷新智能体的选项并让你重选，而不是悄悄失败。
 
----
-
 ## 附件
 
 ACP 智能体会话支持消息附件：
@@ -60,19 +54,13 @@ ACP 智能体会话支持消息附件：
 
 附件送不到智能体时会在聊天里报明确错误，不会静默丢弃。
 
----
-
 ## 默认 Agent
 
-Bot 的交互设置里有 **默认 Agent** 下拉框——可以选 Memoh 本体，或任一已启用且配置完成的 ACP 智能体。只影响之后新建的一对一会话，已有会话和群聊 Discuss 不受影响。
-
----
+Bot 的交互设置里有 **默认 Agent** 下拉框，可以选 Memoh 本体，或任一已启用且配置完成的 ACP 智能体。只影响之后新建的一对一会话，已有会话和群聊 Discuss 不受影响。
 
 ## ACP Agent 会话
 
 ACP 工作使用 `acp_agent` 会话类型，由 Agents/ACP 工作流创建和管理，不走普通 `/new chat` / `/new discuss` 路由。客户端里可以按 `acp_agent` 过滤，把编码工作和日常对话分开看。
-
----
 
 ## 相关页面
 

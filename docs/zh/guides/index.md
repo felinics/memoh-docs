@@ -8,7 +8,7 @@
 
 - **[概览](./overview.md)**：Memoh 是什么，各个部件如何搭在一起。
 - **[快速开始](./quick-start.md)**：安装应用、登录、创建第一个 Bot、交给它真实任务，并接入聊天平台。
-- **[和 Bot 协作](./working-with-bots.md)**：什么任务适合交给 Bot、请求怎么说、什么时候拆多个 Bot——外加逐 tab 的配置参考。
+- **[和 Bot 协作](./working-with-bots.md)**：什么任务适合交给 Bot、请求怎么说、什么时候拆多个 Bot，外加逐 tab 的配置参考。
 - **[会话](./sessions.md)**：理解 chat、discuss、路由和状态区。
 - **[文件](./files.md)**：浏览和编辑 Bot workspace 文件。
 - **[斜杠命令](./slash-commands.md)**：用命令快捷完成日常控制。
@@ -20,7 +20,7 @@
 
 - **[扩展能力怎么选](./extensions.md)**：技能、Hooks、MCP、连接器、应用市场，该用哪个。
 - **[Agents / ACP](./acp.md)**：构建多智能体工作流，并接入 Agent Client Protocol。
-- **[审批与信任](./approvals.md)**：Bot 能碰什么、什么时候会问你、哪些动作留在审批后面。
+- **[责任边界](./approvals.md)**：Bot 能碰什么、什么时候会问你、哪些动作留在审批后面。
 - **[访问控制](./access.md)**：配置 ACL 预设、访问模式和来源限定。
 - **[Workspace](./container.md)**：从产品界面理解 workspace 行为。
 - **[Browser / Computer Use](./browser-computer-use.md)**：使用有头浏览器和可见桌面会话。

@@ -1,3 +1,8 @@
+/* Glossary: keep each term on one line so the definitions get the width. */
+.glossary .vp-doc td:first-child {
+  white-space: nowrap;
+}
+
 .docs-home {
   margin: 24px 0 28px;
 }

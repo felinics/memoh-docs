@@ -6,8 +6,6 @@ Scheduled Tasks allow you to automate recurring bot actions using cron expressio
 
 A **Schedule** is a cron-triggered rule bound to a specific bot. When a schedule fires, it sends a command to the agent, which executes it using its available tools, skills, and context. The bot can then deliver results to any connected channel.
 
----
-
 ## Schedule Fields
 
 | Field | Description |
@@ -20,11 +18,9 @@ A **Schedule** is a cron-triggered rule bound to a specific bot. When a schedule
 | **Max Calls** | Optional limit on the total number of executions. Leave empty for unlimited. |
 | **Current Calls** | The number of times this schedule has already fired. |
 
----
-
 ## Cron Pattern Reference
 
-The `pattern` field uses standard cron syntax with five fields. It is evaluated in the bot's timezone — the **Timezone** field on the bot's **General** tab, which falls back to the server's top-level `timezone` config (`UTC` by default) when unset.
+The `pattern` field uses standard cron syntax with five fields. It is evaluated in the bot's timezone: the **Timezone** field on the bot's **General** tab, which falls back to the server's top-level `timezone` config (`UTC` by default) when unset.
 
 ```
 ┌───────────── minute (0–59)
@@ -46,16 +42,12 @@ The `pattern` field uses standard cron syntax with five fields. It is evaluated 
 | `0 8,20 * * *` | Every day at 8:00 AM and 8:00 PM |
 | `0 0 1 * *` | First day of every month at midnight |
 
----
-
 ## Viewing Schedules
 
 1. Navigate to the Bot **Detail Page**.
 2. Select the **Schedule** tab.
 3. The list shows all schedules for this bot, including their name, cron pattern, enabled status, and execution counts.
 4. Click **Refresh** to reload the list.
-
----
 
 ## Creating Schedules
 
@@ -87,8 +79,6 @@ POST /api/bots/{bot_id}/schedule
   "max_calls": null
 }
 ```
-
----
 
 ## Execution Flow
 
