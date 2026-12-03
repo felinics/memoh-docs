@@ -4,7 +4,7 @@ Memoh 给每个 Bot 一台自己的云电脑：带真实文件系统和终端的
 
 和 Bot 协作的方式就是给它发消息。在 Memoh 应用里聊，或者把它接到 Telegram、Slack、Discord、飞书、钉钉、企业微信、微信、QQ、LINE。无论从哪个入口进来，都是同一个 Bot 和同一份记忆。
 
-上手只需要下载应用并登录 Memoh Cloud。托管模型（DeepSeek、Kimi、GPT、Claude 等）开箱即用；想换自己的 API Key 或模型服务，见 [BYOK](./quick-start.md#byok)。
+上手只需要下载应用并登录 Memoh Cloud。托管模型（DeepSeek、Kimi、GPT、Claude 等）登录后就能直接用；想换自己的 API Key 或模型服务，见 [BYOK](./quick-start.md#byok)。
 
 ## Memoh 有什么不同
 
@@ -16,7 +16,7 @@ Memoh 给每个 Bot 一台自己的云电脑：带真实文件系统和终端的
 
 ## 一个 Bot 负责一件事
 
-每个 Bot 都有独立的 workspace、记忆、渠道和权限边界，互不可见。工作确实分成不同角色时，就多建一个 Bot，而不是把一个越堆越重。谁能和 Bot 聊天、谁能读写它的文件、谁能执行命令，都在 [访问控制](./access.md) 里按级别授予——需要哪级给哪级。
+每个 Bot 都有独立的 workspace、记忆、渠道和权限边界，互不可见。工作确实分成不同角色时，就多建一个 Bot，而不是把一个越堆越重。谁能和 Bot 聊天、谁能读写它的文件、谁能执行命令，都在 [访问控制](./access.md) 里按级别授予，需要哪级给哪级。
 
 ## 第一个任务怎么交
 
@@ -50,7 +50,7 @@ Bot 会自己登记定时任务并按周交付。先从只读的活儿开始，�
 
 ## 下一步
 
-- [快速开始](./quick-start.md)——从装应用到接入聊天平台，十五分钟。
-- [Bot](./working-with-bots.md)——逐个标签页配置一个 Bot。
-- [渠道](../integrations/channels/index.md)——各聊天平台的接入方法。
-- [帮助中心](https://memoh.ai/help)——订阅、账单与账号问题。
+- [快速开始](./quick-start.md)：从装应用到接入聊天平台，十五分钟。
+- [Bot](./working-with-bots.md)：逐个标签页配置一个 Bot。
+- [渠道](../integrations/channels/index.md)：各聊天平台的接入方法。
+- [帮助中心](https://memoh.ai/help)：订阅、账单与账号问题。

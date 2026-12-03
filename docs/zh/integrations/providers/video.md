@@ -40,7 +40,7 @@ OpenRouter 支持 **Import Models** 在线拉模型列表；ModelArk 和火山�
 - `generate_video` 是**后台任务**，立刻返回 task ID；生成通常要几分钟，Bot 自己用后台任务工具盯进度。
 - 参数除了 `prompt`，还有可选的 `duration_seconds`、`resolution`（`720p`/`1080p`）、`aspect_ratio`（`16:9`、`9:16`、`1:1`）、提供方专属的 `size`、`generate_audio`。
 - 成片下载到 Bot workspace 的 `/data/generated-videos/<task_id>.mp4`（也可能是 `.webm`/`.mov`，看提供方输出）。
-- 视频**不会自动发出去**——Bot 以消息附件形式交付，你也可以去 workspace 的 **Files** tab 拿。
+- 视频**不会自动发出去**：Bot 以消息附件形式交付，你也可以去 workspace 的 **Files** tab 拿。
 
 生成完成时如果 workspace 不可达，任务照样算完成，会带 warning 和提供方的输出 URL，只是没存盘。
 

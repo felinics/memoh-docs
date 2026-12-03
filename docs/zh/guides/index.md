@@ -8,7 +8,7 @@
 
 - **[概览](./overview.md)**：Memoh 是什么，各个部件如何搭在一起。
 - **[快速开始](./quick-start.md)**：安装应用、登录、创建第一个 Bot、交给它真实任务，并接入聊天平台。
-- **[和 Bot 协作](./working-with-bots.md)**：什么任务适合交给 Bot、请求怎么说、什么时候拆多个 Bot——外加逐 tab 的配置参考。
+- **[和 Bot 协作](./working-with-bots.md)**：什么任务适合交给 Bot、请求怎么说、什么时候拆多个 Bot，外加逐 tab 的配置参考。
 - **[会话](./sessions.md)**：理解 chat、discuss、路由和状态区。
 - **[文件](./files.md)**：浏览和编辑 Bot workspace 文件。
 - **[斜杠命令](./slash-commands.md)**：用命令快捷完成日常控制。

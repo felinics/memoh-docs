@@ -19,7 +19,7 @@ Bot 详情页的 **应用** 标签列出已安装的 App，按组件展示状态
 
 | 组件 | 去向 |
 |------|------|
-| **Skill** | 写进 workspace 的受管目录 `/data/skills/<registry>/<app>/`，由应用管理——更新、卸载时一起处理，别手动改（见[技能](./skills.md)） |
+| **Skill** | 写进 workspace 的受管目录 `/data/skills/<registry>/<app>/`，由应用管理：更新、卸载时一起处理，别手动改（见[技能](./skills.md)） |
 | **依赖** | 装进该 Bot 的 workspace，并与同 workspace 里需要它们的其他应用共享 |
 | **连接器** | 标注**需要授权**、**可选**或**所有 workspace 共享**；点**去授权**完成 OAuth 或填入 API Key（见[连接器](../self-hosted/connectors.md)） |
 
