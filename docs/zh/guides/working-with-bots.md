@@ -170,4 +170,4 @@ Workspace 文件和终端在聊天 workspace UI 里使用；前提是该 Bot 有
 
 ## 删除
 
-**General** 最下 **Danger Zone** -> **Delete Bot**，会删掉该 Bot 相关数据（含 workspace 文件与记忆等），**不可恢复**。
+在 **通用** tab 最下方的 **危险操作** 里点 **删除**，在弹窗里输入 Bot 的 **URL 名称**（Bot 网址里用的那个名字）确认，再点 **删除**。这会删掉该 Bot 相关数据（含 workspace 文件与记忆等），**不可恢复**。

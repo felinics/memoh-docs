@@ -193,6 +193,6 @@ For file workflows, see [Files](./files.md). For headed browser and desktop work
 To permanently remove a bot and all its associated data (including workspace files and memory):
 1. Navigate to the **General** tab in the Bot Detail page.
 2. Scroll to the **Danger Zone** at the bottom.
-3. Click **Delete Bot** and confirm the action.
+3. Click **Delete**. In the dialog, type the bot's **URL Name** (the name used in the bot URL) to confirm, then click **Delete**.
 
 > **Warning**: This action is irreversible. All persistent data for this bot will be lost.
