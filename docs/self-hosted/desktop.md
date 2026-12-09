@@ -21,6 +21,8 @@ Use the web client directly if you only need occasional access from a browser.
 3. On the connect screen, enter your server address (or pick Memoh Cloud).
 4. Sign in with your Memoh account.
 
+If you opened a link to a specific Memoh page before signing in, you land on that page after sign-in.
+
 ## Connecting to a server
 
 On the connect screen, enter the server address and connect:
@@ -36,6 +38,10 @@ Switching to a different server clears the local sign-in state, so you will auth
 Desktop can register the machine it runs on as a **Computer** that server-side bots can work on, without running a separate runtime process. Enable **This computer**, give it a name, and Desktop keeps the connection alive in the background using the embedded Memoh runtime SDK. Credentials are stored with the OS secure storage.
 
 Access is granted per bot, and write/execute actions require approval by default. See [Access Control](../guides/access.md).
+
+## Use Memoh on a phone {#add-to-home-screen}
+
+Desktop has no mobile build. On a phone, open your Memoh web address in the browser and add it to the home screen (Safari: **Share** > **Add to Home Screen**; Chrome on Android: menu > **Add to Home screen**). Memoh then opens from its own icon in a full-screen window without the browser bar, and the status bar follows the app's theme. It is the same web client, so it still needs a connection to your server.
 
 ## What Desktop manages
 

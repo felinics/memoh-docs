@@ -27,6 +27,30 @@ Workspace display 是 Bot workspace 容器里的桌面环境。VNC/RFB 是这套
 
 Display runtime 会安装或使用桌面、VNC server、浏览器和字体等组件。具体可用性取决于 workspace backend 和镜像。
 
+## 在远程桌面里操作 {#remote-desktop-input}
+
+在客户端里打开 Bot 的桌面后，你本机的键盘和剪贴板可以直接用。
+
+### 剪贴板 {#remote-desktop-clipboard}
+
+本机和 Bot 桌面之间的文本剪贴板双向同步：
+
+- **远程到本机**：在桌面里复制文本（快捷键或应用菜单），内容会进入本机剪贴板。前提是客户端通过 HTTPS 或 localhost 访问，并且浏览器允许该网站访问剪贴板。
+- **本机到远程**：在桌面里按本机的粘贴快捷键（Ctrl+V，macOS 上是 ⌘+V），粘贴本机剪贴板里的文本。只有粘贴时才会发送本机剪贴板内容。
+- 只同步文本，单次复制或粘贴最多 48 KB。内容更大时缩小复制范围，或者通过 workspace 传文件。
+
+### 输入法 {#remote-desktop-ime}
+
+可以直接用本机输入法打字（比如中文、日文输入法、表情面板或听写）。选词在本机完成，只有上屏的文本会发到桌面。
+
+### macOS 快捷键 {#remote-desktop-macos}
+
+在 macOS 上，常用编辑快捷键在 Linux 桌面里照常可用：
+
+- ⌘+C、⌘+X、⌘+V 复制、剪切、粘贴；其它 ⌘+字母（⌘+A、⌘+Z、⌘+S 等）按 Ctrl+字母发送。
+- ⌘+← 和 ⌘+→ 跳到行首、行尾；⌘+↑ 和 ⌘+↓ 跳到文档开头、结尾。
+- ⌘+Backspace 删到行首；Option+Backspace 删掉前一个词。
+
 ## Agent 工具
 
 workspace desktop 启用后，agent 可以使用浏览器和电脑操作工具：
