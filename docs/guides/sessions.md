@@ -105,7 +105,47 @@ Click on a session title to rename it. This helps organize conversations by topi
 
 ### Deleting Sessions
 
-Remove sessions you no longer need. Deleting a session removes its message history permanently.
+Remove sessions you no longer need. Deleting a session removes its message history permanently; it does not delete memories already extracted from it.
+
+### Select and delete several sessions {#batch-delete-sessions}
+
+1. Open a session's **⋯** menu, or right-click it, and choose **Select**.
+2. Tick the sessions to remove. You can select across **Recents** and folders.
+3. Click **Delete** in the bar above the list, then confirm.
+
+The session you have open is deleted last. Sessions that could not be deleted stay ticked so you can retry. Click **Cancel**, or untick the last session, to leave selection mode. Batch deletion is permanent like single deletion, and it does not delete memories already extracted from those sessions.
+
+## Unread sessions and notifications {#unread-notifications}
+
+When a session you are not viewing gets a reply, has a failed run, or waits for your decision, it is marked unread with a dot in the session list. The **Needs you** card at the top of the sidebar collects unread sessions from all your bots and shows the latest state of each: **Reply ready**, **Run failed**, or **Waiting for your input**. Opening a session marks it read. The **×** on the card header marks everything read after you confirm.
+
+To come back to a session later, open its **⋯** menu or right-click it and choose **Mark as unread** (or **Mark as read**).
+
+To also get system notifications for these events, go to **Settings** > **Appearance** and turn on the notification switch:
+
+- In Memoh Desktop the switch is called **Desktop notifications** and is on by default.
+- In a browser it is called **Browser notifications**. Turning it on asks for the browser's notification permission, and it only works over HTTPS or on localhost. If notifications are blocked, allow them in the browser's site settings, then turn the switch on again.
+
+The switch applies to the current device only. Unread dots work whether notifications are on or off.
+
+## Edit a sent message {#edit-message}
+
+In the app you can edit your latest message in a session. Hover it and click **Edit** (on a touch screen, long-press the message). The message turns into an input box in place.
+
+- **Save** (or Ctrl/⌘+Enter) replaces that message and the reply after it, and the conversation continues from there. Saving unchanged text reruns the turn.
+- **Cancel** (or Esc) keeps the original.
+
+Messages with attachments cannot be edited. To regenerate only the latest reply, use **Try again** under it.
+
+## Choose the send key {#send-key}
+
+By default, Enter sends a message and Shift+Enter inserts a line break. To change this, go to **Settings** > **Keyboard** and, under **Chat**, set **Send with** to Ctrl+Enter (⌘+Enter on macOS). Enter then inserts a line break.
+
+## Inline interactive views {#generative-ui}
+
+In `chat` sessions in the Memoh web app and Desktop, the bot can answer with an interactive view rendered inside the message: cards, metrics, tables, charts, step lists, tabs, and controls such as sliders or option switches that update the results live. It can also draw diagrams, curves, and wireframes as vector graphics (SVG). While a view streams in, the message shows **Building this view**.
+
+The bot uses a view when layout or controls make the answer clearer (comparisons, estimates, dashboards, architecture diagrams) and replies in plain Markdown otherwise. Ask for plain text if you prefer it. Inline views are not used in external channels (Telegram, Discord, and so on), `discuss` sessions, scheduled runs, subagents, or ACP coding agents.
 
 ## Session Status Panel
 
@@ -119,7 +159,7 @@ Key fields include:
 - **Cache Read / Cache Write**: token counts associated with caching
 - **Skills**: effective skills used by the session
 
-The panel also exposes **Compact Now**, which triggers immediate [Context Compaction](./compaction.md) for the current session.
+When the context runs short, Memoh compacts it automatically. See [Context Compaction](./compaction.md).
 
 ## How Sessions Relate to Other Features
 
