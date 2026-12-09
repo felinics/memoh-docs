@@ -41,7 +41,7 @@
 
 ## 看列表
 
-Bot **Schedule** tab：名、pattern、是否启用、执行次数等；**Refresh** 重载。
+打开 Bot 详情页的 **定时任务** 标签页，列表显示名称、cron 表达式、启用状态和执行次数；点 **Refresh** 重新加载。
 
 ### 查看每次运行 {#schedule-runs}
 
@@ -53,7 +53,7 @@ Bot **Schedule** tab：名、pattern、是否启用、执行次数等；**Refres
 
 ### 让 Bot 自己建
 
-Bot 有 `schedule` 工具。你可以说人话，例如让每个工作日 8:00 汇总仓库动态，它会去拼 cron 并登记。
+Bot 有 `schedule` 工具。直接用自然语言描述就行，例如「每天 8:00 汇总昨天仓库的动态」，它会去拼 cron 并登记。
 
 ### 调 API
 

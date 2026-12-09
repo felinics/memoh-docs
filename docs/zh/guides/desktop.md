@@ -24,7 +24,7 @@ Desktop **不会**自己运行本地服务端或数据库。它始终连接 Memo
 
 ## 把这台电脑共享给 Bot
 
-Desktop 可以把它所在的机器注册成服务端 Bot 可用的 **Computer**，不用另跑 runtime 进程：打开 **这台电脑** 开关，起个名字，Desktop 会通过内嵌的 Memoh runtime SDK 在后台维持连接。凭据使用操作系统的安全存储保存。
+Desktop 可以把它所在的机器注册成服务端 Bot 可用的 **Computer**，不用另跑 runtime 进程：打开 **这台电脑** 开关，起个名字，Desktop 会通过内嵌的 Memoh runtime SDK 在后台维持连接。凭据保存在操作系统的安全存储里。
 
 按 Bot 授权，写入与执行默认需要审批，详见 [访问控制](../guides/access.md)。
 

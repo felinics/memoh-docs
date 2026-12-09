@@ -17,7 +17,7 @@
 3. 左侧进入 **Bot**。
 4. 点 **Reset Token** 生成 **Bot Token**，复制并妥善保管。
 
-### 2. 在 Discord Developer Portal 开启特权意图
+### 2. 在 Discord Developer Portal 开启特权网关意图（Privileged Gateway Intents）
 
 1. 在 **Bot** 页向下找到 **Privileged Gateway Intents**。
 2. 开启 `Message Content Intent`、`Server Members Intent` 和 `Presence Intent`。
@@ -52,7 +52,7 @@
 
 ## 群聊
 
-Discord 服务器即群聊场景。Bot 授权进入服务器后，在频道里 @它即可对话。
+Discord 服务器也可以群聊。把 Bot 授权进服务器后，在频道里 @ 它就能对话。
 
 ## 停用与更换凭据
 

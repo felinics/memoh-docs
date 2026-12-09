@@ -1,6 +1,6 @@
 # 和 Bot 协作
 
-[快速开始](./quick-start.md) 解决的是把 Bot 跑起来；这一页讲的是怎么用好它：什么任务适合交出去、请求怎么说、规则放在哪、什么时候该拆成两个 Bot。后半部分是配置参考：创建 Bot 和详情页每个 tab 的字段。
+[快速开始](./quick-start.md) 解决的是把 Bot 跑起来；这一页讲的是怎么用好它：什么任务适合交出去、请求怎么说、规则放在哪、什么时候该拆成两个 Bot。后半部分是配置参考：创建 Bot 和详情页每个标签页的字段。
 
 ## 什么样的任务适合交给 Bot
 
@@ -82,16 +82,16 @@
 
 ## 详情页
 
-点卡片进 **详情**，各 tab 管不同事：
+点卡片进 **详情**，各标签页管不同事：
 
-| Tab | 内容 |
+| 标签页 | 内容 |
 |-----|------|
-| **Overview** | workspace runtime、库、渠道、记忆等健康检查 |
+| **Overview** | 检查 workspace 运行时、数据库、渠道和记忆的健康状态 |
 | **General** | 主模型/标题/生图、记忆/搜索/TTS 绑定、时区、语言、推理、危险区 |
 | **Desktop** | Workspace display runtime、有头浏览器、实时 display session |
 | **Workspace** | 容器型 workspace 起停、快照、导入导出 |
 | **Network** | Workspace 网络与 overlay provider 状态/动作 |
-| **Memory** | 浏览、搜、建、改、压记忆 |
+| **Memory** | 浏览、搜索、新建、编辑和压缩记忆 |
 | **Platforms** | 各消息渠道（Telegram、Discord、飞书等） |
 | **Access** | ACL 与默认通过/拒绝 |
 | **Tool Approval** | 需要人类确认的工具审批设置 |
@@ -100,10 +100,10 @@
 | **Hooks** | 保存在 `/data/.memoh/hooks.json` 的 Bot 自动化规则 |
 | **MCP** | 连接（Stdio/Remote/OAuth） |
 | **Compaction** | 会话压缩设置与记录 |
-| **Schedule** | cron 与日志 |
-| **Skills** | 技能 Markdown |
+| **Schedule** | 按 cron 运行的定时任务和执行日志 |
+| **Skills** | 用 Markdown 定义 Bot 人格与能力的技能文件 |
 
-Files、Terminal 以及桌面 / 浏览器面板在聊天的 workspace 区域里同样可用。想不离开对话就查看文件、跑 shell、盯着 Bot 的浏览器和桌面时，用聊天里的 workspace 侧栏。
+Files、Terminal 以及桌面 / 浏览器面板在聊天的 workspace 区域里同样可用。想不离开对话就查看文件、跑 shell、盯着 Bot 的浏览器和桌面时，用聊天界面里的 workspace 区域。
 
 ## 核心先配什么
 
@@ -116,7 +116,7 @@ Files、Terminal 以及桌面 / 浏览器面板在聊天的 workspace 区域里�
 
 - [模型服务商与模型](../integrations/providers/llm.md)
 - [内置记忆提供方](../integrations/providers/memory/builtin.md)（如用）
-- [搜索提供方](../integrations/providers/web-search.md)
+- [搜索服务商](../integrations/providers/web-search.md)
 - [Agents / ACP](./acp.md)
 
 ## General 字段
@@ -128,26 +128,26 @@ Files、Terminal 以及桌面 / 浏览器面板在聊天的 workspace 区域里�
 | **Image Generation Model** | 可选，需带 `image-output` 的聊天模型 |
 | **Memory Provider** | 长期记忆后端；内置类型还可自带记忆/向量模型 |
 | **Search Provider** | 联网搜索用哪家 |
-| **TTS Model** | 来自 TTS 提供方流程，不在普通 chat 模型服务商里选 |
-| **Timezone** | 不填则用户时区再落到系统 |
+| **TTS Model** | 来自语音合成服务商，不在普通 chat 服务商里选 |
+| **Timezone** | 不填则先用用户时区，再退回系统时区 |
 | **Language** | Bot 主用语 |
 | **Reasoning Effort** | 当前 chat 模型有 `reasoning` 时可用；可选值随模型而定（如 `low` / `medium` / `high`） |
 
 注意：
 
-- **生图模型** 故意与主聊天模型分开，好单独换「更擅长出图」的。
-- **TTS** 用 **语音合成** 设置页 所配置语音提供方的 `speech` 模型。
+- **生图模型**特意与主聊天模型分开，方便把能出图的模型只用在出图任务上。
+- **TTS** 用 **语音合成** 设置页 所配置语音服务商的 `speech` 模型。
 - 所选聊天模型的 `context_window` 会影响会话状态展示和 [会话压缩](./compaction.md)。
 
 ## Compaction 相关（此处指「会话」）
 
-这里说的是 **当前会话** 的上下文压短，不是改记忆条目的那种。
+这里说的是 **当前会话** 的上下文压缩，不是改写记忆条目。
 
 | 字段 | 说明 |
 |------|------|
-| **Compaction Enabled** | 是否自动在会话里压摘要 |
+| **Compaction Enabled** | 是否在会话里自动压缩上下文 |
 | **Compaction Threshold** | 触发的估算 token 阈值 |
-| **Compaction Ratio** | 压多狠 |
+| **Compaction Ratio** | 压缩比例，决定压缩的力度 |
 | **Compaction Model** | 可选，专门做摘要的模型 |
 
 细节见 [会话上下文压缩](./compaction.md)。
@@ -170,4 +170,4 @@ Workspace 文件和终端在聊天 workspace UI 里使用；前提是该 Bot 有
 
 ## 删除
 
-在 **通用** tab 最下方的 **危险操作** 里点 **删除**，在弹窗里输入 Bot 的 **URL 名称**（Bot 网址里用的那个名字）确认，再点 **删除**。这会删掉该 Bot 相关数据（含 workspace 文件与记忆等），**不可恢复**。
+在 **通用** 标签页最下方的 **危险操作** 里点 **删除**，在弹窗里输入 Bot 的 **URL 名称**（Bot 网址里用的那个名字）确认，再点 **删除**。这会删掉该 Bot 相关数据（含 workspace 文件与记忆等），**不可恢复**。

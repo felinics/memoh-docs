@@ -28,7 +28,7 @@ pageClass: glossary
 | **[API Key](./integrations/providers/llm.md)** | 服务商发给你的一串密钥，Memoh 用它以你的账号调用模型，费用记在这个账号上。 |
 | **[BYOK](./guides/quick-start.md#byok)** | Bring Your Own Key，自带密钥：不用托管模型，改用你自己的 API Key 或模型服务，费用由你的服务商按它的价格直接收取。 |
 | **Token** | 模型计算文本的单位，大约是一个短词或几个字。用量、费用和上下文长度都按 token 计算。 |
-| **上下文窗口** | 模型一次能读进去的最大文本量，按 token 计。会话很长时迟早会被填满。 |
+| **上下文窗口** | 模型一次能读进去的最大文本量，按 token 计。会话一长，窗口迟早会占满。 |
 | **[上下文压缩](./guides/compaction.md)** | 把会话里较早的内容总结成摘要，让它装得进上下文窗口，Bot 可以继续往下做。 |
 | **Prompt 缓存** | 服务商对请求里没变的开头部分直接复用，不再重新处理，长对话因此更便宜、回复更快。 |
 | **[长期记忆](./guides/memory.md)** | Bot 从对话里提取并保存的信息，之后在其他会话里用得上时会想起来。 |
@@ -44,7 +44,7 @@ pageClass: glossary
 | **工具调用** | 模型借助工具做的一次操作，例如执行命令、读文件、搜索网页。 |
 | **[MCP](./guides/mcp.md)** | Model Context Protocol，把外部工具和数据源接给 Bot 的开放协议。每个 Bot 可以有自己的一组 MCP 连接。 |
 | **[技能（Skill）](./guides/skills.md)** | 写在 `SKILL.md` 文件里、可以反复使用的做法。任务用得上时 Bot 就照着做，一套流程只需要讲一次。 |
-| **[连接器（Connector）](./guides/connectors.md)** | 接到 GitHub、Notion 等第三方服务的连接，让 Bot 能用这些服务的工具。连接器随 App 安装，由 Connect-It 提供。 |
+| **[连接器（Connector）](./guides/connectors.md)** | 接到 GitHub、Notion 等第三方服务的连接，让 Bot 能用这些服务的工具。连接器随 App 安装，由 Connect-It 运行。 |
 | **[应用（App）](./guides/supermarket.md)** | 应用市场里的一个能力包，打包了技能、workspace 依赖和连接器，一次装好。 |
 | **[应用市场](./guides/supermarket.md)** | Memoh 内置的 App 目录。 |
 | **[Hooks](./guides/hooks.md)** | 在工具调用、对话轮次、审批等环节前后自动执行的规则。 |

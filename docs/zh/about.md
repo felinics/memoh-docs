@@ -2,7 +2,7 @@
 
 Memoh v0.13 是开源的多智能体平台。它让你在一台机器上运行多个 AI Agent，并为每个 Agent 提供自己的 workspace、浏览器、网络、工具和长期记忆。
 
-Agent 可以通过 Telegram、Discord、Slack、飞书、微信、钉钉等渠道对话，也可以直接在 Memoh 客户端里聊；也可以记住上下文、操作浏览器或桌面、调用 MCP 工具、安装技能和连接器、执行定时任务，并按 Bot 配置访问权限。
+Agent 可以通过 Telegram、Discord、Slack、飞书、微信、钉钉等渠道对话，也可以直接在 Memoh 客户端里聊；也可以记住上下文、操作浏览器或桌面、调用 MCP 工具、安装技能和连接器、执行定时任务，并按 Bot 执行访问规则。
 
 [Memoh Cloud](https://app.memoh.net) 以托管服务的形式提供 Memoh。
 
@@ -22,7 +22,7 @@ Desktop 是 Memoh Cloud 的原生客户端。它把同一套客户端界面包�
 
 ### Hooks、定时任务与自动化
 
-Hooks 可以围绕支持的事件运行小型自动化规则，Schedule 则让周期性工作不依赖正在进行的聊天。来自应用市场的技能与连接器无需写代码即可扩展 Bot 的能力。
+Hooks 让 Bot 在特定事件发生时执行小的自动化规则，Schedule 则让周期性工作不依赖正在进行的聊天。来自应用市场的技能与连接器无需写代码即可扩展 Bot 的能力。
 
 ### 访问控制
 

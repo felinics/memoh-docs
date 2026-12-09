@@ -4,11 +4,11 @@ Bot 默认使用 Memoh 内置的运行时。添加一个**外部 Agent**，Bot �
 
 Codex、Claude Code 和 Grok Build 是内置的，Memoh 直接运行它们：Codex 通过 Codex app-server，Claude Code 通过它自己的驱动，Grok Build 通过 ACP。自定义 ACP Agent 可以是任何通过 stdio 支持 ACP 的命令。
 
-外部 Agent 在 Bot 的 workspace 里运行，所以 Bot 需要容器 workspace；远程 workspace backend 上不会启动。启动或操作 Agent 会话的人，需要有在这个 Bot 上运行 workspace 命令的权限。
+外部 Agent 在 Bot 的 workspace 里运行，所以 Bot 需要容器 workspace；无法跑在远程 workspace 后端上。启动或操作 Agent 会话的人，需要有在这个 Bot 上运行 workspace 命令的权限。
 
 ## 添加外部 Agent
 
-1. 打开 Bot **详情页**，进入 **Agent** tab（**外部 Agent**）。
+1. 打开 Bot **详情页**，进入 **Agent** 标签页（**外部 Agent**）。
 2. 点 **添加外部 Agent**，选择 **类型**（Codex、Claude Code、Grok Build 或 ACP），填写 **名称**。名称用于在选择器和对话里识别这个 Agent。
 3. 打开这个 Agent 的设置完成配置，然后打开它的开关。
 
@@ -106,7 +106,7 @@ Agent 的 **默认权限模式** 约束 Agent 自带的工具。Memoh 提供的�
 
 ## 默认 Agent
 
-Bot **通用** tab 的 **交互方式** 部分有 **默认 Agent** 设置，可以选 Memoh 本身，或任一已启用且配置完成的外部 Agent。它只用于新建本地聊天，已有会话继续使用原来的 Agent。
+Bot **通用** 标签页的 **交互方式** 部分有 **默认 Agent** 设置，可以选 Memoh 本身，或任一已启用且配置完成的外部 Agent。它只用于新建本地聊天，已有会话继续使用原来的 Agent。
 
 ## Agent 会话
 

@@ -20,7 +20,7 @@ Memoh 用五类会话区分不同活动：
 | **Subagent** | 子智能体被委派时。 |
 | **ACP Agent** | 从聊天 workspace 使用已启用 ACP 兼容编码智能体时生成。 |
 
-普通 `/new chat`、`/new discuss` 只直接创建 **Chat** 和 **Discuss**。**ACP Agent** 会话由 Agents/ACP 工作流创建和管理；Schedule、Subagent 多由系统创建，在列表里像只读记录。
+普通 `/new chat`、`/new discuss` 只直接创建 **Chat** 和 **Discuss**。**ACP Agent** 会话由 Agents/ACP 工作流创建和管理；Schedule 和 Subagent 会话由系统创建，在会话列表里只是只读记录。
 
 ### Chat 和 Discuss 差在哪
 
@@ -37,7 +37,7 @@ Memoh 用五类会话区分不同活动：
 - 真发到渠道要显式 `send` 之类动作
 - **保持沉默是正常选项**
 
-有 Discuss，Bot 才更像「要不要接话我自己决定」的群成员，而不是每句都回的客服。
+有了 Discuss，Bot 才更像一个「要不要接话由它自己决定」的群成员，而不是每句都回的客服。
 
 ## `/new` 开新会话
 
@@ -47,11 +47,11 @@ Memoh 用五类会话区分不同活动：
 - `/new chat`：强制普通 chat
 - `/new discuss`：强制 discuss
 
-ACP Agent 会话不通过 `/new` 创建。要先在 Bot 详情的 **Agents** tab 启用 ACP 兼容智能体，再从聊天 workspace 启动。
+ACP Agent 会话不通过 `/new` 创建。要先在 Bot 详情的 **Agents** 标签页启用 ACP 兼容智能体，再从聊天 workspace 启动。
 
-**网页本地渠道** 默认 `chat`；**私聊** 多 `chat`；**外接群聊** 多 `discuss`。
+**应用内置聊天** 默认 `chat`；**私聊** 通常 `chat`；**外接群聊** 通常 `discuss`。
 
-**内置网页本地** 不支持 `/new discuss`，要 discuss 请用 Telegram、Discord 等真实渠道。
+**应用内置聊天** 不支持 `/new discuss`，要 discuss 请用 Telegram、Discord 等真实渠道。
 
 ### 在外部渠道里
 
@@ -123,7 +123,7 @@ ACP Agent 会话不通过 `/new` 创建。要先在 Bot 详情的 **Agents** tab
 
 ## 状态区
 
-状态区和 `/status` 是同一份信息：本会话消息数、**上下文占用**（相对 `context_window`）、**缓存命中**、读写量、**本路用到的技能** 等。上下文快满时会自动做 [会话上下文压缩](./compaction.md)。
+状态区和 `/status` 是同一份信息：本会话消息数、**上下文占用**（相对 `context_window`）、**缓存命中率**、缓存读写的 token 数、**本路用到的技能** 等。上下文快满时会自动做 [会话上下文压缩](./compaction.md)。
 
 ## 和其它功能的关系
 
@@ -131,4 +131,4 @@ ACP Agent 会话不通过 `/new` 创建。要先在 Bot 详情的 **Agents** tab
 - **Schedule** 到点也会生成会话，可看 cron 命令跑的结果。
 - **Subagent** 各自会话，跟委派任务对齐。子智能体几乎能用主 Bot 的全套工具（workspace、浏览器、记忆、MCP 都在），但不能直接给用户发消息、不能向用户提问、不能再套子智能体。委派时 Bot 可以给每个子智能体单独挑聊天模型，也可以选择把当前会话上下文 fork 给它。会话信息面板能看到当前活跃的子智能体。
 - **ACP Agent** 记录从聊天 workspace 启动的编码智能体工作。
-- **长期记忆**在 Bot 整级共享，从哪一路抽出来，别路也能检索到（在你配置允许的前提下）。
+- **长期记忆**在 Bot 整级共享：从哪一路抽出来的记忆，别的会话也能检索到。

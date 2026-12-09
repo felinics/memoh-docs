@@ -8,7 +8,7 @@
 
 - **[概览](./overview.md)**：Memoh 是什么，各个部件如何搭在一起。
 - **[快速开始](./quick-start.md)**：安装应用、登录、创建第一个 Bot、交给它真实任务，并接入聊天平台。
-- **[和 Bot 协作](./working-with-bots.md)**：什么任务适合交给 Bot、请求怎么说、什么时候拆多个 Bot，外加逐 tab 的配置参考。
+- **[和 Bot 协作](./working-with-bots.md)**：什么任务适合交给 Bot、请求怎么说、什么时候拆多个 Bot，外加逐个标签页的配置参考。
 - **[会话](./sessions.md)**：理解 chat、discuss、路由和状态区。
 - **[文件](./files.md)**：浏览和编辑 Bot workspace 文件。
 - **[斜杠命令](./slash-commands.md)**：用命令快捷完成日常控制。
@@ -16,7 +16,7 @@
 
 ## 进阶教程
 
-基础就绪后深入使用。这些页面涵盖高级能力、自动化与外部提供方。
+基础就绪后深入使用。这些页面涵盖高级能力、自动化与外部服务商。
 
 - **[扩展能力怎么选](./extensions.md)**：技能、Hooks、MCP、连接器、应用市场，该用哪个。
 - **[Agents / ACP](./acp.md)**：构建多智能体工作流，并接入 Agent Client Protocol。
@@ -30,7 +30,7 @@
 - **[长期记忆](./memory.md)**：配置好记忆提供方后管理长期记忆。
 - **[上下文压缩](./compaction.md)**：缩小当前会话上下文占用。
 - **[定时任务](./schedule.md)**：按 cron 计划运行周期性工作。
-- **[模型服务商](../integrations/providers/llm.md)**：模型提供方与模型；搜索、视频、记忆与 TTS 提供方在侧边栏同级可见。
+- **[模型服务商](../integrations/providers/llm.md)**：模型服务商与模型；搜索、视频、语音服务商和记忆提供方在侧边栏同级可见。
 
 ## 使用场景
 

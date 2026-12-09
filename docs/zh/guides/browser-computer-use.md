@@ -1,6 +1,6 @@
 # Browser Use 与 Computer Use
 
-Memoh 可以在 Bot workspace 容器里启动一个可见桌面和有头浏览器。这和跑 headless Playwright 脚本不是一条路径：Bot 操作的是客户端 **桌面** 面板里也能看到的那套图形浏览器。
+Memoh 可以在 Bot workspace 容器里启动一个可见桌面和有头浏览器。这和直接用 headless 模式跑 Playwright 脚本不是一回事：Bot 操作的是客户端 **桌面** 面板里也能看到的那套图形浏览器。
 
 ## 概念区别
 
@@ -8,7 +8,7 @@ Memoh 可以在 Bot workspace 容器里启动一个可见桌面和有头浏览�
 |------|------|----------|
 | Headless browser 命令 | 快速脚本化网页自动化 | 在 workspace 里正常运行 Playwright 或其它浏览器工具。 |
 | Browser Use | 网页、表单、导航、截图、可访问性树检查 | 通过 CDP 操作 workspace 里的有头 Chrome/Chromium。 |
-| Computer Use | 原生弹窗、浏览器状态坏掉、非浏览器 GUI | 读取桌面无障碍树（AT-SPI）拿到 ref，无法解析时回退到坐标与截图。 |
+| Computer Use | 原生弹窗、浏览器状态坏掉、非浏览器 GUI | 读取桌面无障碍树（AT-SPI）拿到 ref，无障碍信息取不到时回退到坐标和截图。 |
 
 网页内操作优先用 Browser Use。只有遇到 CDP 够不到的 GUI 状态时，再用 Computer Use。
 
@@ -21,7 +21,7 @@ Workspace display 是 Bot workspace 容器里的桌面环境。VNC/RFB 是这套
 ## 准备 Bot 桌面
 
 1. 打开 Bot 详情页。
-2. 进入 **Desktop** tab。
+2. 进入 **Desktop** 标签页。
 3. 准备或启用 workspace display runtime。
 4. 从 Bot 设置页或聊天 workspace 打开 display session。
 
@@ -61,7 +61,7 @@ workspace desktop 启用后，agent 可以使用浏览器和电脑操作工具�
 - `computer_observe` 返回桌面无障碍树快照（ref 如 `e3`）或者一张落盘截图的路径。
 - `computer_action` 操作桌面：优先使用快照里的 `ref`；当 ref 不可用或无障碍调用失败时回退到 `(x, y)` 坐标。
 
-### 截图不再自动注入对话
+### 截图不会自动附进对话
 
 `browser_observe` 与 `computer_observe` 的截图会落盘到 workspace 路径（如 `/data/computer-screenshots/1716200000.jpg`），工具结果只返回这个路径，不会自动塞到对话里。需要查看图像时显式调用文件读取工具读这个路径，可以让观察成本变低，也把“是否值得花 token 读图”交回模型决定。
 

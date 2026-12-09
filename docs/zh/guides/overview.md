@@ -46,7 +46,7 @@ Bot 会自己登记定时任务并按周交付。先从只读的活儿开始，�
 
 **订阅和计费的问题去哪问？**
 
-[帮助中心](https://memoh.ai/help)：套餐、credits、账号问题，以及联系 Memoh 团队的入口。
+[帮助中心](https://memoh.ai/help)：订阅计划、credits、账号问题，以及联系 Memoh 团队的入口。
 
 ## 下一步
 

@@ -8,7 +8,7 @@
 
 ## 长什么样
 
-一个技能是一个目录，里面放一份带 YAML 头的 `SKILL.md`，至少要有稳定的 `name` 和短 `description`。正文就是真正注入给 Agent 的说明：
+一个技能是一个目录，里面放一份带 YAML 头的 `SKILL.md`，至少要有稳定的 `name` 和一句简短的 `description`。正文就是真正注入给 Agent 的说明：
 
 ```yaml
 ---
@@ -21,7 +21,7 @@ description: Enables advanced coding workflows and tool usage.
 你写清楚代码、说明取舍，该用文件/命令工具时就用。
 ```
 
-名字用简单 ASCII（如 `coder-skill`、`research`），别带空格，因为它同时也是目录名。
+名字用纯 ASCII（如 `coder-skill`、`research`），别带空格，因为它同时也是目录名。
 
 ## 放到哪个目录
 

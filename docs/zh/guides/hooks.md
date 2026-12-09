@@ -6,11 +6,11 @@ Bot Hooks 可以让 Bot 在工具调用、对话 turn、记忆、workspace 活�
 /data/.memoh/hooks.json
 ```
 
-打开 Bot **详情页**，进入 **Hooks** tab，就可以从 UI 编辑这个文件。
+打开 Bot **详情页**，进入 **Hooks** 标签页，就可以从 UI 编辑这个文件。
 
-## Hooks Tab
+## Hooks 标签页
 
-Hooks tab 是 Bot hook 配置的 JSON 编辑器。它可以：
+**Hooks** 标签页是 Bot hook 配置的 JSON 编辑器。它可以：
 
 - 显示 `/data/.memoh/hooks.json` 是否存在
 - 显示用户配置是否启用
@@ -31,7 +31,7 @@ Hooks tab 是 Bot hook 配置的 JSON 编辑器。它可以：
 }
 ```
 
-这个 tab 不提供可视化规则构建器，需要直接编辑 JSON。
+这个标签页不提供可视化规则构建器，需要直接编辑 JSON。
 
 ## 配置结构
 
@@ -174,7 +174,7 @@ action 可以返回这些 decision：
 | Decision | 效果 |
 |----------|------|
 | `allow` | 正常继续。 |
-| `deny` | 拒绝被守卫的操作。对 `PreToolUse` 来说，会拒绝这次工具调用。 |
+| `deny` | 拒绝这次受保护的操作。对 `PreToolUse` 来说，会拒绝这次工具调用。 |
 | `ask_approval` | 在运行时支持审批接管的位置请求人工审批。 |
 | `append_context` | 在事件接入点会消费 `append_context` 时追加上下文，例如 prompt、model、memory 相关流程。 |
 
@@ -188,7 +188,7 @@ action 可以返回这些 decision：
 
 ## 事件目录
 
-Hooks tab 会从 `/bots/{bot_id}/hooks/events` 加载事件目录。标记为 runtime-supported 的事件已经接入当前执行路径。catalog-only 事件可以通过配置解析和测试接口，但目前没有实际的运行时路径会发出这些事件。
+**Hooks** 标签页会从 `/bots/{bot_id}/hooks/events` 加载事件目录。标记为 runtime-supported 的事件已经接入当前执行路径。catalog-only 事件能通过配置解析和测试运行，但目前没有实际的运行时路径会发出这些事件。
 
 | Event | 区域 | 已接入运行时 | 说明 |
 |-------|------|--------------|------|
@@ -229,7 +229,7 @@ Hooks tab 会从 `/bots/{bot_id}/hooks/events` 加载事件目录。标记为 ru
 
 ## 测试 Hooks
 
-在 Hooks tab 的 **Test** 区域可以运行一条合成事件：
+在 **Hooks** 标签页的 **Test** 区域可以运行一条合成事件：
 
 1. 选择事件。
 2. 编辑 JSON payload。
@@ -245,7 +245,7 @@ Hooks 会在 Bot workspace 里实际执行。请把它们当成跑在那里的�
 - 启用前审查每个 command action。
 - 小心使用 `PreToolUse`、`BeforeWorkspaceCommand` 和 `BeforeFileWrite`；它们可能阻断 Bot 的正常工作。
 - 保持较短 timeout，并明确设置 `on_error`。
-- 不要把长期有效的 secrets 直接写进 `hooks.json`。
+- 不要把长期凭据直接写进 `hooks.json`。
 - 对高风险 hooks 使用尽量窄的 `matcher`。
 - 记住 command action 会通过 stdin 收到 hook 请求，其中可能包含消息文本、工具输入、路径和错误信息。
 

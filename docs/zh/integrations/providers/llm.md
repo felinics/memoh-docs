@@ -191,7 +191,7 @@ models.dev 目录由 Memoh 服务端拉取并缓存，浏览器不会直接访�
 
 ### `context_window`
 
-Memoh 用来：
+`context_window` 很重要，Memoh 用它来：
 
 - 在网页上算当前会话占了多少上下文
 - 驱动 `/status` 等
@@ -218,7 +218,7 @@ Embedding 模型用于语义索引与检索。
 
 ## 语音合成与转写模型
 
-语音合成在 **语音合成** 设置页 配，不跟普通 chat 模型服务商混流。当前语音合成类别包括：
+语音合成在 **语音合成** 设置页 配，不走普通的 chat 服务商流程。当前语音合成类别包括：
 
 - Edge：`edge-speech`
 - OpenAI 兼容：`openai-speech`
@@ -246,12 +246,12 @@ Embedding 模型用于语义索引与检索。
 
 - **Chat**：日常说人话
 - **Embedding**：记忆
-- **Speech / Transcription / 生图模型**：边能力
+- **Speech / Transcription / 生图模型**：负责朗读、转写、生图这类外围能力
 
 不必强行一模型全包。
 
 ## 接下来
 
 - 给 Bot 绑聊天、生图、记忆、朗读等：[Bot](../../guides/working-with-bots.md)
-- 配语音提供方与语音模型：**语音合成** 设置页
+- 配语音服务商与语音模型：**语音合成** 设置页
 - 配语音转文字：打开客户端的 Transcription 设置页
