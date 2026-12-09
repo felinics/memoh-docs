@@ -14,7 +14,7 @@ const references = [
       { text: 'Сессии', link: '/ru/guides/sessions.md' },
       { text: 'Файлы', link: '/ru/guides/files.md' },
       { text: 'Слэш-команды', link: '/ru/guides/slash-commands.md' },
-      { text: 'Настольное приложение', link: '/ru/self-hosted/desktop.md' },
+      { text: 'Настольное приложение', link: '/ru/guides/desktop.md' },
       {
         text: 'Каналы',
         collapsed: true,
@@ -44,6 +44,7 @@ const references = [
       { text: 'Browser / Computer Use', link: '/ru/guides/browser-computer-use.md' },
       { text: 'Навыки', link: '/ru/guides/skills.md' },
       { text: 'Supermarket', link: '/ru/guides/supermarket.md' },
+      { text: 'Коннекторы (Connect-It)', link: '/ru/guides/connectors.md' },
       { text: 'Hooks', link: '/ru/guides/hooks.md' },
       { text: 'MCP', link: '/ru/guides/mcp.md' },
       { text: 'Долговременная память', link: '/ru/guides/memory.md' },
@@ -53,15 +54,6 @@ const references = [
       { text: 'Провайдеры веб-поиска', link: '/ru/integrations/providers/web-search.md' },
       { text: 'Провайдеры видео', link: '/ru/integrations/providers/video.md' },
       { text: 'Память', link: '/ru/integrations/providers/memory/builtin.md' },
-    ],
-  },
-  {
-    text: 'Развёртывание',
-    items: [
-      { text: 'Обзор', link: '/ru/self-hosted/' },
-      { text: 'Server Deploy', link: '/ru/self-hosted/docker.md' },
-      { text: 'Бэкенды рабочих пространств', link: '/ru/self-hosted/workspace-backends.md' },
-      { text: 'Коннекторы (Connect-It)', link: '/ru/self-hosted/connectors.md' },
     ],
   },
   {
@@ -78,5 +70,4 @@ export const ru = {
   '/ru/feedback': references,
   '/ru/guides/': references,
   '/ru/integrations/': references,
-  '/ru/self-hosted/': references,
 }

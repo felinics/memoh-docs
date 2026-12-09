@@ -74,4 +74,3 @@ Computer Use は、コンテナ内の `/opt/memoh/toolkit/display/bin/a11y-cli` 
 ## 関連ページ
 
 - [コンテナとワークスペース](./container.md)
-- [Workspace バックエンド](../self-hosted/workspace-backends.md)

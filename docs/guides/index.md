@@ -25,7 +25,7 @@ Deepen your usage once the basics are in place. These pages cover capabilities, 
 - **[Workspace](./container.md)**: Understand workspace behavior from the product UI.
 - **[Browser / Computer Use](./browser-computer-use.md)**: Work with headed browsers and visible desktop sessions.
 - **[Skills](./skills.md)** and **[Supermarket](./supermarket.md)**: Add reusable prompt modules and catalog templates.
-- **[Connectors](../self-hosted/connectors.md)**: Connect third-party services such as GitHub and Notion.
+- **[Connectors](./connectors.md)**: Connect third-party services such as GitHub and Notion.
 - **[Hooks](./hooks.md)** and **[MCP](./mcp.md)**: Connect tools, automation rules, and external data sources.
 - **[Memory](./memory.md)**: Manage long-term memory after a provider is configured.
 - **[Compaction](./compaction.md)**: Reduce active session context size.

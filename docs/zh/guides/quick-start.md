@@ -115,7 +115,7 @@ Bot 在你本来就聊天的地方最有用。
 | 逐个标签页配置 Bot | [Bot](./working-with-bots.md) |
 | 理解聊天、讨论与消息路由 | [会话](./sessions.md) |
 | 运行定时或周期任务 | [定时任务](./schedule.md) |
-| 接入外部工具和数据 | [MCP](./mcp.md)、[连接器](../self-hosted/connectors.md) |
+| 接入外部工具和数据 | [MCP](./mcp.md)、[连接器](./connectors.md) |
 | 安装现成的能力 | [应用市场](./supermarket.md) |
 | 在工具调用、审批等环节前后自动执行你的规则 | [钩子](./hooks.md) |
 | 控制谁能跟 Bot 说话 | [访问控制](./access.md) |

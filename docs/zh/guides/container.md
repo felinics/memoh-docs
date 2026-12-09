@@ -53,6 +53,3 @@ Bot 详情页里这几个标签页都对着 workspace：
 - **导入数据**：上传归档并解进 workspace。
 - **重置**：把数据目录恢复到干净状态。文件系统乱了、想从头开始时用。
 
-::: tip 自部署相关
-Workspace 跑在哪种运行时（containerd、Docker、Apple container、受信本地目录），以及 GPU 等宿主设备怎么透传给 workspace，属于服务端的部署配置，见 [Workspace 后端](../self-hosted/workspace-backends.md)。Memoh Cloud 用户不需要关心这些。
-:::

@@ -25,7 +25,7 @@
 - **[Workspace](./container.md)**：从产品界面理解 workspace 行为。
 - **[Browser / Computer Use](./browser-computer-use.md)**：使用有头浏览器和可见桌面会话。
 - **[技能](./skills.md)** 和 **[应用市场](./supermarket.md)**：添加可复用提示模块和模板。
-- **[连接器](../self-hosted/connectors.md)**：接入 GitHub、Notion 等第三方服务。
+- **[连接器](./connectors.md)**：接入 GitHub、Notion 等第三方服务。
 - **[Hooks](./hooks.md)** 和 **[MCP](./mcp.md)**：连接工具、自动化规则和外部数据源。
 - **[长期记忆](./memory.md)**：配置好记忆提供方后管理长期记忆。
 - **[上下文压缩](./compaction.md)**：缩小当前会话上下文占用。

@@ -44,7 +44,7 @@ pageClass: glossary
 | **工具调用** | 模型借助工具做的一次操作，例如执行命令、读文件、搜索网页。 |
 | **[MCP](./guides/mcp.md)** | Model Context Protocol，把外部工具和数据源接给 Bot 的开放协议。每个 Bot 可以有自己的一组 MCP 连接。 |
 | **[技能（Skill）](./guides/skills.md)** | 写在 `SKILL.md` 文件里、可以反复使用的做法。任务用得上时 Bot 就照着做，一套流程只需要讲一次。 |
-| **[连接器（Connector）](./self-hosted/connectors.md)** | 接到 GitHub、Notion 等第三方服务的连接，让 Bot 能用这些服务的工具。连接器随 App 安装，由 Connect-It 提供。 |
+| **[连接器（Connector）](./guides/connectors.md)** | 接到 GitHub、Notion 等第三方服务的连接，让 Bot 能用这些服务的工具。连接器随 App 安装，由 Connect-It 提供。 |
 | **[应用（App）](./guides/supermarket.md)** | 应用市场里的一个能力包，打包了技能、workspace 依赖和连接器，一次装好。 |
 | **[应用市场](./guides/supermarket.md)** | Memoh 内置的 App 目录。 |
 | **[Hooks](./guides/hooks.md)** | 在工具调用、对话轮次、审批等环节前后自动执行的规则。 |
@@ -68,7 +68,5 @@ pageClass: glossary
 
 | 术语 | 解释 |
 |------|------|
-| **[自部署](./self-hosted/index.md)** | 不用 Memoh Cloud，把 Memoh 部署在你自己的服务器上。Server Deploy 就是自部署方案。 |
 | **[容器](./guides/container.md)** | workspace 运行所在的隔离环境，一个 Bot 的文件和命令不会影响其他 Bot，也碰不到服务器本身。 |
-| **[Workspace 后端](./self-hosted/workspace-backends.md)** | 自部署服务器用来运行 workspace 的底层技术，例如 containerd、Docker。 |
-| **[Connect-It](./self-hosted/connectors.md)** | 和 Memoh 一起部署的配套服务，负责运行连接器、保存它们的凭据。Memoh 只记录哪个 Bot 用哪个连接。 |
+| **[Connect-It](./guides/connectors.md)** | Memoh 运行的配套服务，负责运行连接器、保存它们的凭据。Memoh 只记录哪个 Bot 用哪个连接。 |

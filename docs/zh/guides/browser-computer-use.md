@@ -74,4 +74,3 @@ Computer Use 依赖容器内 `/opt/memoh/toolkit/display/bin/a11y-cli` 以及 wo
 ## 相关页面
 
 - [容器与 Workspace](./container.md)
-- [Workspace backend](../self-hosted/workspace-backends.md)

@@ -14,7 +14,7 @@ const references = [
       { text: '会话', link: '/zh/guides/sessions.md' },
       { text: '文件', link: '/zh/guides/files.md' },
       { text: '斜杠命令', link: '/zh/guides/slash-commands.md' },
-      { text: '桌面客户端', link: '/zh/self-hosted/desktop.md' },
+      { text: '桌面客户端', link: '/zh/guides/desktop.md' },
       {
         text: '渠道',
         collapsed: true,
@@ -44,6 +44,7 @@ const references = [
       { text: 'Browser / Computer Use', link: '/zh/guides/browser-computer-use.md' },
       { text: '技能', link: '/zh/guides/skills.md' },
       { text: '应用市场', link: '/zh/guides/supermarket.md' },
+      { text: '连接器（Connect-It）', link: '/zh/guides/connectors.md' },
       { text: 'Hooks', link: '/zh/guides/hooks.md' },
       { text: 'MCP', link: '/zh/guides/mcp.md' },
       { text: '长期记忆', link: '/zh/guides/memory.md' },
@@ -53,15 +54,6 @@ const references = [
       { text: '搜索提供方', link: '/zh/integrations/providers/web-search.md' },
       { text: '视频提供方', link: '/zh/integrations/providers/video.md' },
       { text: '记忆', link: '/zh/integrations/providers/memory/builtin.md' },
-    ],
-  },
-  {
-    text: '自部署',
-    items: [
-      { text: '总览', link: '/zh/self-hosted/' },
-      { text: 'Server Deploy', link: '/zh/self-hosted/docker.md' },
-      { text: 'Workspace 后端', link: '/zh/self-hosted/workspace-backends.md' },
-      { text: '连接器（Connect-It）', link: '/zh/self-hosted/connectors.md' },
     ],
   },
   {
@@ -78,5 +70,4 @@ export const zh = {
   '/zh/feedback': references,
   '/zh/guides/': references,
   '/zh/integrations/': references,
-  '/zh/self-hosted/': references,
 }

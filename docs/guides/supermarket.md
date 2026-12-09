@@ -21,13 +21,13 @@ The **Apps** tab on the bot detail page lists installed Apps with per-component 
 |-----------|---------------|
 | **Skills** | Written to the managed workspace directory `/data/skills/<registry>/<app>/`, owned by the App, updated and removed with it, so don't edit them by hand (see [Skills](./skills.md)) |
 | **Dependencies** | Installed into the bot's workspace and shared with other Apps in the same workspace that need them |
-| **Connectors** | Marked **Needs authorization**, **Optional**, or **Shared across workspaces**; click **Authorize** to run OAuth or enter an API key (see [Connectors](../self-hosted/connectors.md)) |
+| **Connectors** | Marked **Needs authorization**, **Optional**, or **Shared across workspaces**; click **Authorize** to run OAuth or enter an API key (see [Connectors](./connectors.md)) |
 
 Common actions: **Check for updates**, **Update**, **Remove**. When some components failed or still need authorization, the App is flagged as needing attention. Open its component list to finish setup.
 
 ## Where the catalog comes from
 
-Supermarket content is served from an upstream registry, `supermarket.memoh.ai` by default. Self-hosted instances can point `supermarket.base_url` at another trusted catalog; see the configuration reference in [Server Deploy](../self-hosted/docker.md).
+Supermarket content is served from an upstream registry, `supermarket.memoh.ai` by default.
 
 ## Contributing
 

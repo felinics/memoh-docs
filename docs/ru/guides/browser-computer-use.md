@@ -74,4 +74,3 @@ Computer Use зависит от бинарника `a11y-cli`, установл
 ## Связанное
 
 - [Управление рабочим пространством Bot](./container.md)
-- [Бэкенды рабочих пространств](../self-hosted/workspace-backends.md)

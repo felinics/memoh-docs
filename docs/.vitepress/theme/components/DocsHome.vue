@@ -28,13 +28,6 @@ const copy = computed(() => {
           href: '/ru/guides/',
         },
         {
-          tone: 'integration',
-          icon: 'plug',
-          title: 'Развёртывание',
-          text: 'Запустите Memoh на своём сервере: Server Deploy, бэкенды рабочих пространств, коннекторы.',
-          href: '/ru/self-hosted/',
-        },
-        {
           tone: 'hosted',
           icon: 'server',
           title: 'Центр помощи',
@@ -61,13 +54,6 @@ const copy = computed(() => {
           title: '高度な機能',
           text: '高度な機能・自動化・外部プロバイダー——エージェント、Hooks、長期メモリなど。',
           href: '/ja/guides/',
-        },
-        {
-          tone: 'integration',
-          icon: 'plug',
-          title: 'セルフホスト',
-          text: '自分のサーバーで Memoh を動かす：Server Deploy、Workspace バックエンド、コネクター。',
-          href: '/ja/self-hosted/',
         },
         {
           tone: 'hosted',
@@ -98,13 +84,6 @@ const copy = computed(() => {
           href: '/zh/guides/',
         },
         {
-          tone: 'integration',
-          icon: 'plug',
-          title: '自部署',
-          text: '在自己的服务器上运行 Memoh：Server Deploy、Workspace 后端与连接器。',
-          href: '/zh/self-hosted/',
-        },
-        {
           tone: 'hosted',
           icon: 'server',
           title: '帮助中心',
@@ -130,13 +109,6 @@ const copy = computed(() => {
         title: 'Advanced',
         text: 'Capabilities, automation, and external providers — agents, hooks, memory, and more.',
         href: '/guides/',
-      },
-      {
-        tone: 'integration',
-        icon: 'plug',
-        title: 'Deployment',
-        text: 'Run Memoh on your own server: Server Deploy, workspace backends, and connectors.',
-        href: '/self-hosted/',
       },
       {
         tone: 'hosted',

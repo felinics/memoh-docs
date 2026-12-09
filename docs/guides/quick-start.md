@@ -116,7 +116,7 @@ Once a routine is stable, there's no need to retype it:
 | Configure a bot tab by tab | [Bot](./working-with-bots.md) |
 | Understand chat, discuss, and routing | [Sessions](./sessions.md) |
 | Run scheduled or recurring tasks | [Schedule](./schedule.md) |
-| Connect external tools and data | [MCP](./mcp.md), [Connectors](../self-hosted/connectors.md) |
+| Connect external tools and data | [MCP](./mcp.md), [Connectors](./connectors.md) |
 | Install prebuilt capabilities | [Supermarket](./supermarket.md) |
 | Run your own rules before or after tool calls, approvals, and other steps | [Hooks](./hooks.md) |
 | Control who can talk to the bot | [Access Control](./access.md) |

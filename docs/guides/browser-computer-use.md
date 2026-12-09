@@ -74,4 +74,3 @@ These tools are workspace runtime features. They do not automate the Electron de
 ## Related
 
 - [Bot Workspace Management](./container.md)
-- [Workspace Backends](../self-hosted/workspace-backends.md)

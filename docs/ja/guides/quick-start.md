@@ -116,7 +116,7 @@ Bot が最も役に立つのは、あなたが普段からチャットしてい�
 | Bot をタブごとに設定する | [Bot](./working-with-bots.md) |
 | chat と discuss、メッセージルーティングを理解する | [セッション](./sessions.md) |
 | スケジュール実行や定期タスクを動かす | [スケジュールタスク](./schedule.md) |
-| 外部のツールやデータに接続する | [MCP](./mcp.md)、[コネクター](../self-hosted/connectors.md) |
+| 外部のツールやデータに接続する | [MCP](./mcp.md)、[コネクター](./connectors.md) |
 | 出来合いの機能をインストールする | [マーケットプレイス](./supermarket.md) |
 | ツール呼び出しや承認などの前後で独自のルールを自動実行する | [Hooks](./hooks.md) |
 | 誰が Bot と話せるかを制御する | [アクセス制御](./access.md) |

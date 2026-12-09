@@ -53,6 +53,3 @@ For the tool-level distinction, see [Browser / Computer Use](./browser-computer-
 - **Import Data**: upload an archive and unpack it into the workspace.
 - **Reset**: return the data directory to a clean state, for when the filesystem is wrecked or you want a fresh start.
 
-::: tip Self-hosting
-Which runtime the workspace runs on (containerd, Docker, Apple container, a trusted local directory) and how host devices such as GPUs are passed through are server-side deployment concerns. See [Workspace Backends](../self-hosted/workspace-backends.md). Memoh Cloud users never need to touch these.
-:::

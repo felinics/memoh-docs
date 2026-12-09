@@ -4,17 +4,11 @@ Memoh v0.13 is the open-source multi-agent platform. It lets you run multiple AI
 
 Agents can talk through Telegram, Discord, Slack, Feishu, WeChat, DingTalk, and other channels, and directly in the Memoh app. They can remember context, operate a browser or desktop, call MCP tools, install skills and connectors, run scheduled tasks, and enforce per-bot access rules.
 
-Prefer a managed option instead of operating your own deployment? [Memoh Cloud](https://app.memoh.net) runs the same product as a hosted service.
+[Memoh Cloud](https://app.memoh.net) runs Memoh as a hosted service.
 
-## Distribution Modes
+## Desktop
 
-### Desktop
-
-Desktop is the native client for Memoh Cloud or a self-hosted server. It wraps the same client interface in a native window with a system tray and shortcuts, and can register the computer it runs on as a Computer that bots may use. It does not run a local server.
-
-### Server Deploy
-
-Server Deploy is for always-on shared usage. Use it when Memoh should serve multiple users, keep channels online while your computer is offline, or run as a self-hosted service. The Docker Compose stack includes the backend, web client, database, memory services, and workspace runtime.
+Desktop is the native client for Memoh Cloud. It wraps the same client interface in a native window with a system tray and shortcuts, and can register the computer it runs on as a Computer that bots may use. It does not run a local server.
 
 ## What v0.13 Emphasizes
 

@@ -44,7 +44,7 @@ Plain definitions of the terms that come up across these docs. Each entry links 
 | **Tool call** | One action the model takes through a tool, such as running a command, reading a file, or searching the web. |
 | **[MCP](./guides/mcp.md)** | Model Context Protocol: an open standard for connecting external tools and data sources to a bot. Each bot can have its own MCP connections. |
 | **[Skill](./guides/skills.md)** | A reusable procedure written in a `SKILL.md` file. The bot follows it whenever the task calls for it, so you describe a routine once. |
-| **[Connector](./self-hosted/connectors.md)** | A link to a third-party service such as GitHub or Notion, so the bot can use its tools. Connectors come with Apps and are run by Connect-It. |
+| **[Connector](./guides/connectors.md)** | A link to a third-party service such as GitHub or Notion, so the bot can use its tools. Connectors come with Apps and are run by Connect-It. |
 | **[App](./guides/supermarket.md)** | A package in the Supermarket that bundles skills, workspace dependencies, and connectors. You install it in one step. |
 | **[Supermarket](./guides/supermarket.md)** | Memoh's built-in catalog of Apps. |
 | **[Hooks](./guides/hooks.md)** | Rules that run automatically before or after tool calls, conversation turns, approvals, and other steps of a bot's work. |
@@ -68,7 +68,5 @@ Plain definitions of the terms that come up across these docs. Each entry links 
 
 | Term | Meaning |
 |------|------|
-| **[Self-hosting](./self-hosted/index.md)** | Running Memoh on your own server instead of using Memoh Cloud. Server Deploy is the self-hosted setup. |
 | **[Container](./guides/container.md)** | An isolated environment that a workspace runs in, so one bot's files and commands stay separate from other bots and from the server. |
-| **[Workspace backend](./self-hosted/workspace-backends.md)** | The technology a self-hosted server uses to run workspaces, such as containerd or Docker. |
-| **[Connect-It](./self-hosted/connectors.md)** | The companion service that runs connectors and keeps their credentials. Memoh only stores which bot uses which connection. |
+| **[Connect-It](./guides/connectors.md)** | The service that runs connectors and keeps their credentials. Memoh only records which bot uses which connection. |

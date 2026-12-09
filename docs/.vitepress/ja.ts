@@ -14,7 +14,7 @@ const references = [
       { text: 'セッション', link: '/ja/guides/sessions.md' },
       { text: 'ファイル', link: '/ja/guides/files.md' },
       { text: 'スラッシュコマンド', link: '/ja/guides/slash-commands.md' },
-      { text: 'デスクトップアプリ', link: '/ja/self-hosted/desktop.md' },
+      { text: 'デスクトップアプリ', link: '/ja/guides/desktop.md' },
       {
         text: 'チャネル',
         collapsed: true,
@@ -44,6 +44,7 @@ const references = [
       { text: 'Browser / Computer Use', link: '/ja/guides/browser-computer-use.md' },
       { text: 'スキル', link: '/ja/guides/skills.md' },
       { text: 'マーケットプレイス', link: '/ja/guides/supermarket.md' },
+      { text: 'コネクター（Connect-It）', link: '/ja/guides/connectors.md' },
       { text: 'Hooks', link: '/ja/guides/hooks.md' },
       { text: 'MCP', link: '/ja/guides/mcp.md' },
       { text: '長期メモリ', link: '/ja/guides/memory.md' },
@@ -53,15 +54,6 @@ const references = [
       { text: 'ウェブ検索プロバイダー', link: '/ja/integrations/providers/web-search.md' },
       { text: '動画プロバイダー', link: '/ja/integrations/providers/video.md' },
       { text: 'メモリ', link: '/ja/integrations/providers/memory/builtin.md' },
-    ],
-  },
-  {
-    text: 'セルフホスト',
-    items: [
-      { text: '概要', link: '/ja/self-hosted/' },
-      { text: 'Server Deploy', link: '/ja/self-hosted/docker.md' },
-      { text: 'Workspace バックエンド', link: '/ja/self-hosted/workspace-backends.md' },
-      { text: 'コネクター（Connect-It）', link: '/ja/self-hosted/connectors.md' },
     ],
   },
   {
@@ -78,5 +70,4 @@ export const ja = {
   '/ja/feedback': references,
   '/ja/guides/': references,
   '/ja/integrations/': references,
-  '/ja/self-hosted/': references,
 }

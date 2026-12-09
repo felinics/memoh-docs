@@ -44,7 +44,7 @@ pageClass: glossary
 | **ツール呼び出し** | モデルがツールを通じて行う一回の操作です。コマンドの実行、ファイルの読み込み、ウェブ検索などがあります。 |
 | **[MCP](./guides/mcp.md)** | Model Context Protocol の略で、外部のツールやデータソースを Bot に接続するためのオープンなプロトコルです。Bot ごとに MCP 接続を持てます。 |
 | **[スキル](./guides/skills.md)** | `SKILL.md` ファイルに書かれた再利用できる手順です。タスクで必要になると Bot がそれに従うので、決まった流れは一度説明すれば済みます。 |
-| **[コネクター](./self-hosted/connectors.md)** | GitHub や Notion などのサードパーティサービスへの接続で、Bot がそのツールを使えるようになります。コネクターはアプリと一緒に入り、Connect-It が動かします。 |
+| **[コネクター](./guides/connectors.md)** | GitHub や Notion などのサードパーティサービスへの接続で、Bot がそのツールを使えるようになります。コネクターはアプリと一緒に入り、Connect-It が動かします。 |
 | **[アプリ](./guides/supermarket.md)** | マーケットプレイスにあるパッケージで、スキル、ワークスペースの依存関係、コネクターをまとめたものです。一度にインストールできます。 |
 | **[マーケットプレイス](./guides/supermarket.md)** | Memoh に組み込まれたアプリのカタログです。 |
 | **[Hooks](./guides/hooks.md)** | ツール呼び出し、会話のターン、承認など、Bot の作業の各段階の前後で自動的に動くルールです。 |
@@ -68,7 +68,5 @@ pageClass: glossary
 
 | 用語 | 意味 |
 |------|------|
-| **[セルフホスト](./self-hosted/index.md)** | Memoh Cloud を使わず、自分のサーバーで Memoh を動かすことです。Server Deploy がそのための構成です。 |
 | **[コンテナ](./guides/container.md)** | ワークスペースが動く隔離された環境です。ある Bot のファイルやコマンドは、他の Bot やサーバー本体から切り離されます。 |
-| **[Workspace バックエンド](./self-hosted/workspace-backends.md)** | セルフホストのサーバーがワークスペースを動かすための基盤技術で、containerd や Docker などがあります。 |
-| **[Connect-It](./self-hosted/connectors.md)** | Memoh と一緒にデプロイされる補助サービスで、コネクターを動かし、その認証情報を保管します。Memoh が記録するのは、どの Bot がどの接続を使うかだけです。 |
+| **[Connect-It](./guides/connectors.md)** | Memoh が動かす補助サービスで、コネクターを動かし、その認証情報を保管します。Memoh が記録するのは、どの Bot がどの接続を使うかだけです。 |
