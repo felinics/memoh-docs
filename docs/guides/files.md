@@ -33,6 +33,21 @@ The integrated **FileViewer** allows you to interact with the bot's files withou
 
 - **Preview**: Click an image file (e.g., `.png`, `.jpg`, `.webp`) to see a visual preview directly in the file manager.
 
+### PDF and Word Documents
+
+- **Preview**: Click a `.pdf` or `.docx` file to read it inline in the file viewer. PDF and DOCX attachments open the same way in the chat's attachment panel.
+- **Size limits**: Inline preview covers PDFs up to 50 MB and DOCX files up to 20 MB. Larger files show a notice instead; you can still download them.
+
+## Share Files and Images in Chat {#markdown-media}
+
+The bot can put workspace files into a reply by linking them in Markdown with an absolute workspace path: `![Chart](/data/chart.png)` shows an image, and `[Report](/data/report.pdf)` links a file. Only paths under `/data/` and `http(s)` image URLs are treated this way; anything inside code blocks stays plain text.
+
+- **Web and Desktop**: Images appear inline and are saved with the message when it is published, so they keep showing in history after the workspace file changes or is deleted. File links open the current version of the file in the workspace.
+- **External channels** (Telegram, Discord, and so on): Images are sent as images and linked files are uploaded as files, right after the paragraph that references them. Channels without image support receive images as files.
+- **Limits**: Up to 20 different files per message, and up to 20 MiB per remote image. SVG files are not published as images.
+
+To get a file delivered, ask for it directly, for example: "Save the chart as `/data/chart.png` and show it in your reply."
+
 ## Bot Interaction with Files
 
 Remember that the bot itself can also perform these operations:
