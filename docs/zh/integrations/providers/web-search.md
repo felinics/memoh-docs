@@ -8,7 +8,7 @@
 
 ## 支持哪些
 
-在侧栏 **Search Provider** 页配置搜索引擎。支持的引擎：
+在 **服务商** 页的 **搜索引擎** 标签里配置搜索引擎。支持的引擎：
 
 | 引擎 | 说明 |
 |------|------|
@@ -16,17 +16,25 @@
 | **Bing** | 覆盖面大 |
 | **Google** | 传统网页搜 |
 | **Tavily** | 偏 AI 研究向 |
-| **SearxNG** | 自建聚合 |
+| **SearXNG** | 自建聚合，支持自定义 HTTP Header |
 | **DuckDuckGo** | 偏隐私 |
+| **DeepSeek** | DeepSeek 的搜索 API，填 DeepSeek API Key；接口地址默认 `https://api.deepseek.com/v1/tools/search` |
 | 其它 | 如搜狗、Serper、Jina、Exa、Bocha、Yandex 等 |
 
 ## 建一个
 
-1. 侧栏 **Search Provider**。
-2. **Add Search Provider**。
-3. 填 **Name**、**API Key**，有的引擎还要 **base_url**（如 SearxNG）。
+所有支持的引擎都已列在 **搜索** 下，配置前处于关闭状态。
 
-**Edit** 改、**Delete** 删。
+1. 侧栏打开 **服务商**，切到 **搜索引擎** 标签。
+2. 点要用的引擎。
+3. 填 **API Key**；有的引擎还要 **Base URL** 等设置（如 SearXNG 的实例地址）。
+4. 打开 **启用** 并保存。
+
+改配置在同一个表单里改，**删除** 按钮删掉。
+
+### SearXNG 自定义 Header {#searxng-headers}
+
+SearXNG 实例放在需要鉴权的代理后面时，在 **HTTP headers** 里加请求头：点 **添加 Header**，填 Header 名称和值（如 `Authorization` 和 `Bearer <token>`）。Memoh 每次向该实例发搜索请求都会带上这些 Header。
 
 ## 绑到 Bot
 

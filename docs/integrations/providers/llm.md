@@ -7,7 +7,7 @@ To use Memoh effectively, you usually configure:
 - optional **speech providers** if you want text-to-speech
 - optional **transcription providers** if you want speech-to-text
 
-Chat and embedding providers/models are managed from the **Models** page in the app. Speech models are managed from the **Speech** settings page, and transcription models are managed from the Transcription settings page.
+Chat and embedding providers/models are managed from the **Models** tab of the **Providers** page in the app. Speech models are managed from the **Speech** settings page, and transcription models are managed from the Transcription settings page.
 
 ## Provider Basics
 
@@ -17,20 +17,25 @@ A **provider** stores connection information for one upstream service, such as:
 - the base URL if the protocol needs one
 - credentials such as an API key or OAuth token
 
-Typical examples include OpenAI-compatible endpoints, Anthropic, Google Gemini, OpenAI Codex, and GitHub Copilot.
+Typical examples include OpenAI-compatible endpoints, Anthropic, Google Gemini, OpenAI Codex, GitHub Copilot, and OpenCode Go.
 
 ### Creating A Provider
 
-Providers are created from a **template catalog**. Each template carries the right client type, base URL, and a curated model list, so you usually only fill in an API key.
+Open **Providers** from the settings sidebar. The **Models** tab is a searchable provider gallery, 20 cards per page, in three groups:
 
-1. Open the **Models** page from the settings sidebar.
-2. Click **Add Provider** and pick a template. The list only shows templates you have not configured yet, and it is searchable (including localized vendor names).
-3. Fill in the credentials the template asks for.
-4. Save. The provider and its preset models materialize on save.
+- **Configured**: providers you have already set up, always listed first.
+- **Subscriptions**: services you sign into with a plan you already pay for: OpenAI Codex, GitHub Copilot, and OpenCode Go.
+- **Other LLM providers**: 180+ API providers and self-hosted gateways (Ollama, LM Studio, New API, Azure OpenAI, and more). Most of them come from the [models.dev](https://models.dev) catalog.
 
-Bundled templates include OpenAI, Anthropic, Google, OpenRouter, DeepSeek, **Zhipu AI (bigmodel.cn)**, Z.AI, Azure OpenAI, Cerebras, Cloudflare, Fireworks, Perplexity, Together, and more. Note that **Zhipu AI** (`open.bigmodel.cn`, mainland-China accounts) and **Z.AI** (`api.z.ai`, international accounts) are separate templates with separate API-key namespaces, so pick the one matching where your key was issued.
+To add a provider from the gallery:
 
-You can still create a fully custom provider when no template fits.
+1. Click its card. For a provider listed on models.dev, the detail view previews the catalog's models before anything is created.
+2. Fill in the API key, plus the base URL where the card needs one (for example Azure OpenAI or Cloudflare Workers AI).
+3. Save or enable the provider. Memoh creates it and imports the catalog's models, all disabled; enable the ones you want (see Enabling Models below).
+
+Note that **Zhipu AI** (`open.bigmodel.cn`, mainland-China accounts) and **Z.AI GLM** (`api.z.ai`, international accounts) are separate cards with separate API-key namespaces, so pick the one matching where your key was issued.
+
+The **Add** button in the page header opens the **Add Provider** dialog. Pick a **Preset** (subscriptions are listed first), or **Custom Provider** to set the client type and base URL yourself. With **Auto Import Models** on, Memoh fetches the provider's model list right after creating it.
 
 Common fields:
 
@@ -53,6 +58,7 @@ Memoh currently supports these client types:
 | `google-generative-ai` | Google Gemini API |
 | `openai-codex` | OpenAI Codex / ChatGPT-backed coding workflow with OAuth |
 | `github-copilot` | GitHub Copilot with device OAuth |
+| `opencode-go` | OpenCode Go subscription; each model goes over the protocol Go serves it on |
 | `edge-speech` | Speech provider type for Microsoft Edge Read Aloud |
 | `openai-speech` | OpenAI-compatible text-to-speech providers |
 | `openai-transcription` | OpenAI-compatible speech-to-text providers |
@@ -108,17 +114,30 @@ For both OAuth providers, the model list is a **managed catalog** fetched live f
 - Models that disappear from the upstream catalog are marked unavailable rather than deleted.
 - Re-importing is an upsert: newly discovered capabilities are filled in without overwriting your own model configuration.
 
+## OpenCode Go {#opencode-go}
+
+OpenCode Go is the third subscription. It uses an API key instead of device authorization:
+
+1. On the **Models** tab, click **OpenCode Go** under **Subscriptions**.
+2. Enter your OpenCode Go API key. The base URL is `https://opencode.ai/zen/go/v1`.
+3. Save the provider. Its models are imported from the models.dev catalog, disabled; enable the ones you want.
+
+Memoh sends each Go model over the protocol OpenCode documents for it (Chat Completions, Responses, or Anthropic Messages), so one provider covers all of them. Each model's reasoning controls come from the catalog. A model that declares none reasons on its own and shows no reasoning control in chat.
+
 ## Importing Models
 
-After creating a provider, you can import or add models under it.
+After creating a provider, you can import or add models under it. The model list on the provider's detail page has one button for this: **Import Models** while the provider has no models, **Refresh Models** once it has some.
 
-Typical flow:
+For a provider created from the models.dev catalog, the dialog asks where to read models from:
 
-1. Select the provider.
-2. Click **Import Models** if the provider can expose a model catalog.
-3. Choose the models you want to save into Memoh.
+- **Import from the models.dev catalog** (default): adds the catalog models you do not have yet and updates the specs (context window, output limit, reasoning levels) of the ones you do.
+- **List the provider's endpoint**: asks the provider's own API, for models the catalog does not list.
 
-You can also add models manually when you already know the upstream model ID.
+Either way, new models start disabled, and existing models keep their enabled state and your own settings. For OpenAI Codex and GitHub Copilot, **Refresh Models** fetches what your account can use now and removes unavailable models from model pickers.
+
+The Memoh server fetches and caches the models.dev catalog itself; browsers never contact models.dev. If a refresh fails, Memoh uses the cached catalog and tells you so. On a server without internet access, an operator can point `[model_catalog] url` in the server config at a mirror.
+
+You can also add models manually when you already know the upstream model ID. Codex and Copilot are the exception: their model lists are managed upstream.
 
 ### Enabling Models
 
@@ -128,6 +147,10 @@ The defaults differ by how the model was created:
 
 - Models you add **manually** start enabled.
 - Models created by **bulk import** start **disabled**, so importing a large catalog does not flood every picker. Enable the ones you actually want to expose.
+
+## Provider Errors In Chat {#provider-errors}
+
+When a provider rejects or fails a request, the error card in chat shows the provider's own error message under **Details**, and **Copy** copies it together with the request ID for troubleshooting. Errors that come from the provider account, such as rejected credentials or **Provider balance is exhausted** when the account has no balance or quota left, also get a **Provider settings** button that opens the **Providers** page.
 
 ## Model Types
 
@@ -142,34 +165,37 @@ Memoh distinguishes four model types:
 
 Important distinction:
 
-- The **Models** page is primarily where you manage `chat` and `embedding` models.
+- The **Models** tab is primarily where you manage `chat` and `embedding` models.
 - `speech` models are exposed through the **Speech** settings page.
 - `transcription` models are exposed through the Transcription settings page.
 
 ## Chat Model Configuration
 
-When adding a chat model, the most important fields are:
+When adding or editing a chat model, the main fields are:
 
 | Field | Description |
 |-------|-------------|
 | **Model ID** | Exact upstream identifier, such as `gpt-4o` or `claude-sonnet-4.6`. |
-| **Name** | Friendly display name shown in the UI. |
+| **Display Name** | Friendly name shown in the UI. |
 | **Description** | Optional free text shown as a tooltip in model lists and searchable in model pickers. |
-| **Compatibilities** | Feature flags such as `vision`, `tool-call`, `image-output`, and `reasoning`. |
-| **Context Window** | Approximate maximum context budget for the model. |
+| **Input** / **Output** | Modalities the model accepts and produces: Text, Image, Audio, Video, PDF. Image input lets the model see images; image output lets it generate them. |
+| **Capabilities** | **Tool calling**, **Structured output**, and **Reasoning**. |
+| **Context Window** | Maximum context budget for the model. |
+| **Max Output Tokens** | Optional output-token limit for the model. |
 
-### Compatibilities
+Models imported from a catalog arrive with these fields filled in.
 
-Memoh uses compatibility flags to decide which features a model can safely power:
+### Reasoning Settings {#reasoning-settings}
 
-| Compatibility | Meaning |
-|---------------|---------|
-| `vision` | Model can accept images as input |
-| `tool-call` | Model can call tools |
-| `image-output` | Model can generate images |
-| `reasoning` | Model exposes explicit reasoning modes / effort levels |
+When **Reasoning** is on, these settings describe how the model can be steered:
 
-If a model supports reasoning, it may also declare `reasoning_efforts` such as `none`, `low`, `medium`, `high`, or `xhigh`.
+- **Supported efforts**: the levels chat can offer, from `minimal`, `low`, `medium`, `high`, and `xhigh` up to `max`. Chat only offers the levels the model declares.
+- **Reasoning can be switched on and off**: whether chat shows an on/off control for the model.
+- **Request shape**: effort level, token budget, switch only, or adaptive. **Automatic** picks one from the model.
+- **Reasoning budget range**: minimum and maximum thinking tokens for budget-based models.
+- **Reasoning by default** and **Default effort**: what applies when the model is first picked; after that the chat or bot setting is used.
+
+A model with reasoning on but no efforts and no switch always reasons, and chat shows no reasoning control for it.
 
 ### `context_window`
 
@@ -184,7 +210,7 @@ If you leave `context_window` empty, the model can still be used, but Memoh cann
 
 ### Image Generation Models
 
-Memoh now lets you assign an **Image Generation Model** to a bot. This model must be a chat model whose compatibilities include `image-output`.
+Memoh now lets you assign an **Image Generation Model** to a bot. This model must be a chat model whose **Output** includes **Image**.
 
 That keeps image generation separate from your default chat model when needed.
 
