@@ -68,12 +68,14 @@ const references = [
     text: '附录',
     items: [
       { text: '术语表', link: '/zh/glossary.md' },
+      { text: '反馈', link: '/zh/feedback.md' },
     ],
   },
 ]
 
 export const zh = {
   '/zh/glossary': references,
+  '/zh/feedback': references,
   '/zh/guides/': references,
   '/zh/integrations/': references,
   '/zh/self-hosted/': references,

@@ -68,12 +68,14 @@ const references = [
     text: 'Приложение',
     items: [
       { text: 'Глоссарий', link: '/ru/glossary.md' },
+      { text: 'Обратная связь', link: '/ru/feedback.md' },
     ],
   },
 ]
 
 export const ru = {
   '/ru/glossary': references,
+  '/ru/feedback': references,
   '/ru/guides/': references,
   '/ru/integrations/': references,
   '/ru/self-hosted/': references,

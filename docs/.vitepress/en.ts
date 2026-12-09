@@ -68,12 +68,14 @@ const references = [
     text: 'Appendix',
     items: [
       { text: 'Glossary', link: '/glossary.md' },
+      { text: 'Feedback', link: '/feedback.md' },
     ],
   },
 ]
 
 export const en = {
   '/glossary': references,
+  '/feedback': references,
   '/guides/': references,
   '/integrations/': references,
   '/self-hosted/': references,

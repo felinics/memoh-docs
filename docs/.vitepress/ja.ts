@@ -68,12 +68,14 @@ const references = [
     text: '付録',
     items: [
       { text: '用語集', link: '/ja/glossary.md' },
+      { text: 'フィードバック', link: '/ja/feedback.md' },
     ],
   },
 ]
 
 export const ja = {
   '/ja/glossary': references,
+  '/ja/feedback': references,
   '/ja/guides/': references,
   '/ja/integrations/': references,
   '/ja/self-hosted/': references,
