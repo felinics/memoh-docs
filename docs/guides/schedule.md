@@ -20,7 +20,7 @@ A **Schedule** is a cron-triggered rule bound to a specific bot. When a schedule
 
 ## Cron Pattern Reference
 
-The `pattern` field uses standard cron syntax with five fields. It is evaluated in the bot's timezone: the **Timezone** field on the bot's **General** tab, which falls back to the server's top-level `timezone` config (`UTC` by default) when unset.
+The `pattern` field uses standard cron syntax with five fields. It is evaluated in the bot's timezone: the **Timezone** field on the bot's **General** tab. When that field is empty, the bot follows its owner's timezone, and then the server's top-level `timezone` config (`UTC` by default). The agent uses the same timezone when it writes a cron pattern, so a schedule runs at the time you asked for even when someone other than the owner sets it up.
 
 ```
 ┌───────────── minute (0–59)
@@ -49,6 +49,12 @@ The `pattern` field uses standard cron syntax with five fields. It is evaluated 
 3. The list shows all schedules for this bot, including their name, cron pattern, enabled status, and execution counts.
 4. Click **Refresh** to reload the list.
 
+### Open a schedule's runs {#schedule-runs}
+
+In the chat sidebar's **Schedule** panel, click a schedule card to expand it into one row per run, newest first. Each row opens the session that run created; a running run shows a spinner and a failed run shows an alert. A schedule that always runs in one existing conversation opens that conversation instead of expanding.
+
+Sessions created by schedule runs are listed only under their schedule, not in **Recents**; search still finds them. Deleting a schedule does not delete those sessions, but they no longer show under **Schedule** either, so only search finds them afterwards.
+
 ## Creating Schedules
 
 Schedules are primarily created in two ways:
@@ -76,7 +82,9 @@ POST /api/bots/{bot_id}/schedule
   "pattern": "0 8 * * *",
   "command": "Summarize yesterday's repository activity and send the result to Telegram.",
   "enabled": true,
-  "max_calls": null
+  "max_calls": null,
+  "notify_policy": "important",
+  "contact_via_channels": true
 }
 ```
 
@@ -90,3 +98,16 @@ When a schedule fires:
 4. The agent receives the `command` along with the schedule context.
 5. The agent executes the command using its tools (e.g., web search, file read, send message).
 6. Results can be delivered to any connected channel.
+
+## Choose how a schedule notifies you {#notifications}
+
+The schedule form has a **Notifications** section:
+
+| Setting | Behavior |
+|---------|----------|
+| **Notify me in Memoh** | **When it needs me** (default): the bot decides whether a run is worth telling you; failures and runs waiting for your confirmation always notify you. **After every run**: every finished run notifies you. |
+| **Reach me on configured platforms when there is an update** | On by default. A run with something for you may also message you on the platforms the bot is connected to (its **Platforms** tab). Turn it off to follow the schedule only in Memoh. |
+
+With **When it needs me**, the bot gets a `notify_user` tool during scheduled runs and calls it when the result is something you would want to know now; the transcript shows the call as **Notified you**. Runs that notify you appear in **Needs you**, grouped into one row per schedule with a count of unread runs. The schedule card also counts its unread runs.
+
+You can also ask the bot to change these settings; the `schedule` tool and the API take them as `notify_policy` (`important` or `every_run`) and `contact_via_channels`.
