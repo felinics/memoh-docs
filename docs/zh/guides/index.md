@@ -1,40 +1,48 @@
-# 参考文档
+---
+title: 概览
+description: Memoh 给每个 Bot 一台自己的云电脑、长期记忆，并让它出现在你常用的聊天应用里。
+---
 
-欢迎查阅 Memoh 参考文档。安装、配置和使用 Memoh 所需的一切都在这里，按三大板块组织。
+# Memoh
 
-## 新手入门
+**Memoh 给你的 AI 一台自己的电脑。** 每个 Bot 都有一个持久的云端工作区，里面有文件、终端，还有一个你能实时看到的浏览器。它记得你教过它的东西，你合上电脑后它也照常干活。
 
-刚接触 Memoh？从这里开始。学习如何安装应用、创建第一个 Bot、接入渠道，并处理日常基础操作。
+和 Bot 说话，就像和同事说话一样：可以在 Memoh 应用里，也可以在 Telegram、Slack、Discord、飞书、钉钉、企业微信、微信、QQ 和 LINE 上。大部分设置也是这样完成的。**直接说就行。**
 
-- **[概览](./overview.md)**：Memoh 是什么，各个部件如何搭在一起。
-- **[快速开始](./quick-start.md)**：安装应用、登录、创建第一个 Bot、交给它真实任务，并接入聊天平台。
-- **[和 Bot 协作](./working-with-bots.md)**：什么任务适合交给 Bot、请求怎么说、什么时候拆多个 Bot——外加逐 tab 的配置参考。
-- **[会话](./sessions.md)**：理解 chat、discuss、路由和状态区。
-- **[文件](./files.md)**：浏览和编辑 Bot workspace 文件。
-- **[斜杠命令](./slash-commands.md)**：用命令快捷完成日常控制。
-- **[渠道](../integrations/channels/index.md)**：把 Memoh 接入 Slack、Telegram、飞书、Discord 等平台。
+[快速开始](./quick-start.md) · [提示词目录](./prompts.md) · [Memoh 如何运作](./how-it-works.md)
 
-## 进阶教程
+## Memoh 有什么不同
 
-基础就绪后深入使用。这些页面涵盖高级能力、自动化与外部提供方。
+| | |
+|---|---|
+| **一台真正的电脑** | 文件、装好的工具、浏览器登录状态都留在 Bot 的[云电脑](./container.md)里。周一配好的东西，周五还在。 |
+| **随时能接管的屏幕** | Bot 操作的是真实浏览器。遇到登录或验证码时，你可以[接管](./container.md#watch-and-take-over)，完成这一步，再把控制权交还。 |
+| **它记得住** | [记忆](./memory.md)跨会话、跨渠道共享，同一件事只需纠正一次。 |
+| **你不在时它也在干活** | [定时任务](./schedule.md)会自动运行，只在有值得汇报的事时才找你。 |
+| **就在你常待的地方** | 连上一个[聊天平台](../integrations/channels/index.md)，用手机就能派活。 |
+| **带上你自己的 Agent** | 通过[编程 Agent](./acp.md)，在同一个工作区里运行 Claude Code 或 Codex。 |
 
-- **[扩展能力怎么选](./extensions.md)**：技能、Hooks、MCP、连接器、应用市场，该用哪个。
-- **[Agents / ACP](./acp.md)**：构建多智能体工作流，并接入 Agent Client Protocol。
-- **[审批与信任](./approvals.md)**：Bot 能碰什么、什么时候会问你、哪些动作留在审批后面。
-- **[访问控制](./access.md)**：配置 ACL 预设、访问模式和来源限定。
-- **[Workspace](./container.md)**：从产品界面理解 workspace 行为。
-- **[Browser / Computer Use](./browser-computer-use.md)**：使用有头浏览器和可见桌面会话。
-- **[技能](./skills.md)** 和 **[应用市场](./supermarket.md)**：添加可复用提示模块和模板。
-- **[连接器](../self-hosted/connectors.md)**：接入 GitHub、Notion 等第三方服务。
-- **[Hooks](./hooks.md)** 和 **[MCP](./mcp.md)**：连接工具、自动化规则和外部数据源。
-- **[长期记忆](./memory.md)**：配置好记忆提供方后管理长期记忆。
-- **[上下文压缩](./compaction.md)**：缩小当前会话上下文占用。
-- **[定时任务](./schedule.md)**：按 cron 计划运行周期性工作。
-- **[模型服务商](../integrations/providers/llm.md)**：模型提供方与模型；搜索、视频、记忆与 TTS 提供方在侧边栏同级可见。
+## 一句话试试看
 
-## 使用场景
+挑一件你每周都要手动做的小事，交给它：
 
+```text
+每周五 17:00，把我这周发给你的链接和文件整理成一份周报，
+按主题分组，每条一句话。存到工作区，并把摘要发到这里。
+不要发给任何其他人。
+```
+
+Bot 会自己设好定时任务。不用填表，也不用学 cron 语法。更多类似的提示词见[提示词目录](./prompts.md)。
+
+## 常用指南
+
+- **[快速开始](./quick-start.md)**：安装应用，创建 Bot，交给它第一个真实任务。大约 10 分钟。
+- **[写好请求](./working-with-bots.md)**：什么适合交给它、怎么说、什么时候该再建一个 Bot。
+- **[定时任务](./schedule.md)**：把一次性任务变成自动运行的任务。
+- **[技能](./skills.md)**：把一套流程存一次，以后一句话就能再跑。
+- **[应用与 Supermarket](./supermarket.md)**：一次安装，连上 GitHub、Notion 等服务。
+- **[审批与信任](./approvals.md)**：控制 Bot 能碰什么，以及什么时候必须先问你。
 
 ## 获取帮助
 
-本站是产品参考文档。订阅计划、credits 计费、账号类问题，以及联系 Memoh 团队的方式，请访问 [帮助中心](https://memoh.ai/help)。
+套餐、额度、账单和账号问题，或者想联系 Memoh 团队，请访问[帮助中心](https://memoh.ai/help)。

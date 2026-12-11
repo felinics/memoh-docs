@@ -1,58 +1,73 @@
-# Workspace
+---
+title: Cloud computer
+description: Your bot's persistent workspace, with files, a terminal, installed tools, and a real browser you can watch and take over.
+---
 
-Every bot has its own **workspace** — a computer that belongs to it: a real filesystem, a terminal that executes commands, a preinstalled toolchain, and optionally a visible desktop. The files you hand the bot, the results it produces, and the tools it installs all live here, preserved across sessions.
+# Cloud computer
+
+Every bot has its own computer in the cloud. It's a persistent Linux machine with a filesystem, a terminal, preinstalled tools, and an optional desktop with a real browser. Anything the bot installs or saves stays there, and it keeps running when your computer is off.
 
 ## What it can do
 
-- Store and edit files — browse them any time on the **Files** tab
-- Run scripts and install packages: **Node.js** and **Python** come preinstalled (`pip` and `uv` on PATH), no interpreter setup needed
-- Keep background tasks running
-- Preserve state across sessions — yesterday's unfinished work continues today
-- Optionally run a visible desktop with a headed browser
+```text
+Install ffmpeg, then convert every .mov file in videos/ to mp4.
+```
 
-## Where it lives in the client
+```text
+Clone <repo>, run the tests, and tell me what fails.
+```
 
-Several tabs on the bot detail page face the workspace:
+```text
+Build a small web page that shows today's weather and give me a preview link.
+```
 
-| Tab | Content |
-|-----|---------|
-| **Workspace** | Workspace state and lifecycle: create, start, stop; runtime info, snapshots, import/export |
-| **Files** | Browse and edit the workspace filesystem |
-| **Terminal** | Open an interactive shell inside the workspace |
-| **Desktop** | The visible desktop: live view, take over / hand back keyboard and mouse |
-| **Network** | Workspace network status |
-| **Apps** | Apps installed into this workspace — skills, dependencies, connectors (see [Supermarket](./supermarket.md)) |
+- **Python** and **Node.js** are preinstalled, with `pip`, `uv`, and `npm` on the PATH.
+- Packages and tools the bot installs stay installed.
+- Long-running jobs keep going in the background.
+- Work you started yesterday can pick up where it left off.
 
-## Lifecycle
+## Browser and desktop
 
-Managed from the **Workspace** tab:
+When a task needs a real browser, such as a site that blocks automation or a page behind a login, the bot uses a visible Chrome browser on its desktop.
 
-- **Create**: builds a new workspace from the template, with progress shown.
-- **Start / Stop**: stop it to save resources when idle — nothing is lost.
-- **Delete**: removes the running instance.
+```text
+Open <url> in the browser and take a screenshot of the pricing table.
+```
 
-Most capabilities — terminal, desktop, installing and updating Apps — need the workspace **running**. The tab also shows runtime info such as state, image, and background task count.
+Turn on the desktop on the bot's **Desktop** tab. The bot then has two ways to work:
 
-## The visible desktop
+| Mode | Best for |
+|---|---|
+| **Browser use** | Web pages, forms, navigation, screenshots |
+| **Computer use** | Native dialogs, broken browser states, and other desktop apps |
 
-The **Desktop** tab enables and inspects the graphical desktop. Once on, the bot can drive a **headed browser** inside the workspace, and the desktop pane shows the same screen it operates:
+Screenshots are saved to the workspace, not sent to the chat automatically. Ask *"Send me the screenshot"* when you want to see one.
 
-- Watch every step live
-- **Take over** the keyboard and mouse any time — type a password, pass a CAPTCHA — then **hand control back**
-- Browser sessions persist in the workspace, so the next task is already signed in
+## Watch and take over
 
-For the tool-level distinction, see [Browser / Computer Use](./browser-computer-use.md).
+The **Desktop** pane shows exactly what the bot sees.
 
-## Snapshots
+1. Watch the bot work in real time.
+2. Choose **Take over** to use the keyboard and mouse yourself, for example to type a password or pass a CAPTCHA.
+3. Hand control back and tell the bot to continue.
 
-**Create Snapshot** records the current workspace state — a rollback point before a big change; **Restore** reverts to a chosen snapshot, and unwanted snapshots can be deleted.
+The browser stays signed in for later tasks, and the bot never sees the password you typed.
 
-## Import and export
+## Snapshots and backups
 
-- **Export Data**: package the workspace files for download.
-- **Import Data**: upload an archive and unpack it into the workspace.
-- **Reset**: return the data directory to a clean state — for when the filesystem is wrecked or you want a fresh start.
+On the **Workspace** tab:
 
-::: tip Self-hosting
-Which runtime the workspace runs on (containerd, Docker, Apple container, a trusted local directory) and how host devices such as GPUs are passed through are server-side deployment concerns — see [Workspace Backends](../self-hosted/workspace-backends.md). Memoh Cloud users never need to touch these.
-:::
+- **Create Snapshot** saves the current state before a big change. **Restore** rolls back to it.
+- **Export Data** downloads the workspace files. **Import Data** uploads an archive.
+- **Reset** returns the data directory to a clean state.
+- **Stop** the workspace to save resources when it's idle. Nothing is lost.
+
+```text
+Take a snapshot before you upgrade the project dependencies.
+```
+
+Most features, including the terminal, desktop, and app installs, need the workspace to be **running**.
+
+## Limits
+
+Disk size, CPU, and memory depend on your plan. See [What's inside an agent's cloud computer?](https://memoh.ai/help/cloud-computer/whats-inside) and [Can I add more resources?](https://memoh.ai/help/cloud-computer/scale-up-bot) in the Help Center.

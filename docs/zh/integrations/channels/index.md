@@ -1,26 +1,39 @@
+---
+title: 渠道
+description: 在 Telegram、Slack、Discord、飞书、钉钉、企业微信、微信、QQ 和 LINE 上找到你的 Bot。
+---
+
 # 渠道
 
-渠道把 Memoh Bot 接到消息平台。你可以在 Bot **平台** 标签页里配置,让同一个 Bot 通过 Slack、Telegram、飞书、Discord、微信等平台被访问,也可以直接在 Memoh 客户端里聊。
+把 Bot 连到你常用的聊天应用。每个渠道找到的都是同一个 Bot，记忆、文件和定时任务都一样。
 
-## 支持的渠道
+| 平台 | 私聊 | 群聊 | 准备 |
+|---|---|---|---|
+| [Telegram](./telegram.md) | ✅ | ✅ | 从 @BotFather 获取 token |
+| [Slack](./slack.md) | ✅ | ✅ + 话题 | Slack 应用 |
+| [Discord](./discord.md) | ✅ | ✅ | Discord 应用 |
+| [飞书（Lark）](./feishu.md) | ✅ | ✅ | 飞书应用 |
+| [钉钉](./dingtalk.md) | ✅ | ✅ | 钉钉应用 |
+| [企业微信](./wecom.md) | ✅ | ✅ | 企业微信机器人 |
+| [微信](./weixin.md) | ✅ | — | 扫码登录 |
+| [QQ](./qq.md) | ✅ | ✅ | QQ 机器人 |
+| [LINE](./line.md) | ✅ | — | Messaging API channel |
 
-- [Telegram](./telegram.md)
-- [Slack](./slack.md)
-- [Discord](./discord.md)
-- [飞书](./feishu.md)
-- [钉钉](./dingtalk.md)
-- [企业微信](./wecom.md)
-- [微信](./weixin.md)
-- [QQ](./qq.md)
-- [LINE](./line.md)
+每个平台的页面都写明了它支持什么，比如 Markdown、附件和流式输出。
 
-各渠道支持的消息能力(Markdown、附件、流式输出、群聊等)见对应页面的「使用限制」说明。
+## 如何连接
 
-## 通用配置流程
+1. 在平台上创建机器人或应用，复制它的凭据。
+2. 在 Bot 的 **平台** 标签页选择 **Add**，选平台，粘贴凭据。
+3. **Save and Enable**，然后在那个平台上给 Bot 发送 `/help`。
 
-1. 在目标平台注册应用或 Bot。
-2. 获取 API token、App ID、app secret、access token 等凭据。
-3. 在 Memoh 的 Bot **平台** 标签页里添加渠道。
-4. 保存并启用渠道。
+## 在聊天应用里使用 Bot
 
-不同平台的最后一步可能不同:有的要把 webhook 回调 URL 粘到平台控制台,有的要手机扫码,有的由 Memoh 持续维护 stream 或 WebSocket 连接。
+- **私聊**和 Memoh 应用里一样：Bot 回复每一条消息。
+- **在群里**，Bot 会旁听，被提到或者有有用的话要说时才回复。见[会话 → Chat 与 Discuss](../../guides/sessions.md#chat-vs-discuss)。
+- `/new`、`/stop`、`/status`、`/schedule list` 等**斜杠命令**在所有地方都能用。见[斜杠命令](../../guides/slash-commands.md)。
+- **谁能和它说话**在 **Access** 标签页设置。见[访问控制](../../guides/access.md)。
+
+```text
+做完后把报告发到我的 Telegram 聊天里。
+```

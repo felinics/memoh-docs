@@ -7,10 +7,10 @@ title: Redirecting
 import { onMounted } from 'vue'
 
 onMounted(() => {
-  window.location.replace('/self-hosted/workspace-backends')
+  window.location.replace('/guides/container')
 })
 </script>
 
-<meta http-equiv="refresh" content="0; url=/self-hosted/workspace-backends">
+<meta http-equiv="refresh" content="0; url=/guides/container">
 
-Redirecting to [/self-hosted/workspace-backends](/self-hosted/workspace-backends).
+Redirecting to [/guides/container](/guides/container).

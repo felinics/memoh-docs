@@ -7,10 +7,10 @@ title: Redirecting
 import { onMounted } from 'vue'
 
 onMounted(() => {
-  window.location.replace('/zh/self-hosted/docker')
+  window.location.replace('/zh/guides/quick-start')
 })
 </script>
 
-<meta http-equiv="refresh" content="0; url=/zh/self-hosted/docker">
+<meta http-equiv="refresh" content="0; url=/zh/guides/quick-start">
 
-Redirecting to [/zh/self-hosted/docker](/zh/self-hosted/docker).
+Redirecting to [/zh/guides/quick-start](/zh/guides/quick-start).

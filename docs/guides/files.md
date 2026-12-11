@@ -1,46 +1,50 @@
-# Bot Files Management
-
-Every Memoh bot has its own workspace filesystem. In server deployments this usually lives inside the bot's container-backed workspace; in trusted desktop/local mode it may be a local workspace directory. You can manage this filesystem directly from the **Files** tab in the bot detail page.
-
+---
+title: Files
+description: Give files to your bot, get results back, and browse its workspace.
 ---
 
-## Operations
+# Files
 
-The **FileManager** component provides a familiar file-browsing experience with a toolbar, directory tree, and integrated editor.
+Everything a bot reads or creates lives in its workspace under `/data`, and it stays there across sessions.
 
-### Browsing and Navigation
+## Give the bot files
 
-- **Breadcrumb Navigation**: Quickly move between parent directories.
-- **Refresh**: Reload the file list to see the latest changes (e.g., files created by the bot).
-- **New Folder**: Create a directory within the current path.
+- **Attach** files to a chat message in the app or on a chat platform.
+- **Upload** on the **Files** tab or in the chat side panel.
+- **Point to a link** and ask the bot to download it.
 
-### Managing Files
+```text
+Download <url> into research/ and summarize it.
+```
 
-- **Upload**: Select files from your local computer to transfer them into the bot workspace.
-- **Rename**: Click on a file or folder and use the rename action to update its identifier.
-- **Delete**: Remove files or folders (with recursive support for directories).
-- **Download**: Retrieve a file from the bot workspace back to your local machine.
+## Get results back
 
----
+Ask for the format you want, and the bot will send the file in the chat:
 
-## Viewing and Editing
+```text
+Export the table as an Excel file and send it to me.
+```
 
-The integrated **FileViewer** allows you to interact with the bot's files without leaving the app.
+```text
+Zip everything in reports/2026-q4/ and send me the archive.
+```
 
-### Text Files
+## Browse and edit
 
-- **Read/Edit**: Click a text file (e.g., `.md`, `.js`, `.py`, `.toml`) to open it in the built-in **Monaco Editor**.
-- **Syntax Highlighting**: Supports common programming languages and configuration formats.
-- **Save**: Modify the file's content and click **Save** to apply the changes to the bot workspace filesystem.
+Open the **Files** tab or the side panel of any chat to:
 
-### Images
+- browse folders, upload, download, rename, and delete
+- edit text and code files in the built-in editor, then **Save**
+- preview images
 
-- **Preview**: Click an image file (e.g., `.png`, `.jpg`, `.webp`) to see a visual preview directly in the file manager.
+You can also ask from chat:
 
----
+```text
+What's in the reports folder? Show me the newest file.
+```
 
-## Bot Interaction with Files
+::: tip
+Keep big projects organized by asking the bot to use folders, for example *"Put everything for this client in clients/acme/."*
+:::
 
-Remember that the bot itself can also perform these operations:
-- Use its **Skills** or **MCP tools** to read, write, and manage its own files.
-- The **Files** tab is your portal to monitor and manually intervene in the bot's workspace.
+To back up or move a whole workspace, use **Export Data** on the **Workspace** tab. See [Cloud computer](./container.md#snapshots-and-backups).

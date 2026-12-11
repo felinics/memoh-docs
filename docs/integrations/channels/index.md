@@ -1,26 +1,39 @@
+---
+title: Channels
+description: Reach your bot from Telegram, Slack, Discord, Feishu, DingTalk, WeCom, WeChat, QQ, and LINE.
+---
+
 # Channels
 
-Channels connect Memoh bots to messaging platforms. Configure them from the bot **Platforms** tab so users can talk to the same bot through Slack, Telegram, Feishu, Discord, WeChat, and other platforms, as well as directly in the Memoh app.
+Connect a bot to the chat apps you already use. Every channel reaches the same bot, with the same memory, files, and schedules.
 
-## Supported channels
+| Platform | Private chats | Groups | Setup |
+|---|---|---|---|
+| [Telegram](./telegram.md) | ✅ | ✅ | Token from @BotFather |
+| [Slack](./slack.md) | ✅ | ✅ + threads | Slack app |
+| [Discord](./discord.md) | ✅ | ✅ | Discord application |
+| [Feishu (Lark)](./feishu.md) | ✅ | ✅ | Feishu app |
+| [DingTalk](./dingtalk.md) | ✅ | ✅ | DingTalk app |
+| [WeCom](./wecom.md) | ✅ | ✅ | WeCom bot |
+| [WeChat](./weixin.md) | ✅ | — | QR code login |
+| [QQ](./qq.md) | ✅ | ✅ | QQ bot |
+| [LINE](./line.md) | ✅ | — | Messaging API channel |
 
-- [Telegram](./telegram.md)
-- [Slack](./slack.md)
-- [Discord](./discord.md)
-- [Feishu (Lark)](./feishu.md)
-- [DingTalk](./dingtalk.md)
-- [WeCom](./wecom.md)
-- [WeChat](./weixin.md)
-- [QQ](./qq.md)
-- [LINE](./line.md)
+Each platform's page lists what it supports, such as Markdown, attachments, and streaming.
 
-What each channel supports (Markdown, attachments, streaming, group chats, and so on) is noted in the Limits section of its page.
+## How to connect
 
-## General Setup Flow
+1. Create a bot or app on the platform and copy its credentials.
+2. On your bot's **Platforms** tab, choose **Add**, pick the platform, and paste the credentials.
+3. **Save and Enable**, then send `/help` to the bot from that platform.
 
-1. Register an app or bot on the target platform.
-2. Obtain credentials such as API tokens, app IDs, app secrets, or access tokens.
-3. Add the channel from the bot **Platforms** tab in Memoh.
-4. Save and enable the channel.
+## Using a bot in chat apps
 
-Depending on the platform, the final step may involve copying a webhook callback URL into the platform console, approving a QR login on mobile, or keeping a stream/WebSocket connection running through Memoh.
+- **Direct messages** work like the Memoh app: the bot replies to each message.
+- **In groups**, the bot listens and replies when it's mentioned or when it has something useful to say. See [Sessions → Chat vs. discuss](../../guides/sessions.md#chat-vs-discuss).
+- **Slash commands** such as `/new`, `/stop`, `/status`, and `/schedule list` work everywhere. See [Slash commands](../../guides/slash-commands.md).
+- **Who can talk to it** is set on the **Access** tab. See [Access control](../../guides/access.md).
+
+```text
+Send the finished report to my Telegram chat when you're done.
+```

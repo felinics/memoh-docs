@@ -13,10 +13,10 @@ Memoh Bot を LINE 公式アカウントにつなぎます。ユーザーがそ�
 
 ## 前提条件
 
-LINE は **webhook** でメッセージを Memoh に届け、送信画像も LINE のサーバー側から取得されるため、Memoh のデプロイには公開の HTTPS エンドポイントが必要です。次のいずれかで用意します。
+- [LINE Developers Console](https://developers.line.biz/console/) にアクセスできる LINE アカウント。
+- Memoh の Bot。チャネルはその **プラットフォーム** タブで設定します。
 
-- `MEMOH_WEBHOOK_PUBLIC_BASE_URL` に公開 HTTPS の origin を設定します（パス、ポート、プライベートアドレスは不可）。
-- または server deploy で Cloudflare Quick Tunnel profile を有効にすると、Memoh が自動的に公開アドレスを取得します。
+LINE は **webhook** でメッセージを Memoh に届けます。公開 HTTPS のコールバック URL は Memoh Cloud が用意するので、後の手順でチャネルパネルからコピーするだけです。
 
 ## 手順
 
@@ -76,4 +76,4 @@ Bot の **プラットフォーム** タブから、いつでもこのチャネ�
 
 ### パネルに公開 base URL を取得できないと表示される {#no-public-base-url}
 
-公開 HTTPS の origin がないと、webhook コールバック URL は生成できません。まず前提条件に従って `MEMOH_WEBHOOK_PUBLIC_BASE_URL` または Cloudflare Quick Tunnel を設定してください。
+webhook コールバック URL を生成できませんでした。ページを再読み込みしてもう一度試してください。警告が消えない場合は、[ヘルプセンター](https://memoh.ai/help) から Memoh チームに連絡してください。

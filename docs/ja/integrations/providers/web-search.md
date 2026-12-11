@@ -18,7 +18,7 @@ Bot に **Search Provider** を接続すると、検索エンジンの API を�
 | **Bing** | カバレッジが広い |
 | **Google** | 定番のウェブ検索 |
 | **Tavily** | AI リサーチ向け |
-| **SearxNG** | セルフホストのメタ検索 |
+| **SearxNG** | 自分で運用している SearxNG インスタンスに接続 |
 | **DuckDuckGo** | プライバシー重視 |
 | その他 | Sogou、Serper、Jina、Exa、Bocha、Yandex など |
 

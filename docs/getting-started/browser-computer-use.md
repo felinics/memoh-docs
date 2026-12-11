@@ -7,10 +7,10 @@ title: Redirecting
 import { onMounted } from 'vue'
 
 onMounted(() => {
-  window.location.replace('/guides/browser-computer-use')
+  window.location.replace('/guides/container')
 })
 </script>
 
-<meta http-equiv="refresh" content="0; url=/guides/browser-computer-use">
+<meta http-equiv="refresh" content="0; url=/guides/container">
 
-Redirecting to [/guides/browser-computer-use](/guides/browser-computer-use).
+Redirecting to [/guides/container](/guides/container).

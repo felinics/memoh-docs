@@ -13,10 +13,10 @@ Connect your Memoh bot to a LINE Official Account: users add the linked account 
 
 ## Prerequisites
 
-LINE delivers messages to Memoh through a **webhook**, and LINE's servers also fetch outbound images from your deployment, so Memoh must expose a public HTTPS endpoint:
+- A LINE account with access to the [LINE Developers Console](https://developers.line.biz/console/).
+- A Memoh bot. Channels are configured on its **Platforms** tab.
 
-- Set `MEMOH_WEBHOOK_PUBLIC_BASE_URL` to your public HTTPS origin (no path, port, or private address), or
-- Enable the Cloudflare Quick Tunnel profile in the server deploy stack, and Memoh will obtain a public URL automatically.
+LINE delivers messages to Memoh through a **webhook**. Memoh Cloud provides the public HTTPS callback URL for you; you copy it from the channel panel in a later step.
 
 ## Steps
 
@@ -76,4 +76,4 @@ Disable or remove the channel at any time from the bot's **Platforms** tab. To r
 
 ### The panel warns that no public base URL is available {#no-public-base-url}
 
-The webhook callback URL cannot be built without a public HTTPS origin. Fix the `MEMOH_WEBHOOK_PUBLIC_BASE_URL` / Cloudflare Quick Tunnel setup described in the prerequisites first.
+The webhook callback URL could not be generated. Reload the page and try again; if the warning persists, contact the Memoh team through the [Help Center](https://memoh.ai/help).

@@ -1,271 +1,87 @@
-# Bot Hooks
+---
+title: Hooks
+description: 在固定时机自动执行检查和动作，比如命令运行前、文件写入后，或一轮对话结束时。
+---
 
-Bot Hooks 可以让 Bot 在工具调用、对话 turn、记忆、workspace 活动、审批、压缩和 subagent 等流程前后运行小型自动化规则。每个 Bot 都有自己的配置文件：
+# Hooks
+
+**Hook** 是一条在某件事发生时自动运行的规则。比如，它可以在命令运行前检查它、记录每次文件写入，或者在模型回复前补充上下文。Hooks 按 Bot 存放在 `/data/.memoh/hooks.json`。
+
+## 开口设置
+
+Bot 了解 hook 的格式，描述你想要的规则就行：
 
 ```text
-/data/.memoh/hooks.json
+加一个 hook：运行任何包含 “rm -rf” 或 “git push --force” 的命令前，先让我审批。
 ```
 
-打开 Bot **详情页**，进入 **Hooks** tab，就可以从 UI 编辑这个文件。
+```text
+加一个 hook：把你写入的每个文件都追加记录到 /data/.memoh/write-log.txt。
+```
 
----
+```text
+列出我的 hooks，解释每个是做什么的。然后测试第一个。
+```
 
-## Hooks Tab
+开启 hook 之前先检查一遍。Hooks 会在工作区里运行真实的代码。
 
-Hooks tab 是 Bot hook 配置的 JSON 编辑器。它可以：
+## 在应用里编辑
 
-- 显示 `/data/.memoh/hooks.json` 是否存在
-- 显示用户配置是否启用
-- 统计已启用 hook 和 action 数量
-- 列出支持的事件目录
-- 标出哪些事件已经接入运行时
-- 重新加载和保存 JSON 配置
-- 插入起步模板
-- 用一条合成事件测试当前 effective hooks 配置
+Bot 的 **Hooks** 标签页是一个 JSON 编辑器。可以 **Reload**、**Save**、插入入门模板、查看支持哪些事件，以及用示例事件 **Run Test**。测试会执行真实操作，避免使用破坏性命令。
 
-如果文件不存在，UI 和服务会创建一份启用的空配置：
+## 格式
 
 ```json
 {
   "version": 1,
   "enabled": true,
-  "hooks": []
-}
-```
-
-这个 tab 不提供可视化规则构建器，需要直接编辑 JSON。
-
----
-
-## 配置结构
-
-```json
-{
-  "version": 1,
-  "enabled": true,
-  "defaults": {
-    "timeout": "10s",
-    "on_error": "fail",
-    "max_output_bytes": 65536,
-    "trigger_nested_hooks": false
-  },
-  "env": {
-    "HOOK_LOG": "/data/.memoh/hooks.log"
-  },
+  "defaults": { "timeout": "10s", "on_error": "fail" },
   "hooks": [
     {
       "name": "review shell commands",
       "event": "PreToolUse",
       "matcher": "^exec$",
-      "enabled": true,
       "priority": 10,
       "actions": [
-        {
-          "type": "command",
-          "command": "python3 /data/.memoh/review-command.py",
-          "timeout": "5s",
-          "on_error": "block"
-        }
+        { "type": "command", "command": "python3 /data/.memoh/review.py", "on_error": "block" }
       ]
     }
   ]
 }
 ```
 
-顶层字段：
-
 | 字段 | 说明 |
-|------|------|
-| `version` | 必填的 schema 版本。当前版本为 `1`。 |
-| `enabled` | 启用或停用这个用户配置文件里的 hooks。默认 `true`。 |
-| `defaults.timeout` | 默认 action 超时时间。支持 `10s` 这类 Go duration，也支持整数秒。默认 `10s`。 |
-| `defaults.on_error` | 默认错误处理：`ignore`、`fail` 或 `block`。默认 `fail`。 |
-| `defaults.max_output_bytes` | 每个 command action 捕获 stdout/stderr 的最大字节数。默认 `65536`。 |
-| `defaults.trigger_nested_hooks` | schema 会解析这个字段，默认 `false`；Hooks UI 目前没有单独控件。 |
-| `env` | 用户配置里的 command action 会使用的额外环境变量。 |
-| `hooks` | 规则列表。命中后按 `priority` 从高到低运行，同优先级保持文件顺序。 |
+|---|---|
+| `event` | 必填。见[事件](#events)。 |
+| `matcher` | 可选的正则，匹配工具名、平台、命令或路径 |
+| `priority` | 数字越大越先运行 |
+| `actions` | `command` 在工作区里运行 shell 命令，事件 JSON 通过 stdin 传入。`tool` 用 `input` 调用一个 Bot 工具。 |
+| `on_error` | `ignore`、`fail`（默认）或 `block`（把出错当作拒绝） |
+| `env` | 额外的环境变量。命令还会收到 `MEMOH_HOOK_EVENT`、`MEMOH_HOOK_NAME`、`MEMOH_BOT_ID` 和 `MEMOH_SESSION_ID`。 |
 
-Hook 字段：
-
-| 字段 | 说明 |
-|------|------|
-| `name` | 可选的展示/调试名称。 |
-| `event` | 必填，必须来自事件目录。 |
-| `matcher` | 可选正则表达式，会匹配请求里的最佳目标文本。 |
-| `enabled` | 启用或停用这个 hook。默认 `true`。 |
-| `priority` | 数字越大越先运行。 |
-| `actions` | hook 命中后要运行的 action。 |
-| `conditions` | schema 中保留给未来扩展；目前匹配时使用 `event`、`enabled` 和 `matcher`。 |
-
-`matcher` 的目标文本按下面顺序从 hook 请求里选择：
-
-- `tool.name`
-- `approval.tool_name`
-- `channel.platform`
-- `memory.scope`
-- `extra.command`、`extra.path`、`extra.operation` 或 `extra.scope`
-- 事件名称
-
----
-
-## Action 类型
-
-目前支持两类 action：`command` 和 `tool`。
-
-### Command Action
-
-```json
-{
-  "type": "command",
-  "command": "mkdir -p .memoh && cat >> .memoh/hooks.log",
-  "work_dir": "/data",
-  "timeout": "10s",
-  "on_error": "ignore"
-}
-```
-
-`command` action 会在 Bot workspace 容器内运行。hook 请求会作为 JSON 通过 stdin 传入，末尾带换行。
-
-工作目录解析顺序：
-
-1. `action.work_dir`
-2. 请求里的 workspace CWD
-3. `/data`
-
-环境变量包括：
-
-- 当前配置顶层的 `env`
-- `MEMOH_HOOK_EVENT`
-- `MEMOH_HOOK_NAME`
-- `MEMOH_BOT_ID`
-- `MEMOH_SESSION_ID`
-
-如果 stdout 是 JSON，command 可以返回：
-
-```json
-{
-  "decision": "append_context",
-  "reason": "extra context added",
-  "append_context": "Use the production-safe command variant.",
-  "metadata": {
-    "source": "hook"
-  }
-}
-```
-
-如果 stdout 不是 JSON，Memoh 会把 action 当成 `allow`，并把原始 stdout 放进 action metadata。非零退出码会被视为 action 错误。
-
-### Tool Action
-
-```json
-{
-  "type": "tool",
-  "tool": "record_event",
-  "input": {
-    "source": "hook"
-  },
-  "timeout": "10s",
-  "on_error": "fail"
-}
-```
-
-`tool` action 会按名称调用一个可用的 Bot 工具，并传入配置里的 `input`。如果工具结果是对象，可以返回 `decision`、`reason` 和 `append_context`。
-
-`mcp_tool` 在代码里是保留类型，但目前会被拒绝。
-
----
-
-## 决策与错误
-
-action 可以返回这些 decision：
+动作可以返回带 `decision` 的 JSON：
 
 | Decision | 效果 |
-|----------|------|
-| `allow` | 正常继续。 |
-| `deny` | 拒绝被守卫的操作。对 `PreToolUse` 来说，会拒绝这次工具调用。 |
-| `ask_approval` | 在运行时支持审批接管的位置请求人工审批。 |
-| `append_context` | 在事件接入点会消费 `append_context` 时追加上下文，例如 prompt、model、memory 相关流程。 |
+|---|---|
+| `allow` | 继续 |
+| `deny` | 阻止这次操作，比如拒绝工具调用。 |
+| `ask_approval` | 继续之前先问你 |
+| `append_context` | 往提示词、模型调用或记忆上下文里追加文本 |
 
-`on_error` 控制 action 失败时的行为：
+## 事件 {#events}
 
-| 值 | 效果 |
-|----|------|
-| `ignore` | 记录并继续下一个 action。 |
-| `fail` | 返回 action 错误。默认值。 |
-| `block` | 把失败转换为 `deny` decision。 |
+| 范围 | 事件 |
+|---|---|
+| 工具 | `PreToolUse`（可拒绝或询问）、`PostToolUse`、`ToolError` |
+| 会话与轮次 | `SessionStart`、`UserMessageReceived`、`TurnEnd`、`TurnError` |
+| 提示词与模型 | `BeforePromptBuild`、`AfterPromptBuild`、`BeforeModelCall`、`AfterModelCall` |
+| 记忆 | `BeforeMemorySearch`、`AfterMemorySearch`、`BeforeMemoryWrite`、`AfterMemoryWrite`、`MemoryExtracted` |
+| 工作区 | `WorkspaceStart`、`WorkspaceStop`、`BeforeWorkspaceCommand`（可拒绝）、`AfterWorkspaceCommand`、`BeforeFileWrite`（可拒绝）、`AfterFileWrite` |
+| 审批 | `BeforeApprovalCreate`、`ApprovalRequested`、`ApprovalResolved`、`ApprovalTimeout` |
+| 压缩与子智能体 | `PreCompact`、`PostCompact`、`SubagentStart`、`SubagentStop` |
 
----
+## 安全
 
-## 事件目录
-
-Hooks tab 会从 `/bots/{bot_id}/hooks/events` 加载事件目录。标记为 runtime-supported 的事件已经接入当前执行路径。catalog-only 事件可以通过配置解析和测试接口，但目前没有实际的运行时路径会发出这些事件。
-
-| Event | 区域 | 已接入运行时 | 说明 |
-|-------|------|--------------|------|
-| `PreToolUse` | 工具 | 是 | 工具调用审批决策前运行。可以拒绝或要求审批。 |
-| `PostToolUse` | 工具 | 是 | 工具调用成功后运行。 |
-| `ToolError` | 工具 | 是 | 工具调用返回错误时运行。 |
-| `SessionStart` | 会话 | 是 | 会话创建后运行。 |
-| `UserMessageReceived` | 对话 | 是 | conversation resolver 收到用户消息后运行。 |
-| `BeforePromptBuild` | Prompt | 是 | prompt 组装前运行；`append_context` 可以追加到 system prompt。 |
-| `AfterPromptBuild` | Prompt | 是 | prompt 组装后运行；`append_context` 可以追加到 system prompt。 |
-| `BeforeModelCall` | 模型 | 是 | 模型生成 step 前运行；`append_context` 可以作为 user message 追加。 |
-| `AfterModelCall` | 模型 | 是 | 模型生成 step 后运行。 |
-| `TurnEnd` | Turn | 是 | 一个 turn 完成时运行。 |
-| `TurnError` | Turn | 是 | 一个 turn 失败时运行。 |
-| `BeforeMemorySearch` | 记忆 | 是 | 记忆检索前运行。 |
-| `AfterMemorySearch` | 记忆 | 是 | 记忆检索后运行；`append_context` 可以合并进记忆上下文。 |
-| `BeforeMemoryWrite` | 记忆 | 是 | 写入对话记忆前运行。 |
-| `AfterMemoryWrite` | 记忆 | 是 | 写入记忆后运行。 |
-| `MemoryExtracted` | 记忆 | 是 | 记忆抽取/写入准备完成后运行。 |
-| `WorkspaceStart` | Workspace | 是 | workspace 启动后运行。 |
-| `WorkspaceStop` | Workspace | 是 | workspace 停止时运行。 |
-| `BeforeWorkspaceCommand` | Workspace | 是 | workspace shell 命令执行前运行。可以拒绝命令。 |
-| `AfterWorkspaceCommand` | Workspace | 是 | workspace shell 命令执行后运行。 |
-| `BeforeFileWrite` | Workspace | 是 | 文件写入和 patch 前运行。可以拒绝写入。 |
-| `AfterFileWrite` | Workspace | 是 | 文件写入和 patch 后运行。 |
-| `BeforeApprovalCreate` | 审批 | 是 | 创建工具审批请求前运行。 |
-| `ApprovalRequested` | 审批 | 是 | 审批请求发出后运行。 |
-| `ApprovalResolved` | 审批 | 是 | 审批被处理后运行。 |
-| `ApprovalTimeout` | 审批 | 是 | 审批超时时运行。 |
-| `PreCompact` | 压缩 | 是 | 会话压缩前运行。 |
-| `PostCompact` | 压缩 | 是 | 会话压缩后运行。 |
-| `SubagentStart` | Subagent | 是 | subagent 任务开始前运行。 |
-| `SubagentStop` | Subagent | 是 | subagent 任务结束后运行。 |
-| `InboundMessageNormalized` | 消息 | 否 | 目前仅存在于事件目录。 |
-| `BeforeOutboundMessage` | 消息 | 否 | 目前仅存在于事件目录。 |
-| `AfterOutboundMessage` | 消息 | 否 | 目前仅存在于事件目录。 |
-| `ChannelDeliveryFailed` | 消息 | 否 | 目前仅存在于事件目录。 |
-
----
-
-## 测试 Hooks
-
-在 Hooks tab 的 **Test** 区域可以运行一条合成事件：
-
-1. 选择事件。
-2. 编辑 JSON payload。
-3. 点击 **Run Test**。
-4. 查看返回结果，包括命中的 hooks、运行的 actions、decision、action results 和 hook source metadata。
-
-测试路径使用 effective config，并且会真正执行 action。除非你就是要验证破坏性命令或工具调用，否则不要在测试 payload 里触发它们。
-
----
-
-## 安全注意事项
-
-Hooks 会在 Bot workspace 里实际执行。请把它们当成跑在那里的代码来对待。
-
-- 启用前审查每个 command action。
-- 小心使用 `PreToolUse`、`BeforeWorkspaceCommand` 和 `BeforeFileWrite`；它们可能阻断 Bot 的正常工作。
-- 保持较短 timeout，并明确设置 `on_error`。
-- 不要把长期有效的 secrets 直接写进 `hooks.json`。
-- 对高风险 hooks 使用尽量窄的 `matcher`。
-- 记住 command action 会通过 stdin 收到 hook 请求，其中可能包含消息文本、工具输入、路径和错误信息。
-
----
-
-## 相关页面
-
-- [Bot](./working-with-bots.md)
-- [技能](./skills.md)
+- 凡是会阻塞工作的事件，比如 `PreToolUse`、`BeforeWorkspaceCommand` 和 `BeforeFileWrite`，都用尽量窄的 matcher 和较短的超时。
+- 不要在 `hooks.json` 里存密钥。
+- 命令通过 stdin 收到事件，其中可能包含消息文本、路径和工具输入。

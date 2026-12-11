@@ -100,10 +100,6 @@ This is a good fit when you want Codex-style model access for coding-oriented wo
 
 GitHub Copilot is especially useful if you already have access to Copilot-backed chat and embedding models and want to reuse that access from Memoh.
 
-::: warning Upgrade note
-Copilot credentials used to be stored per user. They are now a single provider-level credential, the same as Codex. After upgrading an existing deployment, re-authorize the Copilot provider once.
-:::
-
 ### Managed Model Catalogs
 
 For both OAuth providers, the model list is a **managed catalog** fetched live from the upstream service (Codex has no static model list at all — it always reflects what your ChatGPT account can use):

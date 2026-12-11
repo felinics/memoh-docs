@@ -18,7 +18,7 @@ Configure your search engines from the **Search Provider** page in the sidebar.
 | **Bing** | Microsoft's index; broad global coverage. |
 | **Google** | Comprehensive web search. |
 | **Tavily** | Designed specifically for AI-powered research. |
-| **SearxNG** | Connect to your own self-hosted search aggregator. |
+| **SearxNG** | Connect to a SearxNG instance you run yourself. |
 | **DuckDuckGo** | Privacy-focused search. |
 | **Other Providers**| Sogou, Serper, Jina, Exa, Bocha, Yandex. |
 

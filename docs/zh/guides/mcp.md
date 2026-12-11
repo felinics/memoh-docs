@@ -1,68 +1,46 @@
-# MCP 连接
-
-Memoh 支持 **Model Context Protocol (MCP)**，让 Bot 接外部工具与上下文服务。每个 Bot 可以有自己的一组 MCP 连接。
-
-## 在做什么
-
-MCP 把「外部数据、外部工具」用相对统一的方式接进来。你在 Bot **MCP** tab 里手配，或从 [应用市场](./supermarket.md) 装模板再进编辑器改。
-
+---
+title: MCP
+description: 把 Bot 连接到任意 Model Context Protocol 服务器，在对话中使用它的工具。
 ---
 
-## 连接类型
+# MCP
 
-### 1. Stdio（本机进程）
+[Model Context Protocol](https://modelcontextprotocol.io) 服务器能给 Bot 提供额外的工具和数据源。每个 Bot 有自己的一组连接。
 
-在 Bot**容器里**起本地命令，用标准输入输出通信。
+::: tip 先看看 Supermarket
+很多服务已经打包成[应用](./supermarket.md)，自带登录。目录里没有的服务器，再直接用 MCP。
+:::
 
-| 字段 | 说明 |
-|------|------|
-| **Command** | 可执行文件，如 `npx`、`python3` |
-| **Arguments** | 参数列表 |
-| **Env** | 环境变量 |
-| **CWD** | 工作目录 |
+## 开口连接
 
-### 2. Remote（HTTP/SSE）
+```text
+连接 https://example.com/mcp 这个 MCP 服务器，告诉我它提供了哪些工具。
+```
 
-走网络的远程 MCP。
+```text
+添加一个 stdio MCP 服务器，运行 `npx -y @modelcontextprotocol/server-memory`。
+```
 
-| 字段 | 说明 |
-|------|------|
-| **URL** | 服务端点 |
-| **Headers** | 如鉴权头 |
-| **Transport** | `http` 或 `sse` |
+```text
+列出我的 MCP 连接，逐个测试一下。
+```
 
----
+Bot 会准备好连接，并请你批准。如果服务器使用 OAuth，它会发给你授权链接。如果需要 API Key 或请求头，它会发给你一个链接，在 **Settings** 里填写。不要把密钥粘贴到聊天里。
 
-## OAuth
+## 在应用里连接
 
-有的 MCP 服要走 OAuth。Memoh 支持完整的 MCP OAuth 流程：
+在 Bot 的 **MCP** 标签页，选择 **Add**，再选类型：
 
-1. 在需要认证的连接上点 **OAuth**。
-2. 自动 **discover** 服务方 OAuth 配置。
-3. **Authorize** 打开授权页。
-4. 用户同意后回跳，Memoh **换 token** 并安全存好。
+| 类型 | 字段 |
+|---|---|
+| **Remote** | URL、请求头和传输方式（`http` 或 `sse`） |
+| **Stdio** | 命令、参数、环境变量和工作目录。在 Bot 的工作区里运行。 |
 
-也可看状态、**Revoke** 清掉 token。
+你还可以：
 
----
+- **Import** 标准的 `mcpServers` JSON 文件，或 **Export** 你的连接
+- 对支持的服务器使用 **OAuth → Authorize**，之后查看状态或 **Revoke** 访问
+- **Probe** 刷新工具列表
+- 关闭某个连接而不删除它
 
-## 操作
-
-- **Add Connection**：加一条，选类型，填表。
-- **Import JSON**：从标准 `mcpServers` JSON 一次导入多条。
-- **Export**：导出备份或分享。
-- **Toggle Active**：不删，只开/关某条。
-- **Search**：按名或 id 找。
-- **Batch Delete**：多选删除。
-
----
-
-## 工具发现
-
-连接 active 后，Memoh 会拉该服暴露的工具。点进连接可看 **Tools** 列表。需要时点 **Probe** 手动刷新。
-
----
-
-## 和 Bot 怎么配合
-
-连上后，对话里模型会按说明选用这些工具；发现到的工具会进推理流程。具体工具名、参数以服端为准。
+连接生效后，它的工具会出现在连接详情里，Bot 会在相关时使用它们。在聊天平台上发送 `/mcp` 可以查看你的连接。
