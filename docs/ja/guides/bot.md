@@ -1,16 +1,51 @@
 ---
-layout: false
-title: Redirecting
+title: Bot の設定
+description: Bot の詳細ページにある各タブと、頼むだけで変更できる設定。
 ---
 
-<script setup>
-import { onMounted } from 'vue'
+# Bot の設定
 
-onMounted(() => {
-  window.location.replace('/ja/guides/working-with-bots')
-})
-</script>
+**Bot** を開いて Bot を選ぶと、詳細ページが表示されます。多くの設定はチャットからも変更できます。その方法は **または頼む** 列に書いてあります。
 
-<meta http-equiv="refresh" content="0; url=/ja/guides/working-with-bots">
+## 作成、名前の変更、削除
 
-Redirecting to [/ja/guides/working-with-bots](/ja/guides/working-with-bots).
+- **作成**：**Bot → 新しい Bot** に進み、表示名、アバター、タイムゾーン、アクセスプリセットを設定します。[アクセス制御](./access.md#creation-presets) を参照してください。
+- **削除**：**一般** タブ → **Danger Zone** → **Delete Bot**。Bot のワークスペースのファイル、メモリ、履歴が完全に削除されます。
+
+## タブ
+
+| タブ | 内容 | または頼む |
+|---|---|---|
+| **概要** | ワークスペース、チャネル、メモリの状態 | *「全部ちゃんと動いてる？」* |
+| **一般** | チャットモデル、タイトル・画像モデル、メモリ・検索・音声のプロバイダー、タイムゾーン、言語、推論の強さ | *「`<モデル>` に切り替えて」* または `/model set` |
+| **Workspace** | クラウドコンピューターの起動と停止、スナップショット、インポートとエクスポート | *「始める前にスナップショットを取って」* |
+| **ファイル** / **Terminal** | ファイルの閲覧と編集、シェルの起動 | *「reports/ の中身を見せて」* |
+| **Desktop** | 表示中のデスクトップとブラウザ、引き継ぎの操作 | *「ブラウザで `<URL>` を開いて」* |
+| **ネットワーク** | ワークスペースのネットワーク状態 | |
+| **メモリ** | メモリの閲覧、検索、追加、編集、圧縮 | *「覚えておいて …」* または *「… は忘れて」* |
+| **プラットフォーム** | Telegram、Slack、Discord、Feishu などの接続 | |
+| **アクセス** | 誰がチャット、利用、管理できるか | |
+| **Toolの承認** | 確認が必要なツール | |
+| **エージェント** | Claude Code と Codex | *「これは Codex でやって」* |
+| **アプリ** | インストール済みのアプリとコネクターの認証 | *「GitHub のアプリをインストールして」* |
+| **MCP** | MCP サーバーの接続 | *「… の MCP サーバーに接続して」* |
+| **Hooks** | 自動ルール（`/data/.memoh/hooks.json`） | *「… する hook を追加して」* |
+| **スケジュール** | スケジュールタスクと実行ログ | *「毎週月曜の 9 時に、…」* |
+| **スキル** | Bot が使えるスキル | *「これをスキルとして保存して」* |
+| **圧縮** | 長い会話の要約方法 | `/compact` |
+
+ファイル、ターミナル、デスクトップは、どのチャットでもサイドパネルから開けます。会話を離れずに Bot の様子を確認できます。
+
+## 一般タブの項目
+
+| 項目 | 説明 |
+|---|---|
+| **Chat Model** | メインのモデル。そのコンテキストウィンドウによって [圧縮](./compaction.md) のタイミングが決まります。 |
+| **Title Model** | 任意。セッションに名前を付けます。 |
+| **Image Generation Model** | 任意。`image-output` に対応している必要があります。 |
+| **Memory Provider** | [メモリ](./memory.md) の保存先。 |
+| **Search Provider** | ウェブ検索に使います。[ウェブ検索](../integrations/providers/web-search.md) を参照してください。 |
+| **TTS Model** | 任意。音声出力に使います。 |
+| **Timezone** | スケジュールに使います。空のままにすると、アカウントのタイムゾーンが使われます。 |
+| **Language** | Bot が主に使う言語。 |
+| **Reasoning Effort** | モデルが推論に対応している場合に表示されます。 |

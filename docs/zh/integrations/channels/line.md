@@ -13,10 +13,10 @@
 
 ## 前提条件
 
-LINE 用 **webhook** 推消息进来,出站图片也由 LINE 服务器来抓取,所以 Memoh 部署必须有公网 HTTPS 入口,二选一:
+- 一个能登录 [LINE Developers Console](https://developers.line.biz/console/) 的 LINE 账号。
+- 一个 Memoh Bot。渠道在它的 **平台** 标签页里配置。
 
-- 设 `MEMOH_WEBHOOK_PUBLIC_BASE_URL` 为公网 HTTPS origin(不能带路径、端口、内网地址);
-- 或在 server deploy 里启用 Cloudflare Quick Tunnel profile,Memoh 会自动拿到公网地址。
+LINE 通过 **webhook** 把消息推给 Memoh。Memoh Cloud 会提供公网 HTTPS 回调 URL，后面的步骤里从渠道面板复制即可。
 
 ## 步骤
 
@@ -74,6 +74,6 @@ Memoh 会用 **Channel Secret** 校验入站 webhook 的签名,事件在 24 小�
 
 ## 常见问题 {#faq}
 
-### 面板提示拿不到公网 base URL {#no-public-base-url}
+### 面板提示没有可用的公网 base URL {#no-public-base-url}
 
-没有公网 HTTPS origin 就生成不了 webhook 回调 URL。先按前提条件把 `MEMOH_WEBHOOK_PUBLIC_BASE_URL` 或 Cloudflare Quick Tunnel 配好。
+webhook 回调 URL 生成失败。刷新页面重试；如果仍有提示，请通过[帮助中心](https://memoh.ai/help)联系 Memoh 团队。

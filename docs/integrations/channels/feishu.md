@@ -37,7 +37,7 @@ Go to **Capabilities** > **Bot** and click **Enable Bot**.
 
 ### 5. Optional: switch to webhook mode
 
-Choose this only when your server is publicly reachable and you prefer event callbacks.
+Choose this only if you prefer event callbacks over the long connection.
 
 ::: tip
 This mode round-trips between Memoh and the Feishu console: Memoh generates a callback URL that you paste back into **Event Subscriptions**, so keep the Feishu console open.

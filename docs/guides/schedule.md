@@ -1,102 +1,101 @@
-# Scheduled Tasks
-
-Scheduled Tasks allow you to automate recurring bot actions using cron expressions. This is useful for sending periodic reports, checking external data, performing maintenance, or triggering any routine task without manual intervention.
-
-## Concept: Cron-Based Automation
-
-A **Schedule** is a cron-triggered rule bound to a specific bot. When a schedule fires, it sends a command to the agent, which executes it using its available tools, skills, and context. The bot can then deliver results to any connected channel.
-
+---
+title: Scheduled tasks
+description: Turn any task into one that runs on its own. Just describe when and what, and the bot sets it up.
 ---
 
-## Schedule Fields
+# Scheduled tasks
 
-| Field | Description |
-|-------|-------------|
-| **Name** | A display name for the task (e.g., "Morning News Summary"). |
-| **Description** | A brief explanation of what the task does. |
-| **Pattern** | A cron expression that defines when the task runs (e.g., `0 9 * * *` for daily at 9:00 AM). |
-| **Command** | The natural-language instruction sent to the agent when the schedule triggers (e.g., "Summarize today's top tech news and send it to the Telegram channel"). |
-| **Enabled** | Whether the schedule is currently active. |
-| **Max Calls** | Optional limit on the total number of executions. Leave empty for unlimited. |
-| **Current Calls** | The number of times this schedule has already fired. |
+A scheduled task runs on its own at the times you choose, even when your computer is off. Each run starts the bot with your instruction, and it uses its usual tools, skills, and memory.
 
----
+**You don't need cron or a form. Describe the task and the bot creates the schedule.**
 
-## Cron Pattern Reference
+## Create one
 
-The `pattern` field uses standard cron syntax with five fields. It is evaluated in the bot's timezone — the **Timezone** field on the bot's **General** tab, which falls back to the server's top-level `timezone` config (`UTC` by default) when unset.
+Say **when**, **what**, and **when to tell you**:
 
-```
-┌───────────── minute (0–59)
-│ ┌───────────── hour (0–23)
-│ │ ┌───────────── day of month (1–31)
-│ │ │ ┌───────────── month (1–12)
-│ │ │ │ ┌───────────── day of week (0–6, Sun=0)
-│ │ │ │ │
-* * * * *
+```text
+Every weekday at 8:00, summarize the new issues in <repo> from the last
+24 hours and post the digest here.
 ```
 
-**Common examples:**
+```text
+Every 3 hours, check flights from Hong Kong to Rome in March. Only tell me
+if a round trip drops below ¥3,000.
+```
+
+```text
+On the 1st of every month at 9:00, total last month's invoices in
+invoices/ and send me the sheet.
+```
+
+```text
+Remind me tomorrow at 14:30 to call the bank. Only once.
+```
+
+The bot confirms the name, the schedule, and when it runs next. Times use the bot's timezone, which you can set on the **General** tab.
+
+::: tip Get it right once, then schedule it
+Do the task by hand in chat first. When the result looks right, say *"Do this every Monday at 9:00."* The bot reuses what worked.
+:::
+
+## When you hear from it
+
+| You say | What happens |
+|---|---|
+| *"Only tell me if …"* or *"Alert me when …"* | The bot messages you only when the result matters. This is the default and works best for monitoring. |
+| *"Send me every result"* | You get a message after every run. Use this for digests and reports. |
+
+Failures and runs that need your approval always reach you. Results can also go to your connected chat platforms, for example *"Send it to my Telegram"*.
+
+## Manage schedules
+
+```text
+What scheduled tasks do you have?
+```
+
+```text
+Move the morning digest to 7:30 and pause the price check.
+```
+
+```text
+Stop the flight watch after 10 more runs.
+```
+
+```text
+Delete the reminder about the bank.
+```
+
+You can also use the bot's **Schedule** tab to see every task, its run count, and logs. Each run gets its own **Schedule** session in the sidebar, so you can read exactly what happened.
+
+## More options
+
+Mention any of these in your request:
+
+- **Run limit**: *"Stop after 5 runs."*
+- **A different model**: *"Use `<model>` for this task."*
+- **A coding agent**: *"Run it with Codex."* See [Coding agents](./acp.md).
+- **The same session every time**: *"Run it in this conversation so you keep the context."*
+
+Each run has a time budget of one hour by default. If a run is still going when the next one is due, the next run is skipped.
+
+## Slash commands
+
+On a chat platform you can also use [slash commands](./slash-commands.md#schedule):
+
+```text
+/schedule list
+/schedule create morning-news "0 9 * * *" "Summarize today's top tech news"
+/schedule disable morning-news
+```
+
+::: details Cron reference
+Schedules are saved as five-field cron in the bot's timezone: `minute hour day-of-month month day-of-week`.
 
 | Pattern | Meaning |
-|---------|---------|
-| `0 9 * * *` | Every day at 9:00 AM |
+|---|---|
+| `0 9 * * *` | Every day at 9:00 |
 | `*/30 * * * *` | Every 30 minutes |
-| `0 0 * * 1` | Every Monday at midnight |
-| `0 8,20 * * *` | Every day at 8:00 AM and 8:00 PM |
-| `0 0 1 * *` | First day of every month at midnight |
-
----
-
-## Viewing Schedules
-
-1. Navigate to the Bot **Detail Page**.
-2. Select the **Schedule** tab.
-3. The list shows all schedules for this bot, including their name, cron pattern, enabled status, and execution counts.
-4. Click **Refresh** to reload the list.
-
----
-
-## Creating Schedules
-
-Schedules are primarily created in two ways:
-
-### Via the Bot (Conversational)
-
-The bot itself has access to a `schedule` tool. You can ask the bot to create a schedule in natural language:
-
-> "Create a schedule called 'Daily Digest' that runs every day at 8 AM and sends me a summary of yesterday's repository activity."
-
-The bot will translate this into a cron expression and register the schedule automatically.
-
-### Via the API
-
-You can also create schedules programmatically using the REST API:
-
-```
-POST /api/bots/{bot_id}/schedule
-```
-
-```json
-{
-  "name": "Daily Digest",
-  "description": "Summarize repository activity every morning",
-  "pattern": "0 8 * * *",
-  "command": "Summarize yesterday's repository activity and send the result to Telegram.",
-  "enabled": true,
-  "max_calls": null
-}
-```
-
----
-
-## Execution Flow
-
-When a schedule fires:
-
-1. The cron service triggers the schedule.
-2. The `current_calls` counter is incremented.
-3. If `max_calls` is set and reached, the schedule is automatically disabled.
-4. The agent receives the `command` along with the schedule context.
-5. The agent executes the command using its tools (e.g., web search, file read, send message).
-6. Results can be delivered to any connected channel.
+| `0 9 * * 1-5` | Weekdays at 9:00 |
+| `0 8,20 * * *` | 8:00 and 20:00 every day |
+| `0 0 1 * *` | First day of each month at midnight |
+:::

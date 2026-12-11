@@ -1,40 +1,48 @@
-# References
+---
+title: Overview
+description: Memoh gives every bot its own cloud computer, long-term memory, and a place in the chat apps you already use.
+---
 
-Welcome to the Memoh references. Everything you need to set up and use Memoh lives here, organized into three sections.
+# Memoh
 
-## Getting Started
+**Memoh gives your AI a computer of its own.** Each bot gets a persistent cloud workspace with files, a terminal, and a browser you can watch. It remembers what you teach it and keeps working after you close your laptop.
 
-Start here if you are new to Memoh. Learn how to install the app, create your first bot, connect a channel, and handle day-to-day basics.
+You talk to a bot like you'd talk to a teammate: in the Memoh app, or on Telegram, Slack, Discord, Feishu, DingTalk, WeCom, WeChat, QQ, and LINE. Most of the setup happens the same way. **You just ask.**
 
-- **[Overview](./overview.md)**: What Memoh is and how the pieces fit together.
-- **[Quick Start](./quick-start.md)**: Install the app, sign in, create your first bot, give it real work, and connect a chat platform.
-- **[Working with Bots](./working-with-bots.md)**: What to hand off, how to state a request, when to split bots — plus the full tab-by-tab configuration reference.
-- **[Sessions](./sessions.md)**: Understand chat and discuss sessions, routing, and status panels.
-- **[Files](./files.md)**: Browse and edit files in a bot workspace.
-- **[Slash Commands](./slash-commands.md)**: Use command shortcuts for daily control.
-- **[Channels](../integrations/channels/index.md)**: Connect Memoh to Slack, Telegram, Feishu, Discord, and more.
+[Quick start](./quick-start.md) · [Prompt library](./prompts.md) · [How Memoh works](./how-it-works.md)
 
-## Advanced
+## What makes Memoh different
 
-Deepen your usage once the basics are in place. These pages cover capabilities, automation, and external providers.
+| | |
+|---|---|
+| **A real computer** | Files, installed tools, and browser logins stay in the bot's [cloud computer](./container.md). Whatever you set up on Monday is still there on Friday. |
+| **A screen you can take over** | The bot drives a real browser. If it hits a login or a CAPTCHA, you [take control](./container.md#watch-and-take-over), finish that step, and hand control back. |
+| **It remembers** | [Memory](./memory.md) carries across sessions and channels, so you only need to correct something once. |
+| **It works while you're away** | [Scheduled tasks](./schedule.md) run on their own and only message you when there's something worth reporting. |
+| **It's where you already are** | Connect a [chat platform](../integrations/channels/index.md) and hand off work from your phone. |
+| **Bring your own agent** | Run Claude Code or Codex inside the same workspace with [coding agents](./acp.md). |
 
-- **[Choosing an Extension](./extensions.md)**: Skills, hooks, MCP, connectors, or Supermarket — which to reach for.
-- **[Agents / ACP](./acp.md)**: Build multi-agent workflows and interoperate with the Agent Client Protocol.
-- **[Approvals and Trust](./approvals.md)**: What a bot can touch, when it asks you, and what to keep behind approval.
-- **[Access Control](./access.md)**: Configure ACL presets, access modes, and scoped rules.
-- **[Workspace](./container.md)**: Understand workspace behavior from the product UI.
-- **[Browser / Computer Use](./browser-computer-use.md)**: Work with headed browsers and visible desktop sessions.
-- **[Skills](./skills.md)** and **[Supermarket](./supermarket.md)**: Add reusable prompt modules and catalog templates.
-- **[Connectors](../self-hosted/connectors.md)**: Connect third-party services such as GitHub and Notion.
-- **[Hooks](./hooks.md)** and **[MCP](./mcp.md)**: Connect tools, automation rules, and external data sources.
-- **[Memory](./memory.md)**: Manage long-term memory after a provider is configured.
-- **[Compaction](./compaction.md)**: Reduce active session context size.
-- **[Scheduled Tasks](./schedule.md)**: Run recurring work on a cron schedule.
-- **[LLM Providers](../integrations/providers/llm.md)**: model providers and models; web search, video, memory, and TTS providers sit alongside it in the sidebar.
+## Try it in one message
 
-## Use Cases
+Pick something small that you already do by hand every week, then hand it off:
 
+```text
+Every Friday at 17:00, turn the links and files I sent you this week into a
+weekly report, grouped by theme with one line each. Save it in the workspace
+and post the summary here. Never send anything to anyone else.
+```
 
-## Getting Help
+The bot sets up the schedule itself. There's no form to fill in and no cron syntax to learn. You'll find more prompts like this in the [Prompt library](./prompts.md).
 
-These pages are the product reference. For plans, credits and billing, account questions, and a direct line to the Memoh team, visit the [Help Center](https://memoh.ai/help).
+## Popular guides
+
+- **[Quick start](./quick-start.md)**: Install the app, create a bot, and give it its first real task. It takes about 10 minutes.
+- **[Write good requests](./working-with-bots.md)**: What to hand off, how to phrase it, and when to start a second bot.
+- **[Scheduled tasks](./schedule.md)**: Turn a one-off task into one that runs on its own.
+- **[Skills](./skills.md)**: Save a procedure once and run it again with a single sentence.
+- **[Apps & Supermarket](./supermarket.md)**: Connect GitHub, Notion, and more with one install.
+- **[Approvals & trust](./approvals.md)**: Control what a bot can touch and when it has to ask you first.
+
+## Get help
+
+For plans, credits, billing, and account questions, or to reach the Memoh team, visit the [Help Center](https://memoh.ai/help).
