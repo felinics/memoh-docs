@@ -1,44 +1,59 @@
-# Supermarket
-
-The Supermarket is Memoh's built-in App catalog. An **App** here is a packaged unit of capability: one App can carry several **Skills** (reusable procedures), **dependencies** (tools installed into the workspace), and **connectors** (bindings to third-party services such as GitHub or Notion). You install the App as a whole — no separate hunting for Skills or connectors.
-
-Open **Supermarket** from the client sidebar: Apps are laid out by category, searchable, and filterable by tag. An App's detail page shows its description, component makeup (how many Skills, dependencies, and connectors), author, version, source registry, and links.
-
+---
+title: Apps & Supermarket
+description: Install packaged capabilities in one step, including skills, tools, and connections to GitHub, Notion, Gmail, and more.
 ---
 
-## Install an App
+# Apps & Supermarket
 
-1. Pick an App in the **Supermarket** and open its detail page.
-2. Click **Install to Bot** and choose the target bot.
-3. If the App declares environment variables, fill in the required values first.
-4. Confirm the installation.
+The **Supermarket** is Memoh's app catalog. An **app** bundles everything a capability needs, so you install it once and you're done:
 
-Installing and updating needs the bot's workspace running: Skills are written into the workspace, dependencies are installed into it, and connectors are bound. Installation shows progress; an interrupted install can be **resumed** or **restored**.
+- **Skills**: how to do the work
+- **Dependencies**: tools installed into the workspace
+- **Connectors**: sign-ins to services such as GitHub, Notion, or Gmail
 
----
+## Install by asking
 
-## After installing: the bot's Apps tab
+```text
+Find an app in the Supermarket that works with Notion and install it.
+```
 
-The **Apps** tab on the bot detail page lists installed Apps with per-component status:
+```text
+What apps are there for email? Compare the top two.
+```
 
-| Component | Where it goes |
-|-----------|---------------|
-| **Skills** | Written to the managed workspace directory `/data/skills/<registry>/<app>/`, owned by the App — updated and removed with it, so don't edit them by hand (see [Skills](./skills.md)) |
-| **Dependencies** | Installed into the bot's workspace and shared with other Apps in the same workspace that need them |
-| **Connectors** | Marked **Needs authorization**, **Optional**, or **Shared across workspaces**; click **Authorize** to run OAuth or enter an API key (see [Connectors](../self-hosted/connectors.md)) |
+The bot finds the app, shows you what will be installed, and waits for your approval. If the app needs a sign-in, it gives you an authorization link. Open it, finish signing in, then tell the bot to continue.
 
-Common actions: **Check for updates**, **Update**, **Remove**. When some components failed or still need authorization, the App is flagged as needing attention — open its component list to finish setup.
+::: warning Never paste keys into chat
+If an app needs an API key, the bot sends you a link to enter it in **Settings**. Don't paste keys or tokens into the conversation.
+:::
 
----
+## Install from the app
 
-## Where the catalog comes from
+1. Open **Supermarket** in the sidebar, then browse or search.
+2. Open an app and choose **Install to Bot**.
+3. Pick the bot, fill in any required settings, and confirm.
 
-Supermarket content is served from an upstream registry, `supermarket.memoh.ai` by default. Self-hosted instances can point `supermarket.base_url` at another trusted catalog; see the configuration reference in [Server Deploy](../self-hosted/docker.md).
+The workspace needs to be running. If an install is interrupted, you can **resume** it.
 
----
+## Manage installed apps
 
-## Contributing
+The bot's **Apps** tab lists each app and the status of its parts.
 
-New Apps can be submitted to:
+| Connector status | What to do |
+|---|---|
+| **Connected** | Nothing. The tools are ready. |
+| **Needs authorization** / **Waiting for authorization** | Choose **Authorize** and finish signing in. |
+| **Authorization required** / **Authorization failed** | Choose **Reauthorize**. |
+| **Disabled** | Turn it back on when you need it. |
 
-- [felinics/supermarket](https://github.com/felinics/supermarket)
+Other actions: **Check for updates**, **Update**, **Remove**, enable or disable a connection, and **Disconnect**. Disconnecting also deletes the stored sign-in.
+
+Or ask:
+
+```text
+Check my apps for updates and tell me if anything needs re-authorizing.
+```
+
+## Building your own
+
+To publish an app for others, submit it to [felinics/supermarket](https://github.com/felinics/supermarket).

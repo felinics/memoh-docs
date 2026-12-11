@@ -7,10 +7,10 @@ title: Redirecting
 import { onMounted } from 'vue'
 
 onMounted(() => {
-  window.location.replace('/self-hosted/desktop')
+  window.location.replace('/guides/desktop')
 })
 </script>
 
-<meta http-equiv="refresh" content="0; url=/self-hosted/desktop">
+<meta http-equiv="refresh" content="0; url=/guides/desktop">
 
-Redirecting to [/self-hosted/desktop](/self-hosted/desktop).
+Redirecting to [/guides/desktop](/guides/desktop).

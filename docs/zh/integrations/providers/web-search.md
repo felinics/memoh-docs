@@ -18,7 +18,7 @@
 | **Bing** | 覆盖面大 |
 | **Google** | 传统网页搜 |
 | **Tavily** | 偏 AI 研究向 |
-| **SearxNG** | 自建聚合 |
+| **SearxNG** | 连接你自己运行的 SearxNG 实例 |
 | **DuckDuckGo** | 偏隐私 |
 | 其它 | 如搜狗、Serper、Jina、Exa、Bocha、Yandex 等 |
 

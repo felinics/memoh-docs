@@ -1,44 +1,59 @@
-# 应用市场（Supermarket）
-
-应用市场是 Memoh 内置的应用目录。这里的**应用（App）**是一个打包好的能力单元：一个 App 里可以带若干 **Skill**（可复用的流程说明）、若干**依赖**（要装进工作区的工具），以及若干**连接器**（GitHub、Notion 这类第三方服务的绑定）。装的是整个 App，不用再分别找 Skill 或连接器。
-
-在客户端侧边栏打开 **应用市场**：应用按分类陈列，可搜索、按标签筛选。点进详情页能看到应用的说明、组件构成（多少个 Skill、依赖、连接器）、作者、版本、来源 Registry 和链接。
-
+---
+title: 应用与 Supermarket
+description: 一步安装打包好的能力，包括技能、工具，以及与 GitHub、Notion、Gmail 等服务的连接。
 ---
 
-## 安装一个应用
+# 应用与 Supermarket
 
-1. 在 **应用市场** 挑一个应用，进入详情页。
-2. 点 **安装到 Bot**，选择目标 Bot。
-3. 应用声明了环境变量的，先把需要的值填好。
-4. 确认安装。
+**Supermarket** 是 Memoh 的应用目录。一个**应用**打包了某项能力所需的一切，装一次就好：
 
-安装和更新需要该 Bot 的工作区处于运行状态：Skill 会写进工作区，依赖装进工作区，连接器建立绑定。安装过程有进度展示，中断了可以**继续安装**或**恢复安装**。
+- **技能**：怎么干活
+- **依赖**：装进工作区的工具
+- **连接器**：GitHub、Notion、Gmail 等服务的登录授权
 
----
+## 开口安装
 
-## 装好之后：Bot 的「应用」标签
+```text
+在 Supermarket 里找一个能配合 Notion 用的应用，装上。
+```
 
-Bot 详情页的 **应用** 标签列出已安装的 App，按组件展示状态：
+```text
+有哪些处理邮件的应用？比较一下排名前两个的。
+```
 
-| 组件 | 去向 |
-|------|------|
-| **Skill** | 写进工作区的受管目录 `/data/skills/<registry>/<app>/`，由应用管理——更新、卸载时一起处理，别手动改（见[技能](./skills.md)） |
-| **依赖** | 装进该 Bot 的工作区，并与同工作区里需要它们的其他应用共享 |
-| **连接器** | 标注**需要授权**、**可选**或**所有工作区共享**；点**去授权**完成 OAuth 或填入 API Key（见[连接器](../self-hosted/connectors.md)） |
+Bot 会找到应用，给你看要安装哪些内容，并等你批准。如果应用需要登录，它会给你一个授权链接。打开链接完成登录，再告诉 Bot 继续。
 
-常用操作：**检查更新**、**更新**、**卸载**。部分组件失败或还没授权时，应用会标成"需要处理"，点开组件列表补齐即可。
+::: warning 不要把密钥粘贴到聊天里
+如果应用需要 API Key，Bot 会发给你一个链接，让你在 **Settings** 里填写。不要把密钥或 token 粘贴到对话里。
+:::
 
----
+## 在应用里安装
 
-## 市场内容从哪来
+1. 在侧边栏打开 **Supermarket**，浏览或搜索。
+2. 打开一个应用，选择 **Install to Bot**。
+3. 选择 Bot，填好必填设置，确认。
 
-应用市场的内容来自上游 Registry，默认是 `supermarket.memoh.ai`。自部署实例可以把 `supermarket.base_url` 指向其它可信目录，见 [Server Deploy](../self-hosted/docker.md) 的配置参考。
+工作区需要处于运行中。安装中断了可以**继续**。
 
----
+## 管理已安装的应用
 
-## 贡献
+Bot 的 **Apps** 标签页列出每个应用及其各部分的状态。
 
-新的应用可提交到：
+| 连接器状态 | 怎么做 |
+|---|---|
+| **Connected** | 不用管。工具已就绪。 |
+| **Needs authorization** / **Waiting for authorization** | 选择 **Authorize**，完成登录。 |
+| **Authorization required** / **Authorization failed** | 选择 **Reauthorize**。 |
+| **Disabled** | 需要时重新开启。 |
 
-- [felinics/supermarket](https://github.com/felinics/supermarket)
+其他操作：**Check for updates**、**Update**、**Remove**，启用或停用某个连接，以及 **Disconnect**。断开连接会同时删除保存的登录信息。
+
+或者直接说：
+
+```text
+检查一下我的应用有没有更新，有需要重新授权的就告诉我。
+```
+
+## 自己做一个
+
+想发布应用给别人用，提交到 [felinics/supermarket](https://github.com/felinics/supermarket)。

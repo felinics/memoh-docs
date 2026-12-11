@@ -1,126 +1,93 @@
-# Quick Start
+---
+title: Quick start
+description: Install Memoh, create your first bot, hand it a real task, and make it repeat that task on its own.
+---
 
-One complete tutorial from zero: install the app, sign in, create your first bot, give it real work, and reach it from a chat platform. It takes about fifteen minutes.
+# Quick start
 
-## Prerequisites
+In this guide you'll install the app, create a bot, give it a real task, and set it to repeat that task automatically. It takes about 10 minutes.
 
-- A computer running macOS, Windows, or Linux.
-- A [Memoh Cloud](https://app.memoh.net) account — you can create one during sign-in.
+## 1. Install and sign in
 
-That is all. Memoh Cloud comes with hosted models (DeepSeek, Kimi, GPT, Claude, and more), so you do not need an API key to start.
+Download Memoh for macOS, Windows, or Linux from [memoh.ai/desktop](https://memoh.ai/desktop) and open it. You can also use the web app at [app.memoh.net](https://app.memoh.net).
 
-## Step 1: Install Memoh
+Choose **Memoh Cloud** and sign in, or create an account. Hosted models (DeepSeek, Kimi, GPT, Claude, and more) work right away, so you don't need an API key.
 
-Download the app for your platform from the [download page](https://memoh.ai/desktop) — macOS (DMG), Windows (installer), or Linux (AppImage/deb/rpm) — and open it.
+::: details Use your own API keys (BYOK)
+Open **Providers → Add Provider**, choose a template (OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, and others), and paste your key. Then sync the model list and select a model on the bot's **General** tab. Your provider bills that usage directly. See [Models](../integrations/providers/llm.md).
+:::
 
-## Step 2: Sign in
+## 2. Create a bot with one job
 
-On the connect screen, choose **Memoh Cloud** and sign in, or create an account.
-
-## Step 3: Create your first bot
-
-Go to **Bots → New Bot**, give it a name and display name, then select its chat model on the **General** tab. Hosted models are ready to use.
-
-Now write its instructions. This step matters most, and it is where people most often go wrong — usually by being too vague. Describe one job clearly:
-
-> **Name:** Digest
->
-> **Role:** Weekly reading digest
->
-> **Instructions:** Collect the articles I send you during the week. Every Friday, produce a digest grouped by theme: one sentence per article with its original link, followed by a "worth re-reading" section. Keep original links unchanged. Never publish anything publicly.
-
-A bot with one focused job accumulates far more useful context than a bot that does everything. When work genuinely splits into separate roles, create another bot instead of overloading this one — each bot has its own workspace, memory, and configuration. For a walkthrough of every tab, see [Bot](./working-with-bots.md).
-
-Click **Chat** and say hello. A reply confirms the model path works.
-
-## Bring Your Own Key (BYOK)
-
-Hosted models aside, you can bring your own models at any time:
-
-1. Open **Providers** in the sidebar and click **Add Provider**.
-2. Pick a template (OpenAI, Anthropic, Gemini, DeepSeek, Zhipu, OpenRouter, Ollama, and others) and paste your API key; for OpenAI-compatible endpoints, add the base URL as well.
-3. Open the provider and **sync** its model list, or add at least one chat model manually, then switch to it on the bot's **General** tab.
-
-BYOK usage is billed by your provider at its own rates. The same idea applies to coding agents: on the bot's **Agent** tab, sign in to Claude Code or Codex with your own subscription or API key. Provider-specific fields and notes are in [LLM Providers](../integrations/providers/llm.md).
-
-## Step 4: Give it a task
-
-A good first request answers five questions:
-
-| Element | The question it answers |
-|---------|------------------------|
-| **Outcome** | What should exist when this is done? |
-| **Source** | Which files, sites, or conversations are relevant? |
-| **Constraints** | What must it avoid, and what needs your approval? |
-| **Format** | How should the answer be delivered? |
-| **Checkpoint** | When should it stop and confirm with you? |
-
-For a result in minutes with no external logins, upload a document and try:
+Go to **Bots → New Bot**, give it a name, and open **Chat**. If the bot doesn't reply, choose a chat model on its **General** tab. Then tell it what its job is in your first message:
 
 ```text
-Summarize this document into five key points. In a separate section, list every
-date, decision, and open question, noting which page or section each came from.
-Do not modify the original file.
+Your job is my weekly reading digest. I'll send you articles during the week.
+Every Friday, group them by theme, give each one sentence plus its original
+link, and add a short "worth re-reading" section. Never publish anything.
+Remember this.
 ```
 
-The bot reads the file inside its own workspace and writes the result back to the conversation. Everything it produces stays in the workspace, where you can browse and edit it under [Files](./files.md).
+A bot with one clear job builds up more useful context than a do-everything helper. When you have a different job with different sources or permissions, [create another bot](./working-with-bots.md#one-bot-per-job).
 
-## Step 5: Let it use the workspace and browser
+## 3. Hand it a first task
 
-The workspace is where a bot does its work. It has a Linux filesystem, a terminal, and a preinstalled toolchain (Python, Node.js, uv, npm), so it can run data cleanups, scripts, and builds directly:
+Ask the way you'd ask a coworker. Say **what you want back**, **which sources to use**, **any limits**, and **when to check with you**.
+
+Upload a document and try one of these:
+
+```text
+Summarize this document into five key points. Then list every date, decision,
+and open question, with the page each one came from. Don't edit the file.
+```
 
 ```text
 Remove every row with an empty email column from the CSV I just uploaded.
 Give me the cleaned file and tell me how many rows you dropped.
 ```
 
-When a task needs a real browser — a site that breaks in headless mode, or a page behind a login — enable the visible desktop on the bot's **Desktop** tab. Once started, the bot drives a headed Chrome and you can watch it work in the desktop panel.
-
-When it hits a login wall, take over the screen yourself: type the password, passkey, or one-time code, then hand control back. The browser session stays in that workspace, so later tasks remain signed in.
-
-::: warning Grant access deliberately
-Workspace access is tiered: chat only, read files, write files, execute commands, and manage the container. Grant the level the job needs and no more. See [Access Control](./access.md).
-:::
-
-For details, see [Workspace](./container.md) and [Browser / Computer Use](./browser-computer-use.md).
-
-## Step 6: Reach it from a chat platform
-
-A bot is most useful where you already talk.
-
-1. Open the bot's **Platforms** tab and click **Add**.
-2. Choose a platform — Telegram, Slack, Discord, Feishu, DingTalk, WeCom, WeChat, QQ, or LINE — and paste that platform's credentials.
-3. Message it from that platform. The first message creates a session; send `/help` to see the available [slash commands](./slash-commands.md).
-
-From then on you can hand off a task from your phone and collect the result in the same conversation. For per-platform setup, see [Channels](../integrations/channels/index.md).
-
-## Step 7: Review, then make it stick
-
-When something is not right, say so. Phrase corrections as durable rules rather than one-off fixes:
-
 ```text
-For all future digests, use this format: grouped by theme, one line per article,
-links inline, and a "worth re-reading" section at the end.
+Open the pricing pages of these three competitors in the browser and compare
+their plans in a table. Include a link for every number.
 ```
 
-Once a routine is stable, stop retyping it:
+The bot works inside its own [cloud computer](./container.md), which has a filesystem, a terminal, Python, Node.js, and a real browser. Everything it creates appears under [Files](./files.md).
 
-- Save it as a [Skill](./skills.md) so one sentence invokes the whole routine.
-- Turn it into a [Scheduled Task](./schedule.md) that runs on cron with no chat at all.
-- Use [Memory](./memory.md) to carry your preferences and project context into every future session.
+::: tip When a site needs a login
+The bot opens the page on its visible desktop and asks you to step in. Choose **Take over**, type the password or code yourself, and then hand control back. The bot never sees the credential, and the session stays signed in for next time.
+:::
+
+## 4. Make it stick
+
+When something is off, phrase the correction as a rule rather than a one-time fix:
+
+```text
+For all future digests: one line per article, links inline, and the
+"worth re-reading" section at the end. Remember this.
+```
+
+## 5. Put it on a schedule
+
+Once the result looks right, ask the bot to repeat it:
+
+```text
+Do this every Friday at 17:00 and post it here.
+```
+
+The bot creates a [scheduled task](./schedule.md) and confirms when it will run. To check on it later, ask *"What schedules do you have?"*
+
+## 6. Reach it from your phone
+
+Open the bot's **Platforms** tab, choose **Add**, pick a platform such as Telegram or Slack, and paste its credentials. Then message the bot from that app. It's the same bot with the same memory. See [Channels](../integrations/channels/index.md) for step-by-step setup for each platform.
 
 ## What's next
 
-| Goal | Read |
-|------|------|
-| Configure a bot tab by tab | [Bot](./working-with-bots.md) |
-| Understand chat, discuss, and routing | [Sessions](./sessions.md) |
-| Run scheduled or recurring tasks | [Schedule](./schedule.md) |
-| Connect external tools and data | [MCP](./mcp.md), [Connectors](../self-hosted/connectors.md) |
-| Install prebuilt capabilities | [Supermarket](./supermarket.md) |
-| Hook into lifecycle events | [Hooks](./hooks.md) |
-| Control who can talk to the bot | [Access Control](./access.md) |
+| I want to… | Read |
+|---|---|
+| Find ready-made prompts | [Prompt library](./prompts.md) |
+| Get better results from requests | [Write good requests](./working-with-bots.md) |
+| Save a routine as a one-line command | [Skills](./skills.md) |
+| Connect GitHub, Notion, Gmail… | [Apps & Supermarket](./supermarket.md) |
+| Decide what needs my approval | [Approvals & trust](./approvals.md) |
 
-::: tip Need help?
-Questions about plans, credits, or your account — or anything this site doesn't cover — are answered in the [Help Center](https://memoh.ai/help), where you can also reach the Memoh team.
-:::
+Questions about plans or your account? Visit the [Help Center](https://memoh.ai/help).

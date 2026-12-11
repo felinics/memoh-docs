@@ -7,10 +7,10 @@ title: Redirecting
 import { onMounted } from 'vue'
 
 onMounted(() => {
-  window.location.replace('/ja/self-hosted/')
+  window.location.replace('/ja/guides/quick-start')
 })
 </script>
 
-<meta http-equiv="refresh" content="0; url=/ja/self-hosted/">
+<meta http-equiv="refresh" content="0; url=/ja/guides/quick-start">
 
-Redirecting to [/ja/self-hosted/](/ja/self-hosted/).
+Redirecting to [/ja/guides/quick-start](/ja/guides/quick-start).

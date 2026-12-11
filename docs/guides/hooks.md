@@ -1,271 +1,88 @@
-# Bot Hooks
+---
+title: Hooks
+description: Run automatic checks and actions at fixed moments, such as before a command, after a file write, or when a turn ends.
+---
 
-Bot Hooks let a bot run small automation rules around tools, conversation turns, memory, workspace activity, approvals, compaction, and subagents. They are configured per bot in the workspace file:
+# Hooks
+
+A **hook** is a rule that runs automatically when something happens. For example, it can check a command before it runs, log every file write, or add context before the model replies. Hooks are stored per bot in `/data/.memoh/hooks.json`.
+
+## Set up by asking
+
+The bot knows the hook format, so describe the rule you want:
 
 ```text
-/data/.memoh/hooks.json
+Add a hook that asks for my approval before you run any command containing
+"rm -rf" or "git push --force".
 ```
 
-Open a bot's **Detail Page** and go to the **Hooks** tab to edit this file from the UI.
+```text
+Add a hook that appends every file you write to /data/.memoh/write-log.txt.
+```
 
----
+```text
+Show me my hooks and explain what each one does. Then test the first one.
+```
 
-## Hooks Tab
+Review a hook before you turn it on. Hooks run real code in the workspace.
 
-The Hooks tab is a JSON editor for the bot's hook configuration. It can:
+## Edit in the app
 
-- show whether `/data/.memoh/hooks.json` exists
-- show whether the user config is enabled
-- count enabled hooks and actions
-- list the supported event catalog
-- show which events are wired into the runtime
-- reload and save the JSON config
-- insert a starter template
-- run a synthetic event through the effective hooks config
+The bot's **Hooks** tab is a JSON editor. Use it to **Reload**, **Save**, insert a starter template, see which events are supported, and **Run Test** with a sample event. Tests run real actions, so avoid destructive commands.
 
-If the file is missing, the UI and service create an empty enabled config:
+## Format
 
 ```json
 {
   "version": 1,
   "enabled": true,
-  "hooks": []
-}
-```
-
-The tab does not provide a visual rule builder. Edit the JSON directly.
-
----
-
-## Configuration Structure
-
-```json
-{
-  "version": 1,
-  "enabled": true,
-  "defaults": {
-    "timeout": "10s",
-    "on_error": "fail",
-    "max_output_bytes": 65536,
-    "trigger_nested_hooks": false
-  },
-  "env": {
-    "HOOK_LOG": "/data/.memoh/hooks.log"
-  },
+  "defaults": { "timeout": "10s", "on_error": "fail" },
   "hooks": [
     {
       "name": "review shell commands",
       "event": "PreToolUse",
       "matcher": "^exec$",
-      "enabled": true,
       "priority": 10,
       "actions": [
-        {
-          "type": "command",
-          "command": "python3 /data/.memoh/review-command.py",
-          "timeout": "5s",
-          "on_error": "block"
-        }
+        { "type": "command", "command": "python3 /data/.memoh/review.py", "on_error": "block" }
       ]
     }
   ]
 }
 ```
 
-Top-level fields:
+| Field | Notes |
+|---|---|
+| `event` | Required. See [events](#events). |
+| `matcher` | Optional regex, matched against the tool name, platform, command, or path |
+| `priority` | Higher numbers run first |
+| `actions` | `command` runs a shell command in the workspace, with the event JSON on stdin. `tool` calls a bot tool with `input`. |
+| `on_error` | `ignore`, `fail` (the default), or `block` (treats an error as a deny) |
+| `env` | Extra environment variables. Commands also get `MEMOH_HOOK_EVENT`, `MEMOH_HOOK_NAME`, `MEMOH_BOT_ID`, and `MEMOH_SESSION_ID`. |
 
-| Field | Description |
-|-------|-------------|
-| `version` | Required schema version. The current version is `1`. |
-| `enabled` | Enables or disables hooks in this user config. Defaults to `true`. |
-| `defaults.timeout` | Default action timeout. Accepts Go-style durations such as `10s`, or an integer number of seconds. Defaults to `10s`. |
-| `defaults.on_error` | Default error behavior: `ignore`, `fail`, or `block`. Defaults to `fail`. |
-| `defaults.max_output_bytes` | Maximum captured stdout/stderr bytes per command action. Defaults to `65536`. |
-| `defaults.trigger_nested_hooks` | Parsed by the schema and defaults to `false`; the Hooks UI does not expose a separate control for it yet. |
-| `env` | Extra environment variables for command actions from the user config. |
-| `hooks` | Ordered rule list. Matching hooks run by descending `priority`, preserving file order for equal priorities. |
-
-Hook fields:
-
-| Field | Description |
-|-------|-------------|
-| `name` | Optional display/debug name. |
-| `event` | Required event name from the catalog. |
-| `matcher` | Optional regular expression. It is matched against the request's best target text. |
-| `enabled` | Enables or disables this hook. Defaults to `true`. |
-| `priority` | Higher numbers run first. |
-| `actions` | Actions to run when the hook matches. |
-| `conditions` | Present in the schema for future expansion; matching currently uses `event`, `enabled`, and `matcher`. |
-
-The `matcher` target is selected from the hook request in this order:
-
-- `tool.name`
-- `approval.tool_name`
-- `channel.platform`
-- `memory.scope`
-- `extra.command`, `extra.path`, `extra.operation`, or `extra.scope`
-- the event name
-
----
-
-## Action Types
-
-Two action types are supported: `command` and `tool`.
-
-### Command Action
-
-```json
-{
-  "type": "command",
-  "command": "mkdir -p .memoh && cat >> .memoh/hooks.log",
-  "work_dir": "/data",
-  "timeout": "10s",
-  "on_error": "ignore"
-}
-```
-
-A `command` action runs inside the bot workspace container. The hook request is passed as JSON on stdin, followed by a newline.
-
-Working directory resolution:
-
-1. `action.work_dir`
-2. the request workspace CWD
-3. `/data`
-
-Environment variables include:
-
-- top-level `env` from the active config
-- `MEMOH_HOOK_EVENT`
-- `MEMOH_HOOK_NAME`
-- `MEMOH_BOT_ID`
-- `MEMOH_SESSION_ID`
-
-If stdout is JSON, the command can return:
-
-```json
-{
-  "decision": "append_context",
-  "reason": "extra context added",
-  "append_context": "Use the production-safe command variant.",
-  "metadata": {
-    "source": "hook"
-  }
-}
-```
-
-If stdout is not JSON, Memoh treats the action as `allow` and stores the raw stdout in action metadata. A non-zero exit code is an action error.
-
-### Tool Action
-
-```json
-{
-  "type": "tool",
-  "tool": "record_event",
-  "input": {
-    "source": "hook"
-  },
-  "timeout": "10s",
-  "on_error": "fail"
-}
-```
-
-A `tool` action calls an available bot tool by name with the configured `input`. Tool results may return `decision`, `reason`, and `append_context` in an object result.
-
-`mcp_tool` is reserved in the codebase but currently rejected.
-
----
-
-## Decisions And Errors
-
-Actions may return one of these decisions:
+An action can return JSON with a `decision`:
 
 | Decision | Effect |
-|----------|--------|
-| `allow` | Continue normally. |
-| `deny` | Deny the guarded operation. For `PreToolUse`, this rejects the tool call. |
-| `ask_approval` | Request human approval where the runtime supports approval handoff. |
-| `append_context` | Add context where the event integration consumes `append_context`, such as prompt/model/memory-related flows. |
+|---|---|
+| `allow` | Continue |
+| `deny` | Block the operation. For example, reject the tool call. |
+| `ask_approval` | Ask you before continuing |
+| `append_context` | Add text to the prompt, model call, or memory context |
 
-`on_error` controls what happens when an action fails:
+## Events
 
-| Value | Effect |
-|-------|--------|
-| `ignore` | Log and continue to the next action. |
-| `fail` | Return the action error. This is the default. |
-| `block` | Convert the failure into a `deny` decision. |
+| Area | Events |
+|---|---|
+| Tools | `PreToolUse` (can deny or ask), `PostToolUse`, `ToolError` |
+| Session and turn | `SessionStart`, `UserMessageReceived`, `TurnEnd`, `TurnError` |
+| Prompt and model | `BeforePromptBuild`, `AfterPromptBuild`, `BeforeModelCall`, `AfterModelCall` |
+| Memory | `BeforeMemorySearch`, `AfterMemorySearch`, `BeforeMemoryWrite`, `AfterMemoryWrite`, `MemoryExtracted` |
+| Workspace | `WorkspaceStart`, `WorkspaceStop`, `BeforeWorkspaceCommand` (can deny), `AfterWorkspaceCommand`, `BeforeFileWrite` (can deny), `AfterFileWrite` |
+| Approvals | `BeforeApprovalCreate`, `ApprovalRequested`, `ApprovalResolved`, `ApprovalTimeout` |
+| Compaction and subagents | `PreCompact`, `PostCompact`, `SubagentStart`, `SubagentStop` |
 
----
+## Safety
 
-## Event Catalog
-
-The Hooks tab loads the event catalog from `/bots/{bot_id}/hooks/events`. Events marked as runtime-supported are wired into the current execution paths. Catalog-only events are accepted by config parsing and test runs, but are not yet emitted by a live runtime path.
-
-| Event | Area | Runtime-supported | Notes |
-|-------|------|-------------------|-------|
-| `PreToolUse` | Tools | Yes | Runs before a tool call approval decision. Can deny or request approval. |
-| `PostToolUse` | Tools | Yes | Runs after a successful tool call. |
-| `ToolError` | Tools | Yes | Runs when a tool call returns an error. |
-| `SessionStart` | Session | Yes | Runs after a session is created. |
-| `UserMessageReceived` | Conversation | Yes | Runs after an inbound user message is received by the conversation resolver. |
-| `BeforePromptBuild` | Prompt | Yes | Runs before prompt assembly; `append_context` may be added to the system prompt. |
-| `AfterPromptBuild` | Prompt | Yes | Runs after prompt assembly; `append_context` may be added to the system prompt. |
-| `BeforeModelCall` | Model | Yes | Runs before model generation steps; `append_context` may be added as a user message. |
-| `AfterModelCall` | Model | Yes | Runs after model generation steps. |
-| `TurnEnd` | Turn | Yes | Runs when a turn completes. |
-| `TurnError` | Turn | Yes | Runs when a turn fails. |
-| `BeforeMemorySearch` | Memory | Yes | Runs before memory lookup. |
-| `AfterMemorySearch` | Memory | Yes | Runs after memory lookup; `append_context` may be merged into memory context. |
-| `BeforeMemoryWrite` | Memory | Yes | Runs before writing conversation memory. |
-| `AfterMemoryWrite` | Memory | Yes | Runs after memory write. |
-| `MemoryExtracted` | Memory | Yes | Runs after memory extraction/write preparation. |
-| `WorkspaceStart` | Workspace | Yes | Runs after workspace startup. |
-| `WorkspaceStop` | Workspace | Yes | Runs during workspace stop. |
-| `BeforeWorkspaceCommand` | Workspace | Yes | Runs before workspace shell commands. Can deny the command. |
-| `AfterWorkspaceCommand` | Workspace | Yes | Runs after workspace shell commands. |
-| `BeforeFileWrite` | Workspace | Yes | Runs before file writes and patches. Can deny the write. |
-| `AfterFileWrite` | Workspace | Yes | Runs after file writes and patches. |
-| `BeforeApprovalCreate` | Approval | Yes | Runs before creating a tool approval request. |
-| `ApprovalRequested` | Approval | Yes | Runs after approval is requested. |
-| `ApprovalResolved` | Approval | Yes | Runs after approval is resolved. |
-| `ApprovalTimeout` | Approval | Yes | Runs when approval times out. |
-| `PreCompact` | Compaction | Yes | Runs before session compaction. |
-| `PostCompact` | Compaction | Yes | Runs after session compaction. |
-| `SubagentStart` | Subagents | Yes | Runs before a subagent task starts. |
-| `SubagentStop` | Subagents | Yes | Runs after a subagent task stops. |
-| `InboundMessageNormalized` | Messaging | No | Catalog-only for now. |
-| `BeforeOutboundMessage` | Messaging | No | Catalog-only for now. |
-| `AfterOutboundMessage` | Messaging | No | Catalog-only for now. |
-| `ChannelDeliveryFailed` | Messaging | No | Catalog-only for now. |
-
----
-
-## Testing Hooks
-
-Use the **Test** section in the Hooks tab to run a synthetic event:
-
-1. Select an event.
-2. Edit the JSON payload.
-3. Click **Run Test**.
-4. Inspect the returned result, including matched hooks, actions run, decision, action results, and hook source metadata.
-
-The test path uses the effective config and runs real actions. Avoid destructive commands or tool calls in test payloads unless that is what you intend to verify.
-
----
-
-## Safety Notes
-
-Hooks execute inside the bot workspace. Treat them like any other code that runs there.
-
-- Review every command action before enabling it.
-- Be careful with `PreToolUse`, `BeforeWorkspaceCommand`, and `BeforeFileWrite`; they can block normal bot work.
-- Keep timeouts short and set `on_error` intentionally.
-- Do not store long-lived secrets directly in `hooks.json`.
-- Prefer narrow `matcher` expressions for risky hooks.
-- Remember that command actions receive the hook request on stdin, which can include message text, tool inputs, paths, and errors.
-
----
-
-## Related Pages
-
-- [Bot Management](./working-with-bots.md)
-- [Skills](./skills.md)
+- Use narrow matchers and short timeouts for anything that can block work, such as `PreToolUse`, `BeforeWorkspaceCommand`, and `BeforeFileWrite`.
+- Don't store secrets in `hooks.json`.
+- Commands receive the event on stdin, which can include message text, paths, and tool inputs.

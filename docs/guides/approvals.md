@@ -1,50 +1,50 @@
-# Approvals and Trust
+---
+title: Approvals & trust
+description: What a bot can touch, when it asks you first, and what approval does and doesn't cover.
+---
 
-A bot that can write files, run commands, and message people needs a boundary you actually understand. This page explains that boundary from the user's side: what a bot can reach, when it stops to ask, and what approval does and does not cover. The mechanics — member lists, modes, and rules — live in [Access Control](./access.md).
+# Approvals & trust
 
-## What a bot can touch by default
+A bot that can write files, run commands, and send messages needs limits you understand. This page explains them from your side. For member lists and rules, see [Access control](./access.md).
 
-- **Its own workspace, and nothing else.** Each bot works inside its own isolated container workspace (`/data`). Files and state stay there, and bots cannot see into each other — see [Workspace](./container.md).
-- **Only the channels and people you connected.** A bot reaches a platform because you added it on the **Platforms** tab, and answers an identity because access allows it.
-- **Only the tier each person was granted.** Workspace access is tiered (chat, read files, write files, execute commands, manage), and a job gets the level it needs, no more. The tiers are defined in [Access Control](./access.md).
+## What a bot can reach
 
-Two member lists feed these grants, both on the bot's **Access** tab: **Channel Members** for identities on IM platforms, and **Workspace Members** for registered Memoh users.
+- **Only its own workspace.** Bots can't see each other's files or memory.
+- **Only the channels you connected** on the **Platforms** tab, and only the people [access](./access.md) allows.
+- **Only the permission level each person was given**: chat, read files, write files, run commands, or manage.
 
 ## When it asks you
 
-Write and execute tool calls can require human approval, controlled per bot on its **Tool Approval** tab. When a tool is set to require confirmation, the flow is:
+On the bot's **Tool Approval** tab, choose which tools need your confirmation. When one of them comes up:
 
-1. The bot proposes the action — the specific tool call, before anything runs.
+1. The bot shows you the exact action before anything runs.
 2. You approve or reject it.
-3. Only an approved call executes; a rejected one never runs.
+3. Only approved actions run.
 
-Approval always happens before the action, so reviewing the request is your moment of control, not damage control. A pending request can also time out rather than wait forever; if you missed one, ask the bot to try the action again.
+Approval requests can time out. If you missed one, ask the bot to try again.
 
-::: tip More gates, if you want them
-Beyond the Tool Approval settings, a [hook](./hooks.md) matched on an event can itself request human approval — useful for guarding one specific command pattern rather than a whole tool.
-:::
+For finer control, a [hook](./hooks.md) can request approval for one specific pattern:
+
+```text
+Add a hook that asks for my approval before any command that deletes files.
+```
 
 ## Keep these behind approval
 
-These are recommendations, not defaults Memoh enforces; treat them as a sensible starting point:
+These are recommendations. Memoh doesn't enforce them for you.
 
-- **Messages that leave the workspace** — anything sent to other people or posted publicly.
-- **Deleting or overwriting files**, especially ones the bot did not create.
-- **Installs and long-running commands** in the workspace.
-- **Anything that spends money or touches production.**
+- Messages to other people and public posts
+- Deleting or overwriting files the bot didn't create
+- Installs and long-running commands
+- Anything that spends money or touches production
 
-Actions that stay inside the bot's own workspace (drafting, organizing, reading) are the ones worth freeing from approval first. For how this fits a routine's lifecycle, from the first read-only run to widened permissions, see [Working with Bots](./working-with-bots.md).
+Tasks that stay inside the workspace, such as drafting, organizing, and reading, are the first ones to let run without approval.
 
-## Takeover and credentials
+## Passwords and sign-ins
 
-When a bot working in its visible desktop hits a login wall or a CAPTCHA, you take over the screen and type the password, passkey, or one-time code yourself, then hand control back. The credential goes from your keyboard into the site — you never have to tell it to the bot.
+- **Websites**: when the bot hits a login, you [take over](./container.md#watch-and-take-over) the browser and type the password yourself. The bot never sees it.
+- **Apps and MCP servers**: the bot sends you an authorization link or a **Settings** link. Never paste keys into chat.
 
-The browser session stays in that workspace afterwards, so later tasks remain signed in without repeating the takeover. See [Browser / Computer Use](./browser-computer-use.md) and [Quick Start](./quick-start.md#step-5-let-it-use-the-workspace-and-browser).
-
-## An honest boundary note
-
-::: warning What approval does not do
-An approval gates the proposed action — it does not undo work that already ran, and it cannot retract a message that was already sent. Rejecting a request stops that request; it is not a rollback button.
+::: warning Approval isn't undo
+Approval happens before an action. It can't reverse work that already ran or recall a message that was already sent. Grant the minimum access, review a few runs, and then give the bot more room. Trust a bot the way you'd trust a new teammate: step by step.
 :::
-
-That is why the durable habit is the one from [Access Control](./access.md): grant the minimum tier the job needs, review a few runs, and widen afterwards. Trust in a bot is built the same way as trust in a new teammate: incrementally, on evidence.
