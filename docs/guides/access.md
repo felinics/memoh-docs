@@ -7,8 +7,6 @@ Memoh access control has two layers:
 
 The old ACL rule model still exists, but it is now the advanced engine behind Channel chat access. Most day-to-day changes should start from the bot's **Access** tab, using **Channel Members** and **Workspace Members**.
 
----
-
 ## The Mental Model
 
 | Layer | Identity | Controls |
@@ -19,8 +17,6 @@ The old ACL rule model still exists, but it is now the advanced engine behind Ch
 These layers can be connected by account binding. A workspace user can bind a channel identity from **Profile -> Connected Accounts** by generating a one-time code and sending `/link <code>` to a Memoh bot in IM. After binding, Memoh can tell that the IM identity belongs to that workspace user.
 
 Binding does not grant access by itself. It only connects identities. Permissions still come from Channel Members, Workspace Members, bot ownership, or system admin status.
-
----
 
 ## Quick Start
 
@@ -50,13 +46,11 @@ Whitelist Mode means the ACL default effect is `deny`. Only matching allow rules
 
 Workspace access is for registered Memoh users. It is separate from IM chat access unless the user links their IM identity.
 
----
-
 ## Channel Members
 
 Channel Members is the IM-side access surface.
 
-Each row represents a **channel identity** — one Telegram user or Discord member — or a **group** (see below). Members are added from the inline picker in the card header; identity and group candidates appear in the same dropdown, grouped by section. A row can have two independent permissions:
+Each row represents a **channel identity** (one Telegram user or Discord member) or a **group** (see below). Members are added from the inline picker in the card header; identity and group candidates appear in the same dropdown, grouped by section. A row can have two independent permissions:
 
 | Permission | Meaning |
 |------------|---------|
@@ -89,9 +83,9 @@ Manage is used by IM commands. It lets a channel identity act as a bot manager f
 
 Besides individual identities, you can add an entire **group chat** as a member row. Group candidates come from conversations the bot has observed on its channels, and rows carry a "Group" badge.
 
-- A group row's **Chat** checkbox means "everyone in this group" — in Whitelist Mode it allows the whole group to trigger the bot, in Blacklist Mode it blocks the whole group.
+- A group row's **Chat** checkbox means "everyone in this group": in Whitelist Mode it allows the whole group to trigger the bot, in Blacklist Mode it blocks the whole group.
 - **Manage is not available for groups.** Managers are always individual channel identities.
-- Rules that combine both — "this person, in this group" — are still possible through the advanced ACL rules.
+- Rules that combine both ("this person, in this group") are still possible through the advanced ACL rules.
 
 ### Platform Members
 
@@ -104,8 +98,6 @@ When the linked workspace member has **Manage** in Workspace Members, the channe
 - **Reset to inherited** removes the local override and follows Workspace Members again
 
 Only local-only channel rows can be removed from Channel Members. Platform member rows come from their workspace binding and are managed by permissions or by disconnecting the binding.
-
----
 
 ## Workspace Members
 
@@ -132,8 +124,6 @@ Workspace Manage also flows into Channel Members for linked channel identities. 
 
 Workspace **Can chat** is not the same as Channel **Chat**. Workspace permissions authorize app and workspace APIs; Channel Chat authorizes IM inbound messages through the ACL engine.
 
----
-
 ## Linking Channel Identities
 
 Users link IM identities from **Profile -> Connected Accounts**:
@@ -151,8 +141,6 @@ Important details:
 - binding does not grant Chat or Manage by itself
 
 After linking, Workspace Manage can be inherited by the matching Channel Members row.
-
----
 
 ## Access Mode And Advanced ACL Rules
 
@@ -185,8 +173,6 @@ The rule target handles platform filtering. Source scope handles conversation an
 
 Unlike older ACL documentation, current versions do not expose manual rule priority or drag-to-reorder behavior. Think in terms of the current default mode plus matching opposite-effect rules.
 
----
-
 ## Creation Presets
 
 When creating a bot, the ACL preset only initializes Channel Chat behavior. You can change it later from **Channel Members**.
@@ -200,8 +186,6 @@ When creating a bot, the ACL preset only initializes Channel Chat behavior. You 
 | `deny_all` | Default effect `deny`; no extra allow rules |
 
 Presets do not configure Workspace Members and do not create account bindings.
-
----
 
 ## Examples
 
@@ -220,8 +204,6 @@ Use **Workspace Members**. Add specific users or Everyone, then choose `Can chat
 ### Workspace Manager Also Manages From Telegram
 
 Grant the user **Can manage** in Workspace Members. Ask them to link their Telegram account with `/link <code>`. Their Telegram identity will inherit Manage in Channel Members. If you need to disable Telegram-side management for that identity only, turn off Manage in Channel Members to create a local override.
-
----
 
 ## Debugging
 

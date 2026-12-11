@@ -31,7 +31,7 @@ In Memoh:
 3. Fill in **App Key** and **App Secret**.
 4. Click **Save and Enable**.
 
-Memoh maintains the DingTalk Stream connection automatically — there is no webhook callback URL to paste.
+Memoh maintains the DingTalk Stream connection automatically, so there is no webhook callback URL to paste.
 
 ## Credentials
 

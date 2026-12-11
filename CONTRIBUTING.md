@@ -18,7 +18,7 @@ The table below lists English/Chinese; for Japanese, use the product's `ja.json`
 |---------|------|----------------|
 | Bot | Bot | - |
 | bot (prose) | Bot | - |
-| workspace | 工作区 | `bots.tabs.container` |
+| workspace | workspace | `bots.tabs.container` |
 | Platforms tab | 平台 | `bots.tabs.channels` |
 | General tab | 通用 | `bots.tabs.general` |
 | Desktop tab | 桌面 | `bots.tabs.desktop` |
@@ -97,7 +97,7 @@ It must pass. It verifies that every page under `docs/` has its mirror under `do
 |---------|------|----------------|
 | Bot | Bot | - |
 | bot (prose) | Bot | - |
-| workspace | 工作区 | `bots.tabs.container` |
+| workspace | workspace | `bots.tabs.container` |
 | Platforms tab | 平台 | `bots.tabs.channels` |
 | General tab | 通用 | `bots.tabs.general` |
 | Desktop tab | 桌面 | `bots.tabs.desktop` |

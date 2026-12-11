@@ -14,7 +14,7 @@ const references = [
       { text: 'Сессии', link: '/ru/guides/sessions.md' },
       { text: 'Файлы', link: '/ru/guides/files.md' },
       { text: 'Слэш-команды', link: '/ru/guides/slash-commands.md' },
-      { text: 'Настольное приложение', link: '/ru/self-hosted/desktop.md' },
+      { text: 'Настольное приложение', link: '/ru/guides/desktop.md' },
       {
         text: 'Каналы',
         collapsed: true,
@@ -38,12 +38,13 @@ const references = [
     items: [
       { text: 'Выбор расширения', link: '/ru/guides/extensions.md' },
       { text: 'Agents / ACP', link: '/ru/guides/acp.md' },
-      { text: 'Подтверждения и доверие', link: '/ru/guides/approvals.md' },
+      { text: 'Границы ответственности', link: '/ru/guides/approvals.md' },
       { text: 'Контроль доступа', link: '/ru/guides/access.md' },
       { text: 'Рабочее пространство', link: '/ru/guides/container.md' },
       { text: 'Browser / Computer Use', link: '/ru/guides/browser-computer-use.md' },
       { text: 'Навыки', link: '/ru/guides/skills.md' },
       { text: 'Supermarket', link: '/ru/guides/supermarket.md' },
+      { text: 'Коннекторы (Connect-It)', link: '/ru/guides/connectors.md' },
       { text: 'Hooks', link: '/ru/guides/hooks.md' },
       { text: 'MCP', link: '/ru/guides/mcp.md' },
       { text: 'Долговременная память', link: '/ru/guides/memory.md' },
@@ -56,18 +57,17 @@ const references = [
     ],
   },
   {
-    text: 'Развёртывание',
+    text: 'Приложение',
     items: [
-      { text: 'Обзор', link: '/ru/self-hosted/' },
-      { text: 'Server Deploy', link: '/ru/self-hosted/docker.md' },
-      { text: 'Бэкенды рабочих пространств', link: '/ru/self-hosted/workspace-backends.md' },
-      { text: 'Коннекторы (Connect-It)', link: '/ru/self-hosted/connectors.md' },
+      { text: 'Глоссарий', link: '/ru/glossary.md' },
+      { text: 'Обратная связь', link: '/ru/feedback.md' },
     ],
   },
 ]
 
 export const ru = {
+  '/ru/glossary': references,
+  '/ru/feedback': references,
   '/ru/guides/': references,
   '/ru/integrations/': references,
-  '/ru/self-hosted/': references,
 }

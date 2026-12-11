@@ -15,7 +15,7 @@ Connect your Memoh bot to Slack to receive direct messages, join channels and th
 2. Choose the workspace where you want to install the bot.
 
 ::: tip
-Keep the app settings page open — steps 2 through 5 all happen there.
+Keep the app settings page open: steps 2 through 5 all happen there.
 :::
 
 ### 2. In the Slack console, enable Socket Mode
@@ -95,7 +95,7 @@ Invite the bot to a channel and @mention it with `/help`, or send `/help` in a D
 
 ## Group chats
 
-Slack channels are supported. Invite the bot to a public or private channel, then @mention it to talk to it there. Replies can continue in threads — Slack is the only channel with thread support.
+Slack channels are supported. Invite the bot to a public or private channel, then @mention it to talk to it there. Replies can continue in threads. Slack is the only channel with thread support.
 
 ## Disable and rotate credentials
 

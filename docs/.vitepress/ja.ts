@@ -14,7 +14,7 @@ const references = [
       { text: 'セッション', link: '/ja/guides/sessions.md' },
       { text: 'ファイル', link: '/ja/guides/files.md' },
       { text: 'スラッシュコマンド', link: '/ja/guides/slash-commands.md' },
-      { text: 'デスクトップアプリ', link: '/ja/self-hosted/desktop.md' },
+      { text: 'デスクトップアプリ', link: '/ja/guides/desktop.md' },
       {
         text: 'チャネル',
         collapsed: true,
@@ -38,12 +38,13 @@ const references = [
     items: [
       { text: '拡張機能の選び方', link: '/ja/guides/extensions.md' },
       { text: 'Agents / ACP', link: '/ja/guides/acp.md' },
-      { text: '承認と信頼', link: '/ja/guides/approvals.md' },
+      { text: '責任の範囲', link: '/ja/guides/approvals.md' },
       { text: 'アクセス制御', link: '/ja/guides/access.md' },
       { text: 'ワークスペース', link: '/ja/guides/container.md' },
       { text: 'Browser / Computer Use', link: '/ja/guides/browser-computer-use.md' },
       { text: 'スキル', link: '/ja/guides/skills.md' },
       { text: 'マーケットプレイス', link: '/ja/guides/supermarket.md' },
+      { text: 'コネクター（Connect-It）', link: '/ja/guides/connectors.md' },
       { text: 'Hooks', link: '/ja/guides/hooks.md' },
       { text: 'MCP', link: '/ja/guides/mcp.md' },
       { text: '長期メモリ', link: '/ja/guides/memory.md' },
@@ -56,18 +57,17 @@ const references = [
     ],
   },
   {
-    text: 'セルフホスト',
+    text: '付録',
     items: [
-      { text: '概要', link: '/ja/self-hosted/' },
-      { text: 'Server Deploy', link: '/ja/self-hosted/docker.md' },
-      { text: 'Workspace バックエンド', link: '/ja/self-hosted/workspace-backends.md' },
-      { text: 'コネクター（Connect-It）', link: '/ja/self-hosted/connectors.md' },
+      { text: '用語集', link: '/ja/glossary.md' },
+      { text: 'フィードバック', link: '/ja/feedback.md' },
     ],
   },
 ]
 
 export const ja = {
+  '/ja/glossary': references,
+  '/ja/feedback': references,
   '/ja/guides/': references,
   '/ja/integrations/': references,
-  '/ja/self-hosted/': references,
 }

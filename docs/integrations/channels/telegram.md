@@ -1,6 +1,6 @@
 # Telegram Channel Configuration
 
-Connect your Memoh bot to Telegram — one of the most fully supported channels in Memoh, with streaming responses, Markdown formatting, and attachments.
+Connect your Memoh bot to Telegram, one of the most fully supported channels in Memoh, with streaming responses, Markdown formatting, and attachments.
 
 ## Prerequisites
 
@@ -40,6 +40,10 @@ Open a direct chat with your bot in Telegram and send `/help`. If the bot replie
 ## Group chats
 
 Telegram group chats are supported. Add the bot to a group and @mention it by its username to talk to it there.
+
+### Topics {#topics}
+
+In a group with Topics turned on, each topic is its own session with its own history. The bot's replies, attachments, and questions go back to the topic the message came from. Messages in the General topic belong to the group's main session.
 
 ## Disable and rotate credentials
 

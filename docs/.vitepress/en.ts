@@ -14,7 +14,7 @@ const references = [
       { text: 'Sessions', link: '/guides/sessions.md' },
       { text: 'Files', link: '/guides/files.md' },
       { text: 'Slash Commands', link: '/guides/slash-commands.md' },
-      { text: 'Desktop App', link: '/self-hosted/desktop.md' },
+      { text: 'Desktop App', link: '/guides/desktop.md' },
       {
         text: 'Channels',
         collapsed: true,
@@ -38,12 +38,13 @@ const references = [
     items: [
       { text: 'Choosing an Extension', link: '/guides/extensions.md' },
       { text: 'Agents / ACP', link: '/guides/acp.md' },
-      { text: 'Approvals and Trust', link: '/guides/approvals.md' },
+      { text: 'Boundaries of Responsibility', link: '/guides/approvals.md' },
       { text: 'Access Control', link: '/guides/access.md' },
       { text: 'Workspace', link: '/guides/container.md' },
       { text: 'Browser / Computer Use', link: '/guides/browser-computer-use.md' },
       { text: 'Skills', link: '/guides/skills.md' },
       { text: 'Supermarket', link: '/guides/supermarket.md' },
+      { text: 'Connectors (Connect-It)', link: '/guides/connectors.md' },
       { text: 'Hooks', link: '/guides/hooks.md' },
       { text: 'MCP', link: '/guides/mcp.md' },
       { text: 'Long-term Memory', link: '/guides/memory.md' },
@@ -56,18 +57,17 @@ const references = [
     ],
   },
   {
-    text: 'Deployment',
+    text: 'Appendix',
     items: [
-      { text: 'Overview', link: '/self-hosted/' },
-      { text: 'Server Deploy', link: '/self-hosted/docker.md' },
-      { text: 'Workspace Backends', link: '/self-hosted/workspace-backends.md' },
-      { text: 'Connectors (Connect-It)', link: '/self-hosted/connectors.md' },
+      { text: 'Glossary', link: '/glossary.md' },
+      { text: 'Feedback', link: '/feedback.md' },
     ],
   },
 ]
 
 export const en = {
+  '/glossary': references,
+  '/feedback': references,
   '/guides/': references,
   '/integrations/': references,
-  '/self-hosted/': references,
 }

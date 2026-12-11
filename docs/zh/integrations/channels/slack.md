@@ -30,7 +30,7 @@ Memoh 的 Slack 适配走 Socket Mode，所以除 Bot token 外还需要一个 a
 
 在 **OAuth & Permissions** 里加上 Slack 适配需要的 scope：
 
-- `app_mentions:read`：接收频道里对 Bot 的 @
+- `app_mentions:read`：频道里有人 @ Bot 时能收到消息
 - `channels:history`：读公开频道消息
 - `groups:history`：读私有频道消息
 - `im:history`：读 DM
@@ -49,7 +49,7 @@ Memoh 的 Slack 适配走 Socket Mode，所以除 Bot token 外还需要一个 a
 
 ### 4. 在 Slack API 控制台订阅事件
 
-在 **Event Subscriptions** 里开启 bot events，加上 Slack 适配处理的入站事件：
+在 **Event Subscriptions** 里开启 bot events，加上 Slack 适配处理的消息事件：
 
 - `app_mention`
 - `message.channels`
@@ -95,7 +95,7 @@ Memoh 的 Slack 适配走 Socket Mode，所以除 Bot token 外还需要一个 a
 
 ## 群聊
 
-Slack 频道即群聊场景。把 Bot 邀请进公开或私有频道，@它即可对话；回复可以在 thread 里继续，Slack 也是唯一支持 thread 的渠道。
+Slack 频道也可以群聊。把 Bot 邀请进公开或私有频道，@它即可对话；回复可以在 thread 里继续，Slack 也是唯一支持 thread 的渠道。
 
 ## 停用与更换凭据
 

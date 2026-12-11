@@ -1,119 +1,38 @@
 # Context Compaction
 
-**Context Compaction** reduces the prompt footprint of a single conversation session by summarizing older turns and keeping the active context smaller.
+**Context Compaction** keeps a long conversation session within the model's context window by folding older turns into a summary. It changes only what the model is sent: the full messages stay in the session history and in the chat view.
 
 This page is about **session context**, not long-term memory storage. If you want to merge or rewrite stored memories in a memory provider, see [Bot Memory Management](./memory.md).
 
----
+## How Compaction Works {#how-it-works}
 
-## Compaction Is On By Default
+Compaction is automatic and has no settings. Before every model request, including between the steps of a single run, Memoh checks whether the request fits the chat model's context window minus the room reserved for the reply. If it does not, Memoh compacts on the spot and continues the same run. The chat shows **Compacting context…** while it works.
 
-New bots ship with automatic context compaction **enabled and zero-config**. You do not need to pick a threshold, a ratio, or a summarization model — Memoh sizes everything relative to the chat model's `context_window`:
+- One compaction folds everything it can into a single rolling summary, earlier summaries included, so the session carries one summary rather than a stack of them.
+- What the next call needs stays word for word: the message being answered and the most recent complete tool calls with their results, up to about a quarter of the available room (at most 32,000 tokens).
+- A tool call is never separated from its results. Folded tool results stay reachable: the summary keeps references the bot can use to read the original result back.
+- The session's own chat model writes the summary and reuses the provider's prompt cache where it can. OpenAI Codex models take part like any other model.
+- History has no time limit. A session that sat idle for days keeps its full context and is compacted only when it no longer fits.
 
-- When the compactable session history passes about **50%** of the model's context window, Memoh compacts in the **background** after the turn.
-- If a session grows past about **75%** before the background pass catches up, Memoh compacts **synchronously** before sending the next turn.
-- Either path aims to bring the raw history back down to about **40%** of the window.
+Compaction applies to web chat sessions, IM channel conversations, and **discuss** conversations.
 
-The only real prerequisite: the bot's chat model must declare a `context_window` in its model settings. Without it, the automatic policy has no budget to work against and never triggers. See [Providers And Models](../integrations/providers/llm.md).
+The one prerequisite: the chat model must declare a **Context Window** in its model settings. Without it, Memoh cannot budget the request, and a run that needs to compact stops with `compaction.model_unavailable`. See [Providers And Models](../integrations/providers/llm.md).
 
-Bots created before this default changed keep their stored settings and behave as configured (see legacy mode below).
+## Edits, Retries, And Forks {#edits-retries-forks}
 
----
+Memoh saves each compaction as a history checkpoint. Editing or retrying a message, or deleting messages, moves the session back to the last checkpoint before that point, so the context never carries a summary of messages that are gone. A forked session starts from the source session's checkpoint at the fork point instead of compacting the same history again. Clearing a session's history also drops its checkpoints.
 
-## Configuration
+## Watch Context Usage {#context-usage}
 
-The bot's compaction settings still exist for tuning and overrides:
+The session status panel and the `/status` slash command show how much of the context window the session uses. Once usage passes 70%, the panel notes that older conversation will be condensed automatically. Context usage is an estimate, so treat the percentages as guidance rather than exact numbers.
 
-| Field | Description |
-|-------|-------------|
-| **Compaction Enabled** | On by default. Turn off to disable automatic compaction for this bot. |
-| **Compaction Threshold** | Input-token threshold. `0` (the default) means the automatic model-relative policy above. A value **greater than 0** switches to the legacy absolute-threshold mode. |
-| **Compaction Ratio** | How aggressively to reduce the session. Only used in legacy mode — the field is hidden while the threshold is `0`. |
-| **Compaction Model** | Optional dedicated summarization model. Defaults to the chat model; you can clear an override back to **Use chat model (default)**. |
+Sessions that run on an external agent (Codex, Claude Code, Grok Build) are compacted by that agent; use its `/compact` command. See [External Agents / ACP](./acp.md).
 
-### Choosing A Compaction Model
+## Compaction Logs {#compaction-logs}
 
-Any enabled chat model can summarize, with one restriction: the provider must respect output-token limits. **OpenAI Codex models cannot be used as the summarizer** — the model dropdown filters them out.
+On the bot's **Advanced** tab, the **Compaction** section opens **Compaction Logs**: each run with its **Status** (OK, Pending, Error), **Time**, **Duration**, **Error**, and token usage. Use it to confirm that compaction runs or to diagnose a failure.
 
-This matters when a bot's main chat model is a Codex model: automatic compaction quietly stands down because there is nothing valid to inherit. Assign an explicit Compaction Model in that case.
-
----
-
-## Immediate Compaction
-
-You can trigger compaction immediately for the current session in two ways:
-
-### From The Session Status Panel
-
-1. Open the active conversation.
-2. Open the session status panel.
-3. Click **Compact Now**.
-
-The status panel also shows the current context usage, cache hit rate, and used skills, which helps you decide whether compaction is useful right now.
-
-### From Slash Commands
-
-Run:
-
-```text
-/compact
-```
-
-or:
-
-```text
-/compact run
-```
-
-Manual compaction compacts as much of the session as possible (rather than stopping at the automatic target) and bypasses the short cooldown that automatic compaction observes after a failed attempt.
-
----
-
-## What Compaction Preserves
-
-The summarizer works on typed conversation records, which keeps the summary faithful:
-
-- Tool calls and their results are never split apart — a tool exchange either stays in the raw history or is summarized as a whole.
-- Media are summarized as `[image]` / `[file]` markers rather than raw data.
-- Summaries that come back empty, truncated, or not actually smaller than the original are rejected instead of being stored.
-- In sessions that run on multiple workspaces, the summary keeps track of which workspace each part of the conversation happened on.
-
-Compaction applies to normal chat sessions and to **discuss** and pipeline-based conversations as well.
-
----
-
-## Status And Logs
-
-The **Compaction** tab in the bot detail page provides an audit trail for context compaction runs.
-
-Typical fields include:
-
-- **Status** — whether the compaction finished successfully or failed
-- **Summary** — the compacted summary text or a summary preview
-- **Message Count** — how many messages were involved
-- **Started / Completed Time** — when the run happened
-- **Model / Usage** — metadata about the model and token usage when available
-
-The log list is useful when you want to verify that automatic compaction is actually running or diagnose a failure.
-
-### Common Failure Reasons
-
-When compaction cannot run, Memoh reports `compaction.model_unavailable` with a specific reason: the compaction model is not configured, not a chat model, disabled, its provider is disabled, the provider does not support output limits (Codex), or the model has no known context window. `/compact` reports the same conditions inline in chat.
-
----
-
-## Relationship To `context_window`
-
-Memoh tracks the current session against the selected chat model's `context_window`.
-
-You can see this in:
-
-- the app's session status panel
-- the `/status` slash command
-
-Context usage is an estimate (roughly four characters per token), so treat the percentages as guidance rather than exact numbers.
-
----
+If a request still does not fit after compaction, the run stops and asks you to shorten the request, start a new conversation, or switch to a model with a larger context window.
 
 ## Context Compaction vs Memory Compaction
 
@@ -121,17 +40,14 @@ These two features sound similar but solve different problems:
 
 | Feature | Scope | Trigger | Result |
 |---------|-------|---------|--------|
-| **Context Compaction** | One active session | Automatic, session panel, or `/compact` | Summarizes older chat history for future turns |
+| **Context Compaction** | One active session | Automatic, before a request that does not fit | Summarizes older chat history for future requests |
 | **Memory Compaction** | Long-term memory provider | Memory tab | Rewrites stored memory entries |
 
-Use **Context Compaction** when one conversation has become too large.
+Use **Context Compaction** when one conversation has become too large; it happens on its own.
 
 Use **Memory Compaction** when the bot's stored memories themselves have become noisy or redundant.
-
----
 
 ## Next Steps
 
 - To inspect session runtime information, see [Sessions](./sessions.md).
-- To understand slash-triggered compaction, see [Slash Commands](./slash-commands.md).
 - To manage long-term memory instead of session context, see [Bot Memory Management](./memory.md).

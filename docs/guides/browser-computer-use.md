@@ -27,6 +27,30 @@ The main value is not VNC by itself. The important capability is that the worksp
 
 The display runtime installs or uses the workspace desktop, VNC server, browser, and fonts needed for the visible session. Availability depends on the workspace backend and image.
 
+## Work in the remote desktop {#remote-desktop-input}
+
+When you open a bot's desktop in the app, your keyboard and clipboard work with it directly.
+
+### Clipboard {#remote-desktop-clipboard}
+
+Text copies both ways between your computer and the bot's desktop:
+
+- **Remote to local**: Copy text in the desktop (shortcut or an app's menu) and it lands in your local clipboard. This needs the app opened over HTTPS or on localhost, and the browser must allow clipboard access for the site.
+- **Local to remote**: Press your local paste shortcut (Ctrl+V, or ⌘+V on macOS) in the desktop to paste your local clipboard text. Your local clipboard is only sent when you paste.
+- Only text is synced, up to 48 KB per copy or paste. For larger content, copy a smaller selection or move a file through the workspace.
+
+### Input methods {#remote-desktop-ime}
+
+You can type with your local input method (for example Chinese or Japanese input, the emoji picker, or dictation). Candidates are composed locally, and only the confirmed text is sent to the desktop.
+
+### macOS shortcuts {#remote-desktop-macos}
+
+On macOS, the usual editing shortcuts work inside the Linux desktop:
+
+- ⌘+C, ⌘+X, and ⌘+V copy, cut, and paste; other ⌘+letter shortcuts (⌘+A, ⌘+Z, ⌘+S, and so on) are sent as Ctrl+letter.
+- ⌘+← and ⌘+→ jump to the start or end of the line; ⌘+↑ and ⌘+↓ jump to the start or end of the document.
+- ⌘+Backspace deletes to the start of the line; Option+Backspace deletes the previous word.
+
 ## Agent tools
 
 When workspace desktop is enabled, the agent can use browser and computer tools:
@@ -50,4 +74,3 @@ These tools are workspace runtime features. They do not automate the Electron de
 ## Related
 
 - [Bot Workspace Management](./container.md)
-- [Workspace Backends](../self-hosted/workspace-backends.md)
