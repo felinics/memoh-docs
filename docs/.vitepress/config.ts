@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import llmstxt from 'vitepress-plugin-llms'
@@ -19,9 +19,12 @@ function redirectPages(dir = docsDir): string[] {
       return entry.name.startsWith('.') || entry.name === 'public' ? [] : redirectPages(path)
     }
     if (!entry.name.endsWith('.md')) return []
-    return /^---\n(?:[^\n]*\n)*?title: Redirecting\n/.test(readFileSync(path, 'utf8'))
-      ? [relative(docsDir, path)]
-      : []
+    const content = readFileSync(path, 'utf8')
+    const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(content)
+    if (!frontmatter || !/^title: Redirecting$/m.test(frontmatter[1])) return []
+
+    // The plugin expects forward slashes in ignore patterns, including on Windows.
+    return [relative(docsDir, path).split(sep).join('/')]
   })
 }
 
@@ -130,9 +133,8 @@ export default defineConfig({
 
   vite: {
     plugins: [llmstxt({
-      // Each locale maps /guides/, /integrations/ and /self-hosted/ to the same
-      // sidebar object, and the plugin builds the llms.txt table of contents
-      // from every sidebar key, so pass each object once.
+      // Several routes share one sidebar per locale. The plugin expands every
+      // route, so pass each sidebar object only once.
       sidebar: sidebar => [...new Set(Object.values(sidebar ?? {}))].flat(),
       ignoreFilesPerOutput: {
         llmsTxt: llmsIgnoredPages,
