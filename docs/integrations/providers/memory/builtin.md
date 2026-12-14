@@ -5,7 +5,7 @@ description: Where a bot's long-term memory is stored, and how to turn on semant
 
 # Memory providers
 
-A **memory provider** is where a bot's [memory](../../../guides/memory.md) is stored. The **built-in** provider works out of the box and handles:
+A **memory provider** is where a bot's [memory](../../../guides/memory.md) is stored. The **built-in** provider needs no setup and handles:
 
 - saving memories from conversations automatically
 - recalling relevant memories during chat

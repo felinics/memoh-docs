@@ -11,7 +11,7 @@ Connect your Memoh bot to WeChat personal messaging: setup is a QR-code login, w
 
 ## Prerequisites
 
-- WeChat on your phone, signed in to the account the bot will use — you approve the login by scanning a QR code.
+- WeChat on your phone, signed in to the account the bot will use. You approve the login by scanning a QR code.
 
 ## Steps
 
@@ -31,7 +31,7 @@ Once confirmed, Memoh saves the credentials automatically and the channel is ena
 
 ## Credentials
 
-QR login stores the session credentials automatically — there are no fields to fill in. One optional setting is available:
+QR login stores the session credentials automatically, so there are no fields to fill in. One optional setting is available:
 
 | Field | Required | Description |
 |-------|----------|-------------|

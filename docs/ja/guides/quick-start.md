@@ -11,7 +11,7 @@ description: Memoh をインストールして最初の Bot を作り、実際�
 
 [memoh.ai/desktop](https://memoh.ai/desktop) から macOS、Windows、Linux 版の Memoh をダウンロードして開きます。ウェブアプリ [app.memoh.net](https://app.memoh.net) も使えます。
 
-**Memoh Cloud** を選んでサインインするか、アカウントを作成します。ホスト済みモデル（DeepSeek、Kimi、GPT、Claude など）はすぐに使えるので、API Key は要りません。
+**Memoh Cloud** を選んでサインインするか、アカウントを作成します。ホスト済みモデル（DeepSeek、Kimi、GPT、Claude など）はサインインするだけで選べるので、API Key は要りません。
 
 ::: details 自分の API Key を使う（BYOK）
 **プロバイダー → プロバイダーを追加** を開き、テンプレート（OpenAI、Anthropic、Gemini、DeepSeek、OpenRouter など）を選んでキーを貼り付けます。モデル一覧を同期し、Bot の **一般** タブでモデルを選びます。使用料はそのプロバイダーから直接請求されます。[モデル](../integrations/providers/llm.md) を参照してください。

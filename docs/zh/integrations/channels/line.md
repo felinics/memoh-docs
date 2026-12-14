@@ -50,7 +50,7 @@ https://<公网 base>/channels/line/webhook/<config_id>
 
 两种注册方式:
 
-- 点 **Set in LINE**——Memoh 直接通过 Messaging API 把地址写进 LINE channel。有未保存的改动会先报错,保存了再点。
+- 点 **Set in LINE**，Memoh 直接通过 Messaging API 把地址写进 LINE channel。有未保存的改动会先报错,保存了再点。
 - 或点 **Copy**,到 LINE Developers Console 的 **Messaging API → Webhook URL** 手动粘贴。
 
 最后在 LINE Developers Console 里确认该 channel 的 **Use webhook** 已打开。

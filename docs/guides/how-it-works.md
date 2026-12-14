@@ -42,7 +42,7 @@ The Memoh app is one way to reach your bot. Connect a bot to Telegram, Slack, Di
 
 ## Capabilities
 
-Out of the box, a bot can read and write files, run code, browse the web, search, remember, schedule work, and message you. You can add more:
+A new bot can already read and write files, run code, browse the web, search, remember, schedule work, and message you. You can add more:
 
 | Add | What it does |
 |---|---|

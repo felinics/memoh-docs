@@ -11,7 +11,7 @@ description: 安装 Memoh，创建第一个 Bot，交给它一个真实任务，
 
 从 [memoh.ai/desktop](https://memoh.ai/desktop) 下载 macOS、Windows 或 Linux 版 Memoh 并打开。也可以直接用网页版 [app.memoh.net](https://app.memoh.net)。
 
-选择 **Memoh Cloud** 并登录，或者注册一个账号。托管模型（DeepSeek、Kimi、GPT、Claude 等）开箱即用，不需要 API Key。
+选择 **Memoh Cloud** 并登录，或者注册一个账号。托管模型（DeepSeek、Kimi、GPT、Claude 等）登录后就能直接选，不需要 API Key。
 
 ::: details 使用自己的 API Key（BYOK）
 打开 **Providers → Add Provider**，选一个模板（OpenAI、Anthropic、Gemini、DeepSeek、OpenRouter 等），粘贴你的 Key。然后同步模型列表，在 Bot 的 **General** 标签页选择模型。这部分用量由你的服务商直接计费。见[模型](../integrations/providers/llm.md)。
