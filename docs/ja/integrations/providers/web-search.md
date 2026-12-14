@@ -6,8 +6,6 @@ Bot に **Search Provider** を接続すると、検索エンジンの API を�
 
 各 Search Provider は、特定の検索 API（Brave、Google など）への接続です。設定して Bot に割り当てると、新しい事実が必要なときにモデルが呼び出します。
 
----
-
 ## サポートされる検索エンジン
 
 サイドバーの **ウェブ検索** ページで検索エンジンを設定します。サポートされるエンジンは次のとおりです。
@@ -22,8 +20,6 @@ Bot に **Search Provider** を接続すると、検索エンジンの API を�
 | **DuckDuckGo** | プライバシー重視 |
 | その他 | Sogou、Serper、Jina、Exa、Bocha、Yandex など |
 
----
-
 ## 作成する
 
 1. サイドバーの **ウェブ検索** を開きます。
@@ -32,16 +28,12 @@ Bot に **Search Provider** を接続すると、検索エンジンの API を�
 
 変更は **Edit**、削除は **Delete** で行います。
 
----
-
 ## Bot に割り当てる
 
 1. **Bots** → Bot
 2. **一般**
 3. **Search Provider** のドロップダウンで選択
 4. 保存
-
----
 
 ## Bot での使われ方
 

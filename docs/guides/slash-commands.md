@@ -4,8 +4,6 @@ Memoh bots support **slash commands** that are intercepted before the LLM runs. 
 
 Slash commands work in channel adapters and in the app's built-in chat. They do not consume model tokens just to parse the command itself.
 
----
-
 ## Command Model
 
 Most commands follow a resource-group pattern:
@@ -33,8 +31,6 @@ Two commands are **top-level** instead of resource groups:
 
 - `/new` — create a new session for the current conversation route
 - `/stop` — abort the currently running generation for the current conversation
-
----
 
 ## Skill Activation And Quick Actions
 
@@ -75,8 +71,6 @@ Examples:
 
 This is the fastest way to discover the exact live command surface for your current Memoh version.
 
----
-
 ## Parsing Rules
 
 Slash commands support a few convenience forms:
@@ -91,15 +85,11 @@ Slash commands support a few convenience forms:
 
 If the text does not resolve to a known command, Memoh treats it as a normal chat message instead of a slash command.
 
----
-
 ## Permissions
 
 Read-only actions are available to users who can already chat with the bot. Write actions such as `set`, `create`, `update`, `delete`, `enable`, and `disable` are **owner-only**.
 
 In `/help` output, owner-only actions are marked with `[owner]`.
-
----
 
 ## Quick Reference
 
@@ -133,8 +123,6 @@ In `/help` output, owner-only actions are marked with `[owner]`.
 | `/language` | View or set the command UI language (`auto`, `en`, `zh`, `ja`) | `show` |
 | `/link <code>` | Link this channel account to your Memoh user with a code generated in the app | `consume` |
 
----
-
 ## Session Commands
 
 ### `/new`
@@ -164,8 +152,6 @@ Stops the current in-progress generation for the current conversation. This is u
 - the bot is still streaming and you already have what you need
 - a tool loop is taking too long
 - you want to interrupt the current turn before sending a follow-up
-
----
 
 ## Status And Inspection Commands
 
@@ -230,8 +216,6 @@ Actions:
 | `providers` | `/email providers` |
 | `bindings` | `/email bindings` |
 | `outbox` | `/email outbox` |
-
----
 
 ## Configuration Commands
 
@@ -319,8 +303,6 @@ Actions:
 | `get` | `/mcp get <name>` | All |
 | `delete` | `/mcp delete <name>` | Owner |
 
----
-
 ## Automation And Filesystem Commands
 
 ### `/schedule`
@@ -379,8 +361,6 @@ Examples:
 ```
 
 Read output is truncated when the file is very large.
-
----
 
 ## Context Compaction Command
 

@@ -9,8 +9,6 @@ To use Memoh effectively, you usually configure:
 
 Chat and embedding providers/models are managed from the **Models** page in the app. Speech models are managed from the **Speech** settings page, and transcription models are managed from the Transcription settings page.
 
----
-
 ## Provider Basics
 
 A **provider** stores connection information for one upstream service, such as:
@@ -72,8 +70,6 @@ Memoh currently supports these client types:
 
 Speech and transcription client types are for audio workflows, not for chat. Configure speech through the **Speech** settings page and transcription through the Transcription settings page. Exact model and voice availability depends on the configured provider template and upstream account.
 
----
-
 ## OAuth-Based Providers
 
 Most provider types use a normal API key. Two notable exceptions are `openai-codex` and `github-copilot`. Both authenticate with **device authorization** through the same flow, and neither shows an API key field:
@@ -108,8 +104,6 @@ For both OAuth providers, the model list is a **managed catalog** fetched live f
 - Models that disappear from the upstream catalog are marked unavailable rather than deleted.
 - Re-importing is an upsert: newly discovered capabilities are filled in without overwriting your own model configuration.
 
----
-
 ## Importing Models
 
 After creating a provider, you can import or add models under it.
@@ -131,8 +125,6 @@ The defaults differ by how the model was created:
 - Models you add **manually** start enabled.
 - Models created by **bulk import** start **disabled**, so importing a large catalog does not flood every picker — enable the ones you actually want to expose.
 
----
-
 ## Model Types
 
 Memoh distinguishes four model types:
@@ -149,8 +141,6 @@ Important distinction:
 - The **Models** page is primarily where you manage `chat` and `embedding` models.
 - `speech` models are exposed through the **Speech** settings page.
 - `transcription` models are exposed through the Transcription settings page.
-
----
 
 ## Chat Model Configuration
 
@@ -194,8 +184,6 @@ Memoh now lets you assign an **Image Generation Model** to a bot. This model mus
 
 That keeps image generation separate from your default chat model when needed.
 
----
-
 ## Embedding Models
 
 Embedding models are used for semantic indexing and retrieval.
@@ -207,8 +195,6 @@ The required field is:
 | **Dimensions** | Vector size for the embedding output, such as `1536`. |
 
 Use embedding models with memory providers or any feature that relies on vector search.
-
----
 
 ## Speech And Transcription Models
 
@@ -236,8 +222,6 @@ Transcription models are managed from the Transcription settings page. Current t
 
 This separation matters because audio models have provider-specific voice, format, speed, pitch, language, and recognition settings that do not apply to chat or embedding models.
 
----
-
 ## Recommended Mental Model
 
 For most bots, think in terms of parallel model roles:
@@ -247,8 +231,6 @@ For most bots, think in terms of parallel model roles:
 - **Speech / transcription / image models** for side capabilities such as TTS, speech-to-text, and image generation
 
 You do not need to force one model to do everything.
-
----
 
 ## Next Steps
 
