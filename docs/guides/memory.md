@@ -31,7 +31,7 @@ That's outdated. I moved to Shenzhen. Update it.
 ```
 
 ```text
-Forget everything about the old pricing plan.
+Delete everything about the old pricing plan.
 ```
 
 ## In the app
