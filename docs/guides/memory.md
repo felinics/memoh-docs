@@ -27,7 +27,7 @@ What do you remember about me?
 ```
 
 ```text
-That's outdated. I moved to Berlin. Update it.
+That's outdated. I moved to Shenzhen. Update it.
 ```
 
 ```text
