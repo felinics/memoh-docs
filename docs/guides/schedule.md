@@ -7,7 +7,7 @@ description: Turn any task into one that runs on its own. Just describe when and
 
 A scheduled task runs on its own at the times you choose, even when your computer is off. Each run starts the bot with your instruction, and it uses its usual tools, skills, and memory.
 
-**You don't need cron or a form. Describe the task and the bot creates the schedule.**
+**Describe the task and the bot creates the schedule.**
 
 ## Create one
 
