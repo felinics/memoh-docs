@@ -28,10 +28,6 @@ On the 1st of every month at 9:00, total last month's invoices in
 invoices/ and send me the sheet.
 ```
 
-```text
-Remind me tomorrow at 14:30 to call the bank. Only once.
-```
-
 The bot confirms the name, the schedule, and when it runs next. Times use the bot's timezone, which you can set on the **General** tab.
 
 ::: tip Get it right once, then schedule it
