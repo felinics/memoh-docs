@@ -163,7 +163,7 @@ Learn more: [Coding agents](./acp.md)
 
 ## Things you still do in the app
 
-A few actions require you to be present, so a prompt can only take you as far as the right screen:
+A few actions require you to be present, so a prompt can only take you as far as the right screen. These include, but aren't limited to:
 
 - **Signing in** to a website, OAuth app, or coding agent. The bot gives you a link or opens the page, and you finish the step yourself.
 - **Entering API keys and secrets.** Add these in **Settings** or on the relevant tab, never in chat.
