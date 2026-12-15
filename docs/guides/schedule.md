@@ -58,7 +58,7 @@ Stop the flight watch after 10 more runs.
 ```
 
 ```text
-Delete the reminder about the bank.
+Delete the monthly invoice task.
 ```
 
 You can also use the bot's **Schedule** tab to see every task, its run count, and logs. Each run gets its own **Schedule** session in the sidebar, so you can read exactly what happened.
