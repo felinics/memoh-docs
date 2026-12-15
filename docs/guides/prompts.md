@@ -98,7 +98,7 @@ Remember: I prefer short answers and metric units.
 ```
 
 ```text
-What do you remember about my <project>? Delete anything that's outdated.
+Save this rule to your global configuration.
 ```
 
 Learn more: [Memory](./memory.md)
