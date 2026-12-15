@@ -45,4 +45,4 @@ The bot sets up the schedule itself. There's no form to fill in and no cron synt
 
 ## Get help
 
-For plans, credits, billing, and account questions, or to reach the Memoh team, visit the [Help Center](https://memoh.ai/help).
+For plans, credits, billing, accounts, and anything else that comes up while using Memoh, or to reach the Memoh team, visit the [Help Center](https://memoh.ai/help).

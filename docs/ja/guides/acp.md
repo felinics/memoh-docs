@@ -1,25 +1,34 @@
 ---
 title: コーディングエージェント
-description: 自分のサブスクリプションを使って、Bot のワークスペースで Claude Code や Codex を動かします。
+description: 自分のサブスクリプションを使って、Bot のワークスペースで Claude Code、Codex、Grok Build を動かします。
 ---
 
 # コーディングエージェント
 
-Memoh では、Bot のクラウドコンピューターの中で **Claude Code** と **Codex** を動かせます。Bot と同じファイルを扱いつつ、そのセッションは普段のチャットとは分かれています。Memoh は Agent Client Protocol（ACP）でこれらに接続します。
+Memoh では、Bot のクラウドコンピューターの中で **Claude Code**、**Codex**、**Grok Build** を動かせます。Bot と同じファイルを扱いつつ、そのセッションは普段のチャットとは分かれています。Memoh は Agent Client Protocol（ACP）でこれらに接続します。
 
 ## 設定する
 
 1. Bot の **エージェント** タブを開き、エージェントをオンにします。
 2. その設定を開き、サインイン方法を選びます。
 
-| エージェント | API Key | サインイン | Self-managed |
-|---|---|---|---|
-| **Codex** | ✅ | ChatGPT（デバイスコードを使用） | ✅ |
-| **Claude Code** | ✅ | `claude setup-token` で得たトークンを貼り付け | ✅ |
+| エージェント | API Key | アカウントでサインイン |
+|---|---|---|
+| **Codex** | OpenAI | ChatGPT アカウント（デバイスコード） |
+| **Claude Code** | Anthropic | Claude アカウント（認証コード） |
+| **Grok Build** | xAI | Grok アカウント（デバイスコード） |
 
 3. 保存します。緑の点が表示されれば準備完了です。**Needs setup** と表示される場合は、資格情報がまだ足りません。
 
-Codex では **Use Device Code** を選び、表示される OpenAI のページで承認します。コードはそのページでのみ入力してください。
+アカウントでのサインインはエージェント自身のワークスペースで行われ、ログイン情報はエージェントの CLI が保持します。Memoh は保存しません。Codex と Grok Build はワンタイムコードを表示します。Codex のコードは表示された OpenAI のページでのみ入力し、Grok のコードは表示された accounts.x.ai のページでのみ確認してください。Claude Code では認証ページを開いてサインインし、認証コードを貼り付けます。
+
+### Grok Build {#grok-build}
+
+Memoh は `grok` CLI を ACP モードで動かすため、アダプターは不要です。
+
+- コマンド：`status`（セッションのモデルとコンテキスト使用量）と `compact`。
+- 会話をフォークできるのは最新のターンからだけです。
+- 権限モード：**毎回確認**（デフォルト）、**自動判断**、**すべて承認**。Memoh 自身のツール権限は引き続き適用されます。
 
 ## 使う
 

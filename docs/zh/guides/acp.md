@@ -1,25 +1,34 @@
 ---
 title: 编程 Agent
-description: 用你自己的订阅，在 Bot 的工作区里运行 Claude Code 或 Codex。
+description: 用你自己的订阅，在 Bot 的工作区里运行 Claude Code、Codex 或 Grok Build。
 ---
 
 # 编程 Agent
 
-Memoh 可以在 Bot 的云电脑里运行 **Claude Code** 和 **Codex**。它们和 Bot 操作同一批文件，但会话和你的日常聊天分开。Memoh 通过 Agent Client Protocol（ACP）连接它们。
+Memoh 可以在 Bot 的云电脑里运行 **Claude Code**、**Codex** 和 **Grok Build**。它们和 Bot 操作同一批文件，但会话和你的日常聊天分开。Memoh 通过 Agent Client Protocol（ACP）连接它们。
 
 ## 设置
 
 1. 打开 Bot 的 **Agents** 标签页，开启一个 Agent。
 2. 打开它的设置，选择登录方式：
 
-| Agent | API Key | 登录 | 自行管理 |
-|---|---|---|---|
-| **Codex** | ✅ | ChatGPT，使用设备码 | ✅ |
-| **Claude Code** | ✅ | 粘贴 `claude setup-token` 生成的 token | ✅ |
+| Agent | API Key | 账号登录 |
+|---|---|---|
+| **Codex** | OpenAI | ChatGPT 账号，使用设备码 |
+| **Claude Code** | Anthropic | Claude 账号，使用授权码 |
+| **Grok Build** | xAI | Grok 账号，使用设备码 |
 
 3. 保存。绿点表示 Agent 已就绪。**Needs setup** 表示还缺凭据。
 
-Codex 选择 **Use Device Code**，然后在弹出的 OpenAI 页面上批准。设备码只在那个页面输入。
+账号登录在 Agent 自己的工作区里完成，登录状态由 Agent 的 CLI 保存，Memoh 不保存。Codex 和 Grok Build 会显示一次性代码：Codex 的代码只在显示的 OpenAI 页面上输入，Grok 的代码只在显示的 accounts.x.ai 页面上确认。Claude Code 则打开授权页登录，再把授权码粘贴回来。
+
+### Grok Build {#grok-build}
+
+Memoh 以 ACP 模式运行 `grok` CLI，不需要 adapter。
+
+- 命令：`status`（查看会话的模型和上下文用量）和 `compact`。
+- 只能从最新一轮分叉对话。
+- 权限模式：**每次询问**（默认）、**自动判断** 和 **全部批准**。Memoh 自己的工具权限仍然生效。
 
 ## 使用
 

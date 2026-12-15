@@ -45,4 +45,4 @@ Bot とは同僚と話すように話しかけます。Memoh アプリでも、T
 
 ## ヘルプ
 
-プラン、credits、課金、アカウントに関する質問や Memoh チームへの連絡は、[ヘルプセンター](https://memoh.ai/help) をご覧ください。
+プラン、credits、課金、アカウントのほか、Memoh を使っていて困ったことや Memoh チームへの連絡は、[ヘルプセンター](https://memoh.ai/help) をご覧ください。
