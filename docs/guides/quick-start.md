@@ -30,6 +30,13 @@ Remember this.
 
 A bot with one clear job builds up more useful context than a do-everything helper. When you have a different job with different sources or permissions, [create another bot](./working-with-bots.md#one-bot-per-job).
 
+Not sure how to describe the job? Ask the bot to help:
+
+```text
+I'd like to give you a job, but I'm not sure how to describe it. Ask me
+questions, one at a time, until we have a job description I'm happy with.
+```
+
 ## 3. Hand it a first task
 
 Ask the way you'd ask a coworker. Say **what you want back**, **which sources to use**, **any limits**, and **when to check with you**.

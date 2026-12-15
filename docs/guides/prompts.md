@@ -41,6 +41,11 @@ launched or repriced this week. Send a short list with links and what it
 means for us.
 ```
 
+```text
+Check whether <claim> is still true. Verify it against the live <page or
+source>, and attach the link or a screenshot as proof.
+```
+
 ## Files and data
 
 ```text
@@ -67,6 +72,12 @@ Fill in this form at <url> with the details in profile.md. Stop before
 submitting and show me a screenshot.
 ```
 
+```text
+Open <url> in the browser and compare it with the attached screenshot,
+which shows the correct layout. List every difference and send screenshots
+as proof.
+```
+
 Learn more: [Cloud computer → Browser and desktop](./container.md#browser-and-desktop)
 
 ## Schedules and automation
@@ -90,6 +101,27 @@ Change the morning digest to 7:30 and stop it after 10 runs.
 ```
 
 Learn more: [Scheduled tasks](./schedule.md)
+
+## Automating a workflow
+
+```text
+This is how I usually <task>: <describe the steps, what you watch for, and
+how you check the result>. Before you begin, restate my goal and process in
+simple English so I can confirm it. Don't start yet.
+```
+
+```text
+I want to automate <goal>, but I'm not sure I've explained everything. Ask
+me questions, one at a time, about how I decide, where I get the
+information, and when you should check with me.
+```
+
+```text
+Review how we handle <task> against my original goal: <goal>. If you see a
+better or faster way to reach it, tell me before changing anything.
+```
+
+Learn more: [Scheduled tasks](./schedule.md) · [Write good requests](./working-with-bots.md)
 
 ## Memory
 
@@ -157,6 +189,11 @@ merge their findings into one report.
 ```text
 Use Claude Code in the workspace to fix the failing tests in <repo>. Show me
 the diff before committing.
+```
+
+```text
+Use Claude Code in the workspace to fix <bug> in <repo>. Reproduce it first,
+then fix it and verify the fix. Show me the output and the diff.
 ```
 
 Learn more: [Coding agents](./acp.md)
