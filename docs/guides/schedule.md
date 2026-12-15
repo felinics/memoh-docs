@@ -31,7 +31,7 @@ invoices/ and send me the sheet.
 The bot confirms the name, the schedule, and when it runs next. Times use the bot's timezone, which you can set on the **General** tab.
 
 ::: tip Get it right once, then schedule it
-Do the task by hand in chat first. When the result looks right, say *"Do this every Monday at 9:00."* The bot reuses what worked.
+Start with the goal: what should be true when the task is done? The steps you follow today are only one way to get there, and the bot may find a better one. If the task is hard to describe, put everything you know in one long message: the steps you take, what you watch out for, where the information comes from, and how you check the result. Don't worry about organizing it first. Or ask the bot to interview you, one question at a time. Do the task by hand in chat, and when the result looks right, say *"Do this every Monday at 9:00."* The bot reuses what worked.
 :::
 
 ## When you hear from it

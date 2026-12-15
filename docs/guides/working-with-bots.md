@@ -22,7 +22,7 @@ Start with tasks that only read and organize. Review a few results, then let the
 | Part | Ask yourself |
 |---|---|
 | **Outcome** | What should exist when this is done? |
-| **Sources** | Which files, sites, or chats should it use? |
+| **Sources** | Which files, sites, or chats should it use? Can I give it the background up front? |
 | **Limits** | What must it avoid? What needs my OK? |
 | **Checkpoint** | When should it stop and check with me? |
 
@@ -43,6 +43,23 @@ Remove every row with an empty email column from the CSV I just uploaded. Give m
 :::
 
 Both rewrites do the same three things: they name the sources, set limits on what the bot can do, and make the result easy to check.
+
+Give the bot the context it needs before it starts, not after it gets something wrong. Point it at the files, pages, or earlier results that matter, or ask it to read them first. That way it works from the right material instead of filling gaps with guesses.
+
+## Restate before it starts
+
+For a bigger or less clear task, ask the bot to repeat the request back before it does anything. A misunderstanding is much cheaper to fix before the work starts.
+
+```text
+Before you start, restate in your own words what my goal is and what
+problem I'm trying to solve. Don't start yet.
+```
+
+Correct anything it got wrong, then tell it to go ahead.
+
+## Ask for proof
+
+A bot can say a task is done when it isn't. For anything that matters, ask it to show evidence: a screenshot, the output file, or the command output. When something is broken, ask it to reproduce the problem first, then fix it and verify the fix.
 
 ## Where rules should live
 
