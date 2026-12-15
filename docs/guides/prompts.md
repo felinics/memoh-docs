@@ -94,7 +94,7 @@ Learn more: [Scheduled tasks](./schedule.md)
 ## Memory
 
 ```text
-Remember: I prefer short answers, metric units, and times in GMT+8.
+Remember: I prefer short answers and metric units.
 ```
 
 ```text
