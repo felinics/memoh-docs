@@ -53,7 +53,6 @@ const sidebar = [
     collapsed: true,
     items: [
       { text: 'Модели (BYOK)', link: '/ru/integrations/providers/llm' },
-      { text: 'Веб-поиск', link: '/ru/integrations/providers/web-search' },
       { text: 'Генерация видео', link: '/ru/integrations/providers/video' },
       { text: 'Провайдеры памяти', link: '/ru/integrations/providers/memory/builtin' },
     ],

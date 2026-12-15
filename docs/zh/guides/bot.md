@@ -44,7 +44,7 @@ description: Bot 详情页的每个标签页，以及哪些设置直接开口就
 | **Title Model** | 可选。给会话起名。 |
 | **Image Generation Model** | 可选。必须支持 `image-output`。 |
 | **Memory Provider** | [记忆](./memory.md)存在哪里。 |
-| **Search Provider** | 用于网页搜索。见[网页搜索](../integrations/providers/web-search.md)。 |
+| **Search Provider** | 用于网页搜索。 |
 | **TTS Model** | 可选，语音输出。 |
 | **Timezone** | 定时任务使用。留空则使用你账号的时区。 |
 | **Language** | Bot 的主要语言。 |

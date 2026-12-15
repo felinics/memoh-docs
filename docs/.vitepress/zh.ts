@@ -53,7 +53,6 @@ const sidebar = [
     collapsed: true,
     items: [
       { text: '模型（BYOK）', link: '/zh/integrations/providers/llm' },
-      { text: '网页搜索', link: '/zh/integrations/providers/web-search' },
       { text: '视频生成', link: '/zh/integrations/providers/video' },
       { text: '记忆提供方', link: '/zh/integrations/providers/memory/builtin' },
     ],

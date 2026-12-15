@@ -53,7 +53,6 @@ const sidebar = [
     collapsed: true,
     items: [
       { text: 'モデル（BYOK）', link: '/ja/integrations/providers/llm' },
-      { text: 'ウェブ検索', link: '/ja/integrations/providers/web-search' },
       { text: '動画生成', link: '/ja/integrations/providers/video' },
       { text: 'メモリプロバイダー', link: '/ja/integrations/providers/memory/builtin' },
     ],

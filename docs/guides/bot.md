@@ -44,7 +44,7 @@ You'll also find files, a terminal, and the desktop in the side panel of any cha
 | **Title Model** | Optional. Names your sessions. |
 | **Image Generation Model** | Optional. Must support `image-output`. |
 | **Memory Provider** | Where [memory](./memory.md) is stored. |
-| **Search Provider** | Used for web search. See [Web search](../integrations/providers/web-search.md). |
+| **Search Provider** | Used for web search. |
 | **TTS Model** | Optional voice output. |
 | **Timezone** | Used for schedules. If you leave it empty, your account timezone is used. |
 | **Language** | The bot's main language. |

@@ -44,7 +44,7 @@ description: Bot の詳細ページにある各タブと、頼むだけで変更
 | **Title Model** | 任意。セッションに名前を付けます。 |
 | **Image Generation Model** | 任意。`image-output` に対応している必要があります。 |
 | **Memory Provider** | [メモリ](./memory.md) の保存先。 |
-| **Search Provider** | ウェブ検索に使います。[ウェブ検索](../integrations/providers/web-search.md) を参照してください。 |
+| **Search Provider** | ウェブ検索に使います。 |
 | **TTS Model** | 任意。音声出力に使います。 |
 | **Timezone** | スケジュールに使います。空のままにすると、アカウントのタイムゾーンが使われます。 |
 | **Language** | Bot が主に使う言語。 |
