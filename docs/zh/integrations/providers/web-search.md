@@ -1,4 +1,4 @@
-# 搜索提供方
+# 搜索服务商
 
 给 Bot 接 **Search Provider** 后，它能在对话里**实时**查网，用搜索引擎 API 当工具。
 
@@ -8,25 +8,27 @@
 
 ## 支持哪些
 
-在侧栏 **Search Provider** 页配置搜索引擎。支持的引擎：
+在 **服务商** 页的 **搜索引擎** 标签里配置搜索引擎。支持的引擎：
 
 | 引擎 | 说明 |
 |------|------|
-| **Brave** | 隐私和速度常被提及 |
+| **Brave** | 隐私和性能都好，最推荐 |
 | **Bing** | 覆盖面大 |
 | **Google** | 传统网页搜 |
 | **Tavily** | 偏 AI 研究向 |
 | **SearxNG** | 连接你自己运行的 SearxNG 实例 |
 | **DuckDuckGo** | 偏隐私 |
+| **DeepSeek** | DeepSeek 的搜索 API，填 DeepSeek API Key；接口地址默认 `https://api.deepseek.com/v1/tools/search` |
 | 其它 | 如搜狗、Serper、Jina、Exa、Bocha、Yandex 等 |
 
 ## 建一个
 
-1. 侧栏 **Search Provider**。
-2. **Add Search Provider**。
-3. 填 **Name**、**API Key**，有的引擎还要 **base_url**（如 SearxNG）。
+所有支持的引擎都已列在 **搜索** 下，配置前处于关闭状态。
 
-**Edit** 改、**Delete** 删。
+1. 侧栏打开 **服务商**，切到 **搜索引擎** 标签。
+2. 点要用的引擎。
+3. 填 **API Key**；有的引擎还要 **Base URL** 等设置（如 SearXNG 的实例地址）。
+4. 打开 **启用** 并保存。
 
 ## 绑到 Bot
 
@@ -37,4 +39,4 @@
 
 ## Bot 怎么用
 
-需要**较新、较贴问题**的公开信息时，会走搜索，再把结果融进回答；可多结果综合。具体策略由模型和工具设计决定。
+用户的问题需要较新的公开信息时，Bot 会自动调用绑定的 **Search Provider**，再把搜索结果综合成回答。

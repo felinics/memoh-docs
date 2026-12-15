@@ -26,6 +26,7 @@ Go to **Capabilities** > **Bot** and click **Enable Bot**.
 2. Search for and enable the following permissions (at minimum):
    - `im:message` (receive and send messages)
    - `im:chat` (access group chat information)
+   - `cardkit:card:write` (optional; lets streamed replies type out in the card, see [Formatting and streaming](#streaming))
 3. Click **Apply for Permissions** if required by your organization.
 
 ### 4. In Memoh, add the Feishu channel (default: long connection)
@@ -66,6 +67,7 @@ This mode round-trips between Memoh and the Feishu console: Memoh generates a ca
 | **Inbound Mode** | `websocket` (default, long connection) or `webhook`. |
 | **Encrypt Key** | Webhook mode only; must match your Event Subscriptions settings in the Feishu console. |
 | **Verification Token** | Webhook mode only; must match your Event Subscriptions settings in the Feishu console. |
+| **Stream Replies** | On by default. Updates the reply card in real time as the bot writes. Turn it off to send each reply once it is complete, which makes fewer Feishu Open Platform API calls. |
 
 ## Verify
 
@@ -74,6 +76,12 @@ Open a private chat with the bot in Feishu and send `/help`. If the bot replies 
 ## Group chats
 
 Feishu group chats are supported. Add the bot to a group and @mention it to talk to it there.
+
+## Formatting and streaming {#streaming}
+
+The bot replies with Feishu cards (card JSON 2.0), so Markdown headings, tables, and code blocks render as formatted content.
+
+With **Stream Replies** on, a reply streams into its card through Feishu CardKit and types out as it is generated. If the app lacks the `cardkit:card:write` permission, Memoh updates the card message in place instead and tries CardKit again after 10 minutes. With **Stream Replies** off, the bot sends each reply once, after it finishes.
 
 ## Disable and rotate credentials
 

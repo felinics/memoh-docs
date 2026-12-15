@@ -40,7 +40,7 @@ Besides fixed commands, the slash system can activate the bot's [Skills](./skill
 /<skill-name> [optional prompt]
 ```
 
-- In the **app composer**, typing `/` opens a panel with **Quick actions** (`/help`, `/skill list`, `/new`, `/compact`, `/model`) and the bot's skills. Selecting a skill attaches it as a removable chip; you can also type the form above directly.
+- In the **app composer**, typing `/` opens a panel with **Quick actions** (`/help`, `/skill list`, `/new`, `/model`) and the bot's skills. Selecting a skill attaches it as a removable chip; you can also type the form above directly.
 - In **IM channels**, the same `/<skill-name>` form works, and `/skill list` renders the available skills as tappable buttons.
 - The activated skill's content is injected into the **current turn only**. It does not persist into history, session titles, or memory.
 
@@ -117,7 +117,6 @@ In `/help` output, owner-only actions are marked with `[owner]`.
 | `/fs` | Browse files inside the bot workspace | None |
 | `/status` | Inspect session message/context/cache status | `show` |
 | `/access` | Inspect identity, role, and ACL context | `show` |
-| `/compact` | Trigger immediate session context compaction | `run` |
 | `/context` | Show context window usage for the current session | `show` |
 | `/reasoning` (aliases `/reason`, `/effort`, `/think`) | View or set the reasoning level for this session | `show` |
 | `/language` | View or set the command UI language (`auto`, `en`, `zh`, `ja`) | `show` |

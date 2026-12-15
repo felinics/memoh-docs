@@ -17,11 +17,11 @@
 - 需要时的 base URL
 - API Key 或 OAuth 等凭据
 
-常见有 OpenAI 兼容站、Anthropic、Google、Codex、GitHub Copilot 等。
+常见有 OpenAI 兼容站、Anthropic、Google、Codex、GitHub Copilot、OpenCode Go 等。
 
 ### 新建模型服务商
 
-模型服务商现在从**模板目录**建。模板自带对的 client type、base URL 和一份精选模型清单，通常你只需要填个 API Key。
+在设置侧栏打开 **服务商**。**模型** 标签是一个可搜索的服务商列表，每页 20 张卡片，分三组：
 
 1. 侧栏打开 **Models**。
 2. 点 **Add Provider**，从模板列表里选。列表只显示你还没配过的，可搜索（中文厂商名也能搜到）。
@@ -30,7 +30,13 @@
 
 内置模板包括 OpenAI、Anthropic、Google、OpenRouter、DeepSeek、**智谱 AI（bigmodel.cn）**、Z.AI、Azure OpenAI、Cerebras、Cloudflare、Fireworks、Perplexity、Together 等。注意**智谱 AI**（`open.bigmodel.cn`，国内账号）和 **Z.AI**（`api.z.ai`，国际账号）是两个模板、两套 key 体系，按你的 key 是哪边发的来选。
 
-没有合适模板时，仍可以建全自定义模型服务商。
+1. 点它的卡片。models.dev 收录的服务商会先在详情里预览目录中的模型，这时还没有创建任何东西。
+2. 填 API 密钥；卡片需要时再填接口地址（如 Azure OpenAI、Cloudflare Workers AI）。
+3. 保存或启用。Memoh 创建服务商，并把目录里的模型以停用状态全部导入，要用哪个再开哪个（见下文「模型启用开关」）。
+
+注意 **Zhipu AI**（`open.bigmodel.cn`，国内账号）和 **Z.AI GLM**（`api.z.ai`，国际账号）是两张卡片、两套 key 体系，按你的 key 是哪边发的来选。
+
+页头的 **添加** 按钮打开 **添加服务商** 对话框：可以选一个 **预设**（订阅排在最前），也可以选 **自定义服务商**，自己定客户端类型和接口地址。开着 **自动导入模型** 时，创建后会立刻从服务商拉取模型列表。
 
 常用字段：
 
@@ -51,6 +57,7 @@
 | `google-generative-ai` | Google Gemini |
 | `openai-codex` | Codex / ChatGPT 那套，OAuth |
 | `github-copilot` | Copilot，设备码 OAuth |
+| `opencode-go` | OpenCode Go 订阅，每个模型走 Go 为它提供的协议 |
 | `edge-speech` | Edge 朗读 |
 | `openai-speech` | OpenAI 兼容语音合成 |
 | `openai-transcription` | OpenAI 兼容语音转写 |
@@ -104,15 +111,18 @@
 
 ## 导入模型
 
-建完模型服务商后，可以在它下面导入或手动添加模型。
+建完模型服务商后，可以在它下面导入或手动添加模型。服务商详情页的模型列表上有一个按钮：还没有模型时是 **导入模型**，已有模型后是 **刷新模型**。
 
-典型流程：
+来自 models.dev 目录的服务商，弹窗会让你选模型从哪里来：
 
-1. 选中模型服务商。
-2. 若它能给出模型目录，点 **Import Models**。
-3. 勾选要存进 Memoh 的模型。
+- **从 models.dev 目录导入**（默认）：添加你还没有的目录模型，并更新已有模型的参数（上下文窗口、输出上限、推理档位）。
+- **从服务商接口拉取**：直接问服务商自己的 API，适合目录里没收录的模型。
 
-已知上游模型 ID 时，也可以手动添加。
+两种方式下新模型都默认停用，已有模型的启用状态和你自己的设置都会保留。OpenAI Codex 和 GitHub Copilot 的 **刷新模型** 会拉取账号当前能用的模型，并把已不可用的模型从模型选择器里移除。
+
+models.dev 目录由 Memoh 服务端拉取并缓存，浏览器不会直接访问 models.dev。刷新失败时，Memoh 使用缓存的目录并提示你。服务端无法联网时，运维可以在服务端配置里把 `[model_catalog] url` 指向一个镜像。
+
+已知上游模型 ID 时，也可以手动添加。Codex 和 Copilot 例外：它们的模型列表由上游托管。
 
 ### 模型启用开关
 
@@ -136,28 +146,35 @@
 
 ## 聊天模型上要注意的项
 
+添加或编辑聊天模型时，主要字段有：
+
 | 字段 | 说明 |
 |------|------|
-| **Model ID** | 上游真实 id，如 `gpt-4o`。 |
-| **Name** | 界面展示名。 |
-| **Description** | 可选说明文字，模型列表里悬停可见，选择器里还能按它搜。 |
-| **Compatibilities** | 如 `vision`、`tool-call`、`image-output`、`reasoning`。 |
-| **Context Window** | 粗算上下文上限。 |
+| **模型 ID** | 上游真实 id，如 `gpt-4o`。 |
+| **显示名称** | 界面展示名。 |
+| **模型说明** | 可选说明文字，模型列表里悬停可见，选择器里还能按它搜。 |
+| **输入** / **输出** | 模型接受和产出的模态：文本、图片、音频、视频、PDF。输入含图片表示能看图，输出含图片表示能出图。 |
+| **能力** | **工具调用**、**结构化输出**、**推理**。 |
+| **上下文窗口** | 模型的上下文上限。 |
+| **最大输出 Token** | 可选，模型的输出 token 上限。 |
 
-### 兼容性
+从目录导入的模型会自带这些字段。
 
-| 标记 | 含义 |
-|------|------|
-| `vision` | 能吃图 |
-| `tool-call` | 能调工具 |
-| `image-output` | 能出图 |
-| `reasoning` | 有显式推理/档位 |
+### 推理设置 {#reasoning-settings}
 
-有推理时可能还带 `reasoning_efforts`：`none`、`low`…`xhigh` 等。
+打开 **推理** 后，下面这些设置描述怎么控制这个模型：
+
+- **支持的推理强度**：聊天里能选的档位，从 `minimal`、`low`、`medium`、`high`、`xhigh` 到 `max`。聊天只给出模型声明过的档位。
+- **可以开关推理**：聊天里是否为这个模型显示开关。
+- **请求形式**：强度档位、Token 预算、仅开关或自适应；选 **自动** 时按模型判断。
+- **推理预算范围**：按预算推理的模型的最小和最大思考 token。
+- **默认推理** 与 **默认强度**：模型第一次被选中时用的设置，之后以聊天或 Bot 的设置为准。
+
+打开了推理、却既没有强度也没有开关的模型会一直推理，聊天里不显示它的推理控制。
 
 ### `context_window`
 
-Memoh 用来：
+`context_window` 很重要，Memoh 用它来：
 
 - 在网页上算当前会话占了多少上下文
 - 驱动 `/status` 等
@@ -184,7 +201,7 @@ Embedding 模型用于语义索引与检索。
 
 ## 语音合成与转写模型
 
-语音合成在 **语音合成** 设置页 配，不跟普通 chat 模型服务商混流。当前语音合成类别包括：
+语音合成在 **语音合成** 设置页 配，不走普通的 chat 服务商流程。当前语音合成类别包括：
 
 - Edge：`edge-speech`
 - OpenAI 兼容：`openai-speech`
@@ -212,12 +229,12 @@ Embedding 模型用于语义索引与检索。
 
 - **Chat**：日常说人话
 - **Embedding**：记忆
-- **Speech / Transcription / 生图模型**：边能力
+- **Speech / Transcription / 生图模型**：负责朗读、转写、生图这类外围能力
 
 不必强行一模型全包。
 
 ## 接下来
 
 - 给 Bot 绑聊天、生图、记忆、朗读等：[Bot](../../guides/working-with-bots.md)
-- 配语音提供方与语音模型：**语音合成** 设置页
+- 配语音服务商与语音模型：**语音合成** 设置页
 - 配语音转文字：打开客户端的 Transcription 设置页

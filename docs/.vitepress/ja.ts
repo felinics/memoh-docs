@@ -66,6 +66,8 @@ const sidebar = [
       { text: 'スラッシュコマンド', link: '/ja/guides/slash-commands' },
       { text: 'アクセス制御', link: '/ja/guides/access' },
       { text: 'コンテキスト圧縮', link: '/ja/guides/compaction' },
+      { text: '用語集', link: '/ja/glossary' },
+      { text: 'フィードバック', link: '/ja/feedback' },
     ],
   },
 ]

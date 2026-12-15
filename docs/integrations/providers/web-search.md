@@ -8,7 +8,7 @@ A **Search Provider** is a connection to a specific search API (like Brave, Goog
 
 ## Supported Search Engines
 
-Configure your search engines from the **Search Provider** page in the sidebar.
+Configure your search engines on the **Web Search** tab of the **Providers** page.
 
 | Supported Engines | Notes |
 |-------------------|-------|
@@ -18,18 +18,25 @@ Configure your search engines from the **Search Provider** page in the sidebar.
 | **Tavily** | Designed specifically for AI-powered research. |
 | **SearxNG** | Connect to a SearxNG instance you run yourself. |
 | **DuckDuckGo** | Privacy-focused search. |
+| **DeepSeek** | DeepSeek's search API, with a DeepSeek API key. The base URL defaults to `https://api.deepseek.com/v1/tools/search`. |
 | **Other Providers**| Sogou, Serper, Jina, Exa, Bocha, Yandex. |
 
 ## Configuration Flow
 
-### 1. Adding a Search Provider
+### 1. Setting Up a Search Provider
 
-1. Navigate to the **Search Provider** page from the sidebar.
-2. Click **Add Search Provider**.
-3. Fill in the following:
-    - **Name**: A friendly name (e.g., "My Brave Search").
-    - **API Key**: Your credentials for the specific search engine API.
-    - **Other Parameters**: Depending on the engine, you may need to specify additional settings (e.g., `base_url` for SearxNG).
+Every supported engine is already listed under **Search**, turned off until you configure it.
+
+1. Open **Providers** from the sidebar and switch to the **Web Search** tab.
+2. Click the engine you want.
+3. Fill in its fields:
+    - **API Key**: your credentials for that search API.
+    - **Base URL** and other engine-specific settings where needed (for example, the instance URL for SearXNG).
+4. Turn on **Enable** and save your changes.
+
+### SearXNG Custom Headers {#searxng-headers}
+
+If your SearXNG instance sits behind a proxy that needs authentication, add request headers under **HTTP headers**: click **Add header**, then fill in the header name and value (for example `Authorization` with `Bearer <token>`). Memoh sends these headers with every search request to the instance.
 
 ### 2. Managing Providers
 

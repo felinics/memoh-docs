@@ -66,6 +66,8 @@ const sidebar = [
       { text: 'Слэш-команды', link: '/ru/guides/slash-commands' },
       { text: 'Контроль доступа', link: '/ru/guides/access' },
       { text: 'Сжатие контекста', link: '/ru/guides/compaction' },
+      { text: 'Глоссарий', link: '/ru/glossary' },
+      { text: 'Обратная связь', link: '/ru/feedback' },
     ],
   },
 ]

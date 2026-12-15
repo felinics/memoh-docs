@@ -66,6 +66,8 @@ const sidebar = [
       { text: '斜杠命令', link: '/zh/guides/slash-commands' },
       { text: '访问控制', link: '/zh/guides/access' },
       { text: '上下文压缩', link: '/zh/guides/compaction' },
+      { text: '术语表', link: '/zh/glossary' },
+      { text: '反馈', link: '/zh/feedback' },
     ],
   },
 ]

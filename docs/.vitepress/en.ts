@@ -66,6 +66,8 @@ const sidebar = [
       { text: 'Slash commands', link: '/guides/slash-commands' },
       { text: 'Access control', link: '/guides/access' },
       { text: 'Context compaction', link: '/guides/compaction' },
+      { text: 'Glossary', link: '/glossary' },
+      { text: 'Feedback', link: '/feedback' },
     ],
   },
 ]
