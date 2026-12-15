@@ -5,7 +5,7 @@ description: The native Memoh app for macOS, Windows, and Linux, and how to let 
 
 # Desktop app
 
-Memoh Desktop is the native app for macOS, Windows, and Linux. It works the same as the [web app](https://app.memoh.net), and adds a tray icon, native menus, keyboard shortcuts, and the option to share **this computer** with your bots.
+Memoh Desktop is the native app for macOS, Windows, and Linux. It works the same as the [web app](https://app.memoh.net), and adds native menus, keyboard shortcuts, and the option to share **this computer** with your bots.
 
 ## Install
 

@@ -5,7 +5,7 @@ description: macOS、Windows、Linux 向けのネイティブ Memoh アプリと
 
 # デスクトップアプリ
 
-Memoh Desktop は macOS、Windows、Linux 向けのネイティブアプリです。[ウェブアプリ](https://app.memoh.net) と同じように使え、さらにトレイアイコン、ネイティブメニュー、キーボードショートカット、そして **このコンピューター** を Bot と共有する機能が加わります。
+Memoh Desktop は macOS、Windows、Linux 向けのネイティブアプリです。[ウェブアプリ](https://app.memoh.net) と同じように使え、さらにネイティブメニュー、キーボードショートカット、そして **このコンピューター** を Bot と共有する機能が加わります。
 
 ## インストール
 

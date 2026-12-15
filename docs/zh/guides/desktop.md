@@ -5,7 +5,7 @@ description: Memoh 的 macOS、Windows 和 Linux 原生应用，以及如何让 
 
 # 桌面客户端
 
-Memoh Desktop 是 macOS、Windows 和 Linux 上的原生应用。用起来和[网页版](https://app.memoh.net)一样，另外多了托盘图标、原生菜单、键盘快捷键，还可以把**这台电脑**共享给你的 Bot。
+Memoh Desktop 是 macOS、Windows 和 Linux 上的原生应用。用起来和[网页版](https://app.memoh.net)一样，另外多了原生菜单、键盘快捷键，还可以把**这台电脑**共享给你的 Bot。
 
 ## 安装
 
