@@ -29,7 +29,7 @@ const sidebar = [
       { text: 'Приложения и Supermarket', link: '/ru/guides/supermarket' },
       { text: 'MCP', link: '/ru/guides/mcp' },
       { text: 'Hooks', link: '/ru/guides/hooks' },
-      { text: 'Агенты для кода', link: '/ru/guides/acp' },
+      { text: 'ACP', link: '/ru/guides/acp' },
     ],
   },
   {

@@ -1,9 +1,9 @@
 ---
-title: コーディングエージェント
+title: ACP
 description: 自分のサブスクリプションを使って、Bot のワークスペースで Claude Code、Codex、Grok Build を動かします。
 ---
 
-# コーディングエージェント
+# ACP
 
 Memoh では、Bot のクラウドコンピューターの中で **Claude Code**、**Codex**、**Grok Build** を動かせます。Bot と同じファイルを扱いつつ、そのセッションは普段のチャットとは分かれています。Memoh は Agent Client Protocol（ACP）でこれらに接続します。
 

@@ -29,7 +29,7 @@ const sidebar = [
       { text: '应用与 Supermarket', link: '/zh/guides/supermarket' },
       { text: 'MCP', link: '/zh/guides/mcp' },
       { text: 'Hooks', link: '/zh/guides/hooks' },
-      { text: '编程 Agent', link: '/zh/guides/acp' },
+      { text: 'ACP', link: '/zh/guides/acp' },
     ],
   },
   {

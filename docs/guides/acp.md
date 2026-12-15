@@ -1,9 +1,9 @@
 ---
-title: Coding agents
+title: ACP
 description: Run Claude Code, Codex, or Grok Build inside your bot's workspace, using your own subscription.
 ---
 
-# Coding agents
+# ACP
 
 Memoh can run **Claude Code**, **Codex**, and **Grok Build** inside a bot's cloud computer. They work on the same files as the bot, while their sessions stay separate from your everyday chats. Memoh connects to them through the Agent Client Protocol (ACP).
 

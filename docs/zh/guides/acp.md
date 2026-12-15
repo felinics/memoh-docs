@@ -1,9 +1,9 @@
 ---
-title: 编程 Agent
+title: ACP
 description: 用你自己的订阅，在 Bot 的工作区里运行 Claude Code、Codex 或 Grok Build。
 ---
 
-# 编程 Agent
+# ACP
 
 Memoh 可以在 Bot 的云电脑里运行 **Claude Code**、**Codex** 和 **Grok Build**。它们和 Bot 操作同一批文件，但会话和你的日常聊天分开。Memoh 通过 Agent Client Protocol（ACP）连接它们。
 

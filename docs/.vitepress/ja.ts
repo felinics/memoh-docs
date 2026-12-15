@@ -29,7 +29,7 @@ const sidebar = [
       { text: 'アプリとマーケットプレイス', link: '/ja/guides/supermarket' },
       { text: 'MCP', link: '/ja/guides/mcp' },
       { text: 'Hooks', link: '/ja/guides/hooks' },
-      { text: 'コーディングエージェント', link: '/ja/guides/acp' },
+      { text: 'ACP', link: '/ja/guides/acp' },
     ],
   },
   {

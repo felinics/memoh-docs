@@ -29,7 +29,7 @@ const sidebar = [
       { text: 'Apps & Supermarket', link: '/guides/supermarket' },
       { text: 'MCP', link: '/guides/mcp' },
       { text: 'Hooks', link: '/guides/hooks' },
-      { text: 'Coding agents', link: '/guides/acp' },
+      { text: 'ACP', link: '/guides/acp' },
     ],
   },
   {
