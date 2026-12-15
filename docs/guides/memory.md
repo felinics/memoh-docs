@@ -10,8 +10,8 @@ Memory is what a bot knows about you and its work beyond the current conversatio
 ## Teach it
 
 ```text
-Remember: I'm in GMT+8, I prefer short answers, and every report should
-start with a three-line summary.
+Remember: I prefer short answers, and every report should start with a
+three-line summary.
 ```
 
 ```text
