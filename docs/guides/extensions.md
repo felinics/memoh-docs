@@ -16,4 +16,3 @@ description: Skills, apps, MCP, hooks, and coding agents, and when to use each.
 
 You can combine them. An app can bring skills and connectors together, a hook can guard tools that came from MCP, and a schedule can run a skill.
 
-**Not sure where to start?** Browse the [Supermarket](./supermarket.md). An installed app shows you what a finished setup looks like.

@@ -16,4 +16,3 @@ description: 技能、应用、MCP、Hooks 和编程 Agent，各自什么时候�
 
 它们可以组合使用。一个应用可以同时带来技能和连接器，hook 可以守住来自 MCP 的工具，定时任务可以运行某个技能。
 
-**不知道从哪开始？** 去逛逛 [Supermarket](./supermarket.md)。装好的应用会告诉你一套完整的配置长什么样。
