@@ -235,7 +235,7 @@ Supported `update` options:
 |--------|-------------|
 | `--language` | Bot language, such as `en` or `zh` |
 | `--acl_default_effect` | `allow` or `deny` |
-| `--reasoning_effort` | Effort level such as `low`, `medium`, `high`, `xhigh`. Usable values depend on the selected model's declared reasoning efforts |
+| `--reasoning_effort` | Effort level such as `low`, `medium`, `high`, `xhigh`; usable values depend on the selected model's declared reasoning efforts |
 | `--chat_model_id` | Chat model UUID |
 
 Example:
@@ -338,7 +338,7 @@ Actions:
 |--------|-------|
 | `list` | `/skill` or `/skill list` |
 
-To activate a skill for one turn, use `/<skill-name> [prompt]`. See [Skill Activation And Quick Actions](#skill-activation-and-quick-actions).
+To activate a skill for one turn, use `/<skill-name> [prompt]` (see [Skill Activation And Quick Actions](#skill-activation-and-quick-actions)).
 
 ### `/fs`
 
@@ -361,3 +361,19 @@ Examples:
 
 Read output is truncated when the file is very large.
 
+## Context Compaction Command
+
+### `/compact`
+
+Triggers immediate **session context compaction** for the current session. This is different from memory compaction:
+
+- **context compaction** reduces the active prompt/history footprint of one session
+- **memory compaction** rewrites long-term memory entries in the memory provider
+
+Actions:
+
+| Action | Usage |
+|--------|-------|
+| `run` | `/compact` or `/compact run` |
+
+Use this when the current conversation has grown long and you want Memoh to summarize older turns before continuing. See [Context Compaction](./compaction.md).

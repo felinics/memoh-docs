@@ -1,10 +1,10 @@
 ---
 title: Memoh Documentation
-description: Learn Memoh, connect external systems, and bring your bots to the platforms you already use.
+description: Give your AI a computer of its own. Learn Memoh, hand off real work, and set most things up just by asking.
 ---
 
 # Memoh Documentation
 
-Learn Memoh, connect external systems, and bring your bots to the platforms you already use.
+Give your AI a computer of its own. Hand it real work, and set most things up just by asking.
 
 <DocsHome locale="en" />

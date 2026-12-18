@@ -1,55 +1,50 @@
-# Bot Files Management
+---
+title: Files
+description: Give files to your bot, get results back, and browse its workspace.
+---
 
-Every Memoh bot has its own workspace filesystem. In server deployments this usually lives inside the bot's container-backed workspace; in trusted desktop/local mode it may be a local workspace directory. You can manage this filesystem directly from the **Files** tab in the bot detail page.
+# Files
 
-## Operations
+Everything a bot reads or creates lives in its workspace under `/data`, and it stays there across sessions.
 
-The **FileManager** component provides a familiar file-browsing experience with a toolbar, directory tree, and integrated editor.
+## Give the bot files
 
-### Browsing and Navigation
+- **Attach** files to a chat message in the app or on a chat platform.
+- **Upload** on the **Files** tab or in the chat side panel.
+- **Point to a link** and ask the bot to download it.
 
-- **Breadcrumb Navigation**: Quickly move between parent directories.
-- **Refresh**: Reload the file list to see the latest changes (e.g., files created by the bot).
-- **New Folder**: Create a directory within the current path.
+```text
+Download <url> into research/ and summarize it.
+```
 
-### Managing Files
+## Get results back
 
-- **Upload**: Select files from your local computer to transfer them into the bot workspace.
-- **Rename**: Click on a file or folder and use the rename action to update its identifier.
-- **Delete**: Remove files or folders (with recursive support for directories).
-- **Download**: Retrieve a file from the bot workspace back to your local machine.
+Ask for the format you want, and the bot will send the file in the chat:
 
-## Viewing and Editing
+```text
+Export the table as an Excel file and send it to me.
+```
 
-The integrated **FileViewer** allows you to interact with the bot's files without leaving the app.
+```text
+Zip everything in reports/2026-q4/ and send me the archive.
+```
 
-### Text Files
+## Browse and edit
 
-- **Read/Edit**: Click a text file (e.g., `.md`, `.js`, `.py`, `.toml`) to open it in the built-in **Monaco Editor**.
-- **Syntax Highlighting**: Supports common programming languages and configuration formats.
-- **Save**: Modify the file's content and click **Save** to apply the changes to the bot workspace filesystem.
+Open the **Files** tab or the side panel of any chat to:
 
-### Images
+- browse folders, upload, download, rename, and delete
+- edit text and code files in the built-in editor, then **Save**
+- preview images
 
-- **Preview**: Click an image file (e.g., `.png`, `.jpg`, `.webp`) to see a visual preview directly in the file manager.
+You can also ask from chat:
 
-### PDF and Word Documents
+```text
+What's in the reports folder? Show me the newest file.
+```
 
-- **Preview**: Click a `.pdf` or `.docx` file to read it inline in the file viewer. PDF and DOCX attachments open the same way in the chat's attachment panel.
-- **Size limits**: Inline preview covers PDFs up to 50 MB and DOCX files up to 20 MB. Larger files show a notice instead; you can still download them.
+::: tip
+Keep big projects organized by asking the bot to use folders, for example *"Put everything for this client in clients/acme/."*
+:::
 
-## Share Files and Images in Chat {#markdown-media}
-
-The bot can put workspace files into a reply by linking them in Markdown with an absolute workspace path: `![Chart](/data/chart.png)` shows an image, and `[Report](/data/report.pdf)` links a file. Only paths under `/data/` and `http(s)` image URLs are treated this way; anything inside code blocks stays plain text.
-
-- **Web and Desktop**: Images appear inline and are saved with the message when it is published, so they keep showing in history after the workspace file changes or is deleted. File links open the current version of the file in the workspace.
-- **External channels** (Telegram, Discord, and so on): Images are sent as images and linked files are uploaded as files, right after the paragraph that references them. Channels without image support receive images as files.
-- **Limits**: Up to 20 different files per message, and up to 20 MiB per remote image. SVG files are not published as images.
-
-To get a file delivered, ask for it directly, for example: "Save the chart as `/data/chart.png` and show it in your reply."
-
-## Bot Interaction with Files
-
-Remember that the bot itself can also perform these operations:
-- Use its **Skills** or **MCP tools** to read, write, and manage its own files.
-- The **Files** tab is your portal to monitor and manually intervene in the bot's workspace.
+To back up or move a whole workspace, use **Export Data** on the **Workspace** tab. See [Cloud computer](./container.md#snapshots-and-backups).

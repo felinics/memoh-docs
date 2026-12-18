@@ -34,7 +34,7 @@ const llmsIgnoredPages = redirectPages().map(page => page.replace(/\/index\.md$/
 // https://vitepress.vuejs.org/config/app-configs
 export default defineConfig({
   title: 'Memoh Documentation',
-  description: 'Documentation for Memoh — bots with their own cloud computer, long-term memory, and your chat channels.',
+  description: 'Memoh docs — bots with their own cloud computer, long-term memory, and your chat channels. Most setup is just a prompt away.',
 
   head: [
     ['link', { rel: 'icon', href: '/logo.svg' }]
@@ -58,7 +58,7 @@ export default defineConfig({
       lang: 'zh',
       themeConfig: {
         nav: [
-          { text: '教程', link: '/zh/guides/' },
+          { text: '指南', link: '/zh/guides/' },
           { text: '帮助中心', link: 'https://memoh.ai/help' },
         ],
       },

@@ -1,42 +1,28 @@
-# Desktop
+---
+title: 桌面客户端
+description: Memoh 的 macOS、Windows 和 Linux 原生应用，以及如何让 Bot 使用这台电脑。
+---
 
-Memoh Desktop 是 Memoh Cloud 的原生客户端。它把同一套客户端界面打包进 Electron 外壳，提供原生窗口、托盘、菜单与快捷键，并且可以把所在的这台电脑注册为 Bot 可用的 **Computer**。
+# 桌面客户端
 
-Desktop **不会**自己运行本地服务端或数据库。它始终连接 Memoh Cloud。
-
-## 何时使用 Desktop
-
-适合以下场景：
-
-- 想要原生 App 窗口与系统托盘，而不是浏览器标签页
-- 想用原生菜单与快捷键处理日常的 Memoh 工作流
-- 想让服务端的 Bot 使用这台电脑的文件、Shell 与浏览器，又不想单独跑一个 runtime 进程
-
-如果只是偶尔从浏览器访问，直接用网页客户端即可。
+Memoh Desktop 是 macOS、Windows 和 Linux 上的原生应用。用起来和[网页版](https://app.memoh.net)一样，另外多了原生菜单、键盘快捷键，还可以把**这台电脑**共享给你的 Bot。
 
 ## 安装
 
-1. 从 [Memoh Desktop 下载页](https://memoh.ai/desktop) 下载对应平台的安装包（macOS DMG、Windows NSIS、Linux AppImage/deb/rpm）。
-2. 打开 Memoh。
-3. 用你的 Memoh 账号登录。
+1. 从 [memoh.ai/desktop](https://memoh.ai/desktop) 下载 Memoh。提供 macOS DMG、Windows 安装包，以及 Linux 的 AppImage、deb 和 rpm。
+2. 打开应用，选择 **Memoh Cloud** 并登录。
 
-如果登录前打开的是某个 Memoh 页面的链接，登录后会直接回到那个页面。
+你的 Bot、会话、记忆和工作区都在 Memoh Cloud 上。应用只是查看它们的窗口，所以和网页版、各聊天平台始终同步。
 
-## 把这台电脑共享给 Bot
+## 让 Bot 使用这台电脑
 
-Desktop 可以把它所在的机器注册成服务端 Bot 可用的 **Computer**，不用另跑 runtime 进程：打开 **这台电脑** 开关，起个名字，Desktop 会通过内嵌的 Memoh runtime SDK 在后台维持连接。凭据保存在操作系统的安全存储里。
+默认情况下，Bot 在自己的[云电脑](./container.md)上工作。你也可以让它们使用你的本地机器，比如处理本地文件或应用。
 
-按 Bot 授权，写入与执行默认需要审批，详见 [访问控制](../guides/access.md)。
+1. 在桌面客户端里打开 **This computer**，并给它起个名字。
+2. 选择哪些 Bot 可以使用它。
 
-## 在手机上使用 Memoh {#add-to-home-screen}
+应用会在后台保持连接，凭据存在系统的安全存储里。写文件和运行命令**默认需要你审批**。见[审批与信任](./approvals.md)。
 
-Desktop 没有手机版。手机上用浏览器打开 Memoh，把它添加到主屏幕（Safari：**分享** > **添加到主屏幕**；Android 上的 Chrome：菜单 > **添加到主屏幕**）。之后从主屏幕图标打开，Memoh 以全屏窗口运行，没有浏览器地址栏，状态栏颜色跟随应用主题。它就是网页客户端，仍然需要网络连接。
-
-## Desktop 负责什么
-
-- 应用窗口、托盘图标、重新打开与退出行为
-- 与网页客户端共用命令注册表的原生菜单
-- 到 Memoh Cloud 的连接及其缓存的登录状态
-- **这台电脑** 对应的可选 Remote Runtime 连接
-
-其它一切（Bot、会话、记忆、workspace、渠道）都在你的 Memoh 账号里。
+```text
+在我的笔记本上，找到 ~/Downloads 里最新的 PDF，总结一下。
+```

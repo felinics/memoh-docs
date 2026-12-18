@@ -7,7 +7,7 @@
 - 若要朗读，再配 **语音合成**（见 **语音合成** 设置页）
 - 若要把语音转文字，再配 **语音转写**
 
-聊天与 embedding 在 **服务商** 页的 **模型** 标签里管理；语音合成模型在 TTS 流程里单走，语音转写模型在 Transcription 设置页管理。
+聊天与 embedding 在 **Models** 页管理；语音合成模型在 TTS 流程里单走，语音转写模型在 Transcription 设置页管理。
 
 ## 模型服务商基础
 
@@ -23,11 +23,12 @@
 
 在设置侧栏打开 **服务商**。**模型** 标签是一个可搜索的服务商列表，每页 20 张卡片，分三组：
 
-- **已配置**：你已经配好的服务商，始终排在最前。
-- **订阅**：用你已付费的账号登录的服务：OpenAI Codex、GitHub Copilot 和 OpenCode Go。
-- **其他 LLM 服务商**：180 多个 API 服务商和自建网关（Ollama、LM Studio、New API、Azure OpenAI 等），大部分来自 [models.dev](https://models.dev) 目录。
+1. 侧栏打开 **Models**。
+2. 点 **Add Provider**，从模板列表里选。列表只显示你还没配过的，可搜索（中文厂商名也能搜到）。
+3. 填模板要的凭据。
+4. 保存。模型服务商和它的预置模型在保存时一起生成。
 
-从列表添加服务商：
+内置模板包括 OpenAI、Anthropic、Google、OpenRouter、DeepSeek、**智谱 AI（bigmodel.cn）**、Z.AI、Azure OpenAI、Cerebras、Cloudflare、Fireworks、Perplexity、Together 等。注意**智谱 AI**（`open.bigmodel.cn`，国内账号）和 **Z.AI**（`api.z.ai`，国际账号）是两个模板、两套 key 体系，按你的 key 是哪边发的来选。
 
 1. 点它的卡片。models.dev 收录的服务商会先在详情里预览目录中的模型，这时还没有创建任何东西。
 2. 填 API 密钥；卡片需要时再填接口地址（如 Azure OpenAI、Cloudflare Workers AI）。
@@ -78,11 +79,11 @@
 
 多数类型用普通 API Key。`openai-codex` 和 `github-copilot` 例外：两个都走**设备码授权**，同一套流程，都没有 API Key 输入框：
 
-1. 先建好并**保存**模型服务商。授权入口只在已保存模型服务商的详情面板里。
+1. 先建好并**保存**模型服务商，授权入口只在已保存模型服务商的详情面板里。
 2. **Account** 区点 **Connect**，界面给出验证 URL、一次性用户码和过期倒计时。
 3. 点 **Copy & Open**，去验证页输码，Memoh 自动完成收尾。
 
-> 一次性码只在显示的官方验证 URL 上输。
+> 一次性码只在显示的官方验证 URL 上输入，因为设备码可能被用于钓鱼。
 
 连上后模型服务商上会显示当前账号，**Revoke** 断开。
 
@@ -100,10 +101,6 @@
 
 你本来就有 Copilot 时，可复用进 Memoh。
 
-::: warning 升级提醒
-Copilot 凭据以前按用户存，现在和 Codex 一样是模型服务商级的一份。老部署升级后要把 Copilot 模型服务商**重新授权一次**。
-:::
-
 ### 托管模型目录
 
 两个 OAuth 模型服务商的模型列表都是**托管目录**，从上游实时拉取（Codex 干脆没有静态清单，永远反映你 ChatGPT 账号实际能用什么）：
@@ -111,16 +108,6 @@ Copilot 凭据以前按用户存，现在和 Codex 一样是模型服务商级�
 - 设备授权完成后目录自动同步，之后也可以随时重新导入。
 - 上游目录里消失的模型标记为不可用，不会被删。
 - 重复导入是增量合并：补上新发现的能力，不覆盖你自己的模型配置。
-
-## OpenCode Go {#opencode-go}
-
-OpenCode Go 是第三个订阅。它用 API 密钥，不走设备码授权：
-
-1. 在 **模型** 标签的 **订阅** 分组里点 **OpenCode Go**。
-2. 填 OpenCode Go 的 API 密钥。接口地址是 `https://opencode.ai/zen/go/v1`。
-3. 保存。模型从 models.dev 目录导入，默认停用，要用哪个开哪个。
-
-Memoh 按 OpenCode 为每个模型标明的协议（Chat Completions、Responses 或 Anthropic Messages）发请求，所以一个服务商就能覆盖 Go 的全部模型。每个模型的推理控制取自目录；目录没声明控制的模型会自行推理，聊天里不显示推理控制。
 
 ## 导入模型
 
@@ -144,11 +131,7 @@ models.dev 目录由 Memoh 服务端拉取并缓存，浏览器不会直接访�
 默认值看模型怎么来的：
 
 - **手动**添加的模型默认启用。
-- **批量导入**的模型默认**禁用**，这样导一大目录不至于把每个选择器刷爆，要用哪个自己开哪个。
-
-## 聊天里的服务商报错 {#provider-errors}
-
-服务商拒绝或处理失败时，聊天里的报错卡片会在 **详情** 下显示服务商原始的报错信息，**复制** 会连同请求 ID 一起复制，方便排查。来自服务商账号的问题，例如凭据被拒，或账号余额、额度用完时的 **模型服务商余额不足**，卡片上还有 **模型服务设置** 按钮，直接打开 **服务商** 页。
+- **批量导入**的模型默认**禁用**：导一大目录不至于把每个选择器刷爆，要用哪个自己开哪个。
 
 ## 模型类型
 
@@ -159,7 +142,7 @@ models.dev 目录由 Memoh 服务端拉取并缓存，浏览器不会直接访�
 | `speech` | 朗读，挂在 TTS |
 | `transcription` | 语音转文字，挂在 Transcription |
 
-**模型** 标签主要管 chat / embedding；speech 在 **语音合成** 设置页，transcription 在 Transcription 设置页。
+**Models** 页主要管 chat / embedding；speech 在 **语音合成** 设置页，transcription 在 Transcription 设置页。
 
 ## 聊天模型上要注意的项
 
@@ -202,7 +185,7 @@ models.dev 目录由 Memoh 服务端拉取并缓存，浏览器不会直接访�
 
 ### 文生图模型
 
-Bot 上可单挂 **Image Generation Model**，须是 **输出** 含 **图片** 的 chat 模型。需要时与默认聊天模型分开。
+Bot 上可单挂 **Image Generation Model**，须是带 `image-output` 的 chat 模型。需要时与默认聊天模型分开。
 
 ## Embedding 模型
 

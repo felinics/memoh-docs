@@ -95,7 +95,7 @@ Invite the bot to a channel and @mention it with `/help`, or send `/help` in a D
 
 ## Group chats
 
-Slack channels are supported. Invite the bot to a public or private channel, then @mention it to talk to it there. Replies can continue in threads. Slack is the only channel with thread support.
+Slack channels are supported. Invite the bot to a public or private channel, then @mention it to talk to it there. Replies can continue in threads; Slack is the only channel with thread support.
 
 ## Disable and rotate credentials
 

@@ -1,42 +1,28 @@
-# Desktop
+---
+title: Desktop app
+description: The native Memoh app for macOS, Windows, and Linux, and how to let your bots use this computer.
+---
 
-Memoh Desktop is the native client for Memoh Cloud. It packages the same client interface into an Electron shell with native windows, tray, menus, and keyboard integration, and it can register the computer it runs on as a **Computer** that your bots can use.
+# Desktop app
 
-Desktop does **not** run its own local server or database. It always connects to Memoh Cloud.
-
-## When to use Desktop
-
-Choose Desktop when you want:
-
-- a native app window and system tray instead of a browser tab
-- native menus and keyboard shortcuts for the daily Memoh workflow
-- to let server-side bots use this computer's files, shell, and browser without running a separate runtime process
-
-Use the web client directly if you only need occasional access from a browser.
+Memoh Desktop is the native app for macOS, Windows, and Linux. It works the same as the [web app](https://app.memoh.net), and adds native menus, keyboard shortcuts, and the option to share **this computer** with your bots.
 
 ## Install
 
-1. Download the installer for your platform (macOS DMG, Windows NSIS, or Linux AppImage/deb/rpm) from the [Memoh Desktop download page](https://memoh.ai/desktop).
-2. Open Memoh.
-3. Sign in with your Memoh account.
+1. Download Memoh from [memoh.ai/desktop](https://memoh.ai/desktop). It's available as a macOS DMG, a Windows installer, or a Linux AppImage, deb, or rpm.
+2. Open it, choose **Memoh Cloud**, and sign in.
 
-If you opened a link to a specific Memoh page before signing in, you land on that page after sign-in.
+Your bots, sessions, memory, and workspaces live in Memoh Cloud. The app is a window into them, so everything stays in sync with the web app and your chat platforms.
 
-## Sharing this computer with bots
+## Let bots use this computer
 
-Desktop can register the machine it runs on as a **Computer** that server-side bots can work on, without running a separate runtime process. Enable **This computer**, give it a name, and Desktop keeps the connection alive in the background using the embedded Memoh runtime SDK. Credentials are stored with the OS secure storage.
+By default, bots work on their own [cloud computers](./container.md). You can also let them use your local machine, for example to work with local files or apps.
 
-Access is granted per bot, and write/execute actions require approval by default. See [Access Control](../guides/access.md).
+1. In the desktop app, turn on **This computer** and give it a name.
+2. Choose which bots can use it.
 
-## Use Memoh on a phone {#add-to-home-screen}
+The app keeps the connection open in the background and stores credentials in your system's secure storage. Writing files and running commands **require your approval by default**. See [Approvals & trust](./approvals.md).
 
-Desktop has no mobile build. On a phone, open Memoh in your phone's browser and add it to the home screen (Safari: **Share** > **Add to Home Screen**; Chrome on Android: menu > **Add to Home screen**). Memoh then opens from its own icon in a full-screen window without the browser bar, and the status bar follows the app's theme. It is the same web client, so it still needs a network connection.
-
-## What Desktop manages
-
-- the application window, tray icon, reopen and quit behavior
-- native menus wired to the same command registry as the web client
-- the connection to Memoh Cloud and its cached sign-in state
-- the optional Remote Runtime connection for **This computer**
-
-Everything else (bots, sessions, memory, workspaces, channels) lives in your Memoh account.
+```text
+On my laptop, find the latest PDF in ~/Downloads and summarize it.
+```

@@ -1,78 +1,27 @@
-# 内置记忆
+---
+title: 记忆提供方
+description: Bot 的长期记忆存在哪里，以及如何开启语义搜索。
+---
 
-内置记忆提供方是 Memoh 自带的默认记忆后端，和 Memoh 的记忆流程配合工作，支持：
+# 记忆提供方
 
-- 从对话里抽记忆
-- 聊天时语义检索
-- 手动创建、手动编辑记忆
-- 记忆压缩、整库重建
+**记忆提供方**决定 Bot 的[记忆](../../../guides/memory.md)存在哪里。**内置**提供方不用任何配置，负责：
 
-## 工作方式
+- 自动从对话中保存记忆
+- 聊天时想起相关的记忆
+- 手动添加和编辑记忆
+- 压缩和重建
 
-内置提供方运行在 **graph** 模式：记忆节点与边存放在 PostgreSQL 里并以它为准（唯一数据来源），并派生出一份 Markdown 视图（Bot workspace 里的 `memory/` bundle 和 `MEMORY.md`）供 Agent 读写。
+Bot 也可以在工作区里以 Markdown 形式读取自己的记忆（`MEMORY.md` 加上 `memory/` 文件夹）。
 
-语义检索是可选的，叠加在图检索之上：
+## 设置
 
-| 层 | 存储 | 要啥 | 提供什么 |
-|----|------|------|----------|
-| **Graph**（始终开启） | PostgreSQL 记忆节点/边 | 只要主库 | 结构化召回、记忆间关系、压缩、重建 |
-| **语义索引**（可选） | `pgvector` 数据库 | Compose 栈里的 `[pgvector]` 库 **加上** 在提供方里选好 embedding 模型 | 对记忆节点做向量相似度检索 |
+1. 打开 **Memory Providers**，选择 **Add Memory Provider**。起个名字，类型选 `builtin`。
+2. 可选：从你的某个[模型服务商](../llm.md)里选一个 **Embedding Model**，开启**语义搜索**（按意思查找记忆，而不只是匹配字词）。留空则只用结构化召回。
+3. 在 Bot 的 **General** 标签页，在 **Memory Provider** 里选中这个提供方，然后 **Save**。
 
-没选 embedding 模型，或没配 `pgvector`，提供方照样以纯 graph 模式工作，只是跳过语义检索。
+之后如果更换嵌入模型，在 Bot 的 **Memory** 标签页选择 **Rebuild** 重新索引。
 
-## 建一个
+## 日常使用
 
-1. **Memory Providers**。
-2. **Add Memory Provider**。
-3. **Name**、**Provider Type** 选 `builtin`。
-4. **Create**。
-
-## 配置
-
-| 字段 | 说明 |
-|------|------|
-| **Embedding Model** | 可选。来自某个模型服务商的 embedding 模型。选了（且 `pgvector` 可用）就会给记忆节点做向量并开启语义检索；留空即纯 graph 模式。 |
-
-**Edit**：选中一个提供方，改它的设置。**Delete**：删掉不再用的提供方。
-
-## 依赖
-
-### 纯 graph
-
-除主 PostgreSQL 外无额外依赖。
-
-### 语义索引
-
-默认 Docker Compose 栈已经带了 `pgvector` 服务，`config.toml` 里也有对应段：
-
-```toml
-[pgvector]
-enabled = true
-host = "pgvector"
-port = 5432
-user = "memoh"
-password = "memoh123"
-database = "memoh_vector"
-sslmode = "disable"
-```
-
-然后在提供方里选一个 **Embedding Model**。向量由所选模型服务商（OpenAI、Gemini、Ollama……）生成，因此该提供方需要有 embedding 模型可用。
-
-## 绑到 Bot
-
-1. **Bots** → Bot
-2. **General** → **Memory Provider**
-3. 保存
-
-若未选，运行层面不会用这条提供方。
-
-## 配好之后
-
-在 Bot 的 **Memory** 标签页里管理具体记忆：
-
-- 手动新建
-- 从对话抽取
-- 搜索、编辑、删除
-- 压缩或重建记忆库
-
-日常操作见 [记忆管理](../../../guides/memory.md)。
+指定提供方后，在 Bot 的 **Memory** 标签页管理记忆，或者直接开口。见[记忆](../../../guides/memory.md)。

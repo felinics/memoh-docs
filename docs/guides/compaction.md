@@ -1,53 +1,43 @@
-# Context Compaction
+---
+title: Context compaction
+description: How long conversations are summarized automatically so they keep fitting the model.
+---
 
-**Context Compaction** keeps a long conversation session within the model's context window by folding older turns into a summary. It changes only what the model is sent: the full messages stay in the session history and in the chat view.
+# Context compaction
 
-This page is about **session context**, not long-term memory storage. If you want to merge or rewrite stored memories in a memory provider, see [Bot Memory Management](./memory.md).
+When a conversation gets long, Memoh summarizes the older messages so the session keeps fitting in the model's context window. It's **on by default and needs no setup**.
 
-## How Compaction Works {#how-it-works}
+- When the history reaches about **50%** of the context window, Memoh compacts it in the background.
+- If it reaches about **75%** first, Memoh compacts it before the next reply.
+- Either way, the history goes back down to about **40%**.
 
-Compaction is automatic and has no settings. Before every model request, including between the steps of a single run, Memoh checks whether the request fits the chat model's context window minus the room reserved for the reply. If it does not, Memoh compacts on the spot and continues the same run. The chat shows **Compacting context…** while it works.
+This affects one session only. To clean up what the bot has stored long-term, see [Memory](./memory.md).
 
-- One compaction folds everything it can into a single rolling summary, earlier summaries included, so the session carries one summary rather than a stack of them.
-- What the next call needs stays word for word: the message being answered and the most recent complete tool calls with their results, up to about a quarter of the available room (at most 32,000 tokens).
-- A tool call is never separated from its results. Folded tool results stay reachable: the summary keeps references the bot can use to read the original result back.
-- The session's own chat model writes the summary and reuses the provider's prompt cache where it can. OpenAI Codex models take part like any other model.
-- History has no time limit. A session that sat idle for days keeps its full context and is compacted only when it no longer fits.
+## Compact now
 
-Compaction applies to web chat sessions, IM channel conversations, and **discuss** conversations.
+Type `/compact` or choose **Compact Now** in the session status panel. Compacting by hand shrinks the session as much as possible. `/status` shows how full the context is. This is an estimate.
 
-The one prerequisite: the chat model must declare a **Context Window** in its model settings. Without it, Memoh cannot budget the request, and a run that needs to compact stops with `compaction.model_unavailable`. See [Providers And Models](../integrations/providers/llm.md).
+## What's preserved
 
-## Edits, Retries, And Forks {#edits-retries-forks}
+- A tool call and its result are always kept or summarized together.
+- Images and files become `[image]` and `[file]` markers.
+- Summaries that come back empty, truncated, or no smaller than the original are discarded.
 
-Memoh saves each compaction as a history checkpoint. Editing or retrying a message, or deleting messages, moves the session back to the last checkpoint before that point, so the context never carries a summary of messages that are gone. A forked session starts from the source session's checkpoint at the fork point instead of compacting the same history again. Clearing a session's history also drops its checkpoints.
+## Settings
 
-## Watch Context Usage {#context-usage}
+On the bot's **Compaction** tab:
 
-The session status panel and the `/status` slash command show how much of the context window the session uses. Once usage passes 70%, the panel notes that older conversation will be condensed automatically. Context usage is an estimate, so treat the percentages as guidance rather than exact numbers.
+| Field | Notes |
+|---|---|
+| **Compaction Enabled** | On by default |
+| **Compaction Threshold** | `0` (the default) uses the automatic policy above. A number switches to a fixed token threshold. |
+| **Compaction Ratio** | Only used with a fixed threshold |
+| **Compaction Model** | Defaults to the chat model |
 
-Sessions that run on an external agent (Codex, Claude Code, Grok Build) are compacted by that agent; use its `/compact` command. See [External Agents / ACP](./acp.md).
+The tab also shows a log of each compaction run, with its status, summary, and token usage.
 
-## Compaction Logs {#compaction-logs}
+::: warning Codex models
+OpenAI Codex models can't write summaries. If the chat model is a Codex model, choose a different **Compaction Model**, or automatic compaction won't run.
+:::
 
-On the bot's **Advanced** tab, the **Compaction** section opens **Compaction Logs**: each run with its **Status** (OK, Pending, Error), **Time**, **Duration**, **Error**, and token usage. Use it to confirm that compaction runs or to diagnose a failure.
-
-If a request still does not fit after compaction, the run stops and asks you to shorten the request, start a new conversation, or switch to a model with a larger context window.
-
-## Context Compaction vs Memory Compaction
-
-These two features sound similar but solve different problems:
-
-| Feature | Scope | Trigger | Result |
-|---------|-------|---------|--------|
-| **Context Compaction** | One active session | Automatic, before a request that does not fit | Summarizes older chat history for future requests |
-| **Memory Compaction** | Long-term memory provider | Memory tab | Rewrites stored memory entries |
-
-Use **Context Compaction** when one conversation has become too large; it happens on its own.
-
-Use **Memory Compaction** when the bot's stored memories themselves have become noisy or redundant.
-
-## Next Steps
-
-- To inspect session runtime information, see [Sessions](./sessions.md).
-- To manage long-term memory instead of session context, see [Bot Memory Management](./memory.md).
+If compaction fails with `compaction.model_unavailable`, the model is either missing, disabled, not a chat model, a Codex model, or doesn't have a known context window. Check the model settings in [Models](../integrations/providers/llm.md).

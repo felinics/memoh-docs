@@ -1,26 +1,39 @@
+---
+title: チャネル
+description: Telegram、Slack、Discord、Feishu、DingTalk、WeCom、WeChat、QQ、LINE から Bot を使います。
+---
+
 # チャネル
 
-チャネルは Memoh Bot をメッセージプラットフォームにつなぎます。Bot の **プラットフォーム** タブで設定すると、同じ Bot に Slack、Telegram、Feishu、Discord、WeChat などのプラットフォームからアクセスできるようになります。Memoh クライアントで直接チャットすることもできます。
+普段使っているチャットアプリに Bot をつなぎましょう。どのチャネルからも、同じメモリ、ファイル、スケジュールを持つ同じ Bot に届きます。
 
-## 対応チャネル
+| プラットフォーム | プライベートチャット | グループ | 準備するもの |
+|---|---|---|---|
+| [Telegram](./telegram.md) | ✅ | ✅ | @BotFather のトークン |
+| [Slack](./slack.md) | ✅ | ✅ + スレッド | Slack アプリ |
+| [Discord](./discord.md) | ✅ | ✅ | Discord アプリケーション |
+| [Feishu (Lark)](./feishu.md) | ✅ | ✅ | Feishu アプリ |
+| [DingTalk](./dingtalk.md) | ✅ | ✅ | DingTalk アプリ |
+| [WeCom](./wecom.md) | ✅ | ✅ | WeCom ボット |
+| [WeChat](./weixin.md) | ✅ | — | QR コードでログイン |
+| [QQ](./qq.md) | ✅ | ✅ | QQ ボット |
+| [LINE](./line.md) | ✅ | — | Messaging API channel |
 
-- [Telegram](./telegram.md)
-- [Slack](./slack.md)
-- [Discord](./discord.md)
-- [Feishu (Lark)](./feishu.md)
-- [DingTalk](./dingtalk.md)
-- [WeCom](./wecom.md)
-- [WeChat](./weixin.md)
-- [QQ](./qq.md)
-- [LINE](./line.md)
+Markdown、添付ファイル、ストリーミングなど、各プラットフォームの対応状況はそれぞれのページに載っています。
 
-各チャネルが対応するメッセージ機能（Markdown、添付ファイル、ストリーミング出力、グループチャットなど）は、各ページの「使用制限」を参照してください。
+## 接続の手順
 
-## 共通の設定フロー
+1. プラットフォーム上でボットやアプリを作り、その資格情報をコピーします。
+2. Bot の **プラットフォーム** タブで **追加** を選び、プラットフォームを選んで資格情報を貼り付けます。
+3. **Save and Enable** を選び、そのプラットフォームから Bot に `/help` を送ります。
 
-1. 対象プラットフォームでアプリまたは Bot を登録します。
-2. API token、App ID、app secret、access token などの認証情報を取得します。
-3. Memoh の Bot **プラットフォーム** タブでチャネルを追加します。
-4. 保存してチャネルを有効にします。
+## チャットアプリでの使い方
 
-最後のステップはプラットフォームによって異なります。webhook のコールバック URL をプラットフォームのコンソールに貼り付けるもの、スマートフォンで QR コードをスキャンするもの、Memoh が stream や WebSocket の接続を維持し続けるものがあります。
+- **ダイレクトメッセージ** は Memoh アプリと同じように動きます。Bot はメッセージごとに返信します。
+- **グループ** では、Bot は会話を聞き、メンションされたときや役に立つことがあるときに返信します。[セッション → chat と discuss](../../guides/sessions.md#chat-vs-discuss) を参照してください。
+- `/new`、`/stop`、`/status`、`/schedule list` などの **スラッシュコマンド** はどこでも使えます。[スラッシュコマンド](../../guides/slash-commands.md) を参照してください。
+- **誰が話しかけられるか** は **アクセス** タブで設定します。[アクセス制御](../../guides/access.md) を参照してください。
+
+```text
+終わったら、完成したレポートを私の Telegram チャットに送ってください。
+```

@@ -7,7 +7,7 @@ To use Memoh effectively, you usually configure:
 - optional **speech providers** if you want text-to-speech
 - optional **transcription providers** if you want speech-to-text
 
-Chat and embedding providers/models are managed from the **Models** tab of the **Providers** page in the app. Speech models are managed from the **Speech** settings page, and transcription models are managed from the Transcription settings page.
+Chat and embedding providers/models are managed from the **Models** page in the app. Speech models are managed from the **Speech** settings page, and transcription models are managed from the Transcription settings page.
 
 ## Provider Basics
 
@@ -23,11 +23,12 @@ Typical examples include OpenAI-compatible endpoints, Anthropic, Google Gemini, 
 
 Open **Providers** from the settings sidebar. The **Models** tab is a searchable provider gallery, 20 cards per page, in three groups:
 
-- **Configured**: providers you have already set up, always listed first.
-- **Subscriptions**: services you sign into with a plan you already pay for: OpenAI Codex, GitHub Copilot, and OpenCode Go.
-- **Other LLM providers**: 180+ API providers and self-hosted gateways (Ollama, LM Studio, New API, Azure OpenAI, and more). Most of them come from the [models.dev](https://models.dev) catalog.
+1. Open the **Models** page from the settings sidebar.
+2. Click **Add Provider** and pick a template. The list only shows templates you have not configured yet, and it is searchable (including localized vendor names).
+3. Fill in the credentials the template asks for.
+4. Save. The provider and its preset models materialize on save.
 
-To add a provider from the gallery:
+Bundled templates include OpenAI, Anthropic, Google, OpenRouter, DeepSeek, **Zhipu AI (bigmodel.cn)**, Z.AI, Azure OpenAI, Cerebras, Cloudflare, Fireworks, Perplexity, Together, and more. Note that **Zhipu AI** (`open.bigmodel.cn`, mainland-China accounts) and **Z.AI** (`api.z.ai`, international accounts) are separate templates with separate API-key namespaces, so pick the one matching where your key was issued.
 
 1. Click its card. For a provider listed on models.dev, the detail view previews the catalog's models before anything is created.
 2. Fill in the API key, plus the base URL where the card needs one (for example Azure OpenAI or Cloudflare Workers AI).
@@ -80,11 +81,11 @@ Speech and transcription client types are for audio workflows, not for chat. Con
 
 Most provider types use a normal API key. Two notable exceptions are `openai-codex` and `github-copilot`. Both authenticate with **device authorization** through the same flow, and neither shows an API key field:
 
-1. Create and **save** the provider first. Authorization is only available from the saved provider's details panel.
+1. Create and **save** the provider first: authorization is only available from the saved provider's details panel.
 2. In the **Account** section, click **Connect**. Memoh shows a verification URL and a one-time user code with an expiry countdown.
 3. Click **Copy & Open**, enter the code on the provider's verification page, and Memoh completes authorization automatically.
 
-> Only enter the code on the displayed verification URL.
+> Only enter the code on the displayed verification URL, because device codes can be used for phishing.
 
 The connected account is shown on the provider afterwards, and **Revoke** disconnects it.
 
@@ -102,10 +103,6 @@ This is a good fit when you want Codex-style model access for coding-oriented wo
 
 GitHub Copilot is especially useful if you already have access to Copilot-backed chat and embedding models and want to reuse that access from Memoh.
 
-::: warning Upgrade note
-Copilot credentials used to be stored per user. They are now a single provider-level credential, the same as Codex. After upgrading an existing deployment, re-authorize the Copilot provider once.
-:::
-
 ### Managed Model Catalogs
 
 For both OAuth providers, the model list is a **managed catalog** fetched live from the upstream service (Codex has no static model list at all; it always reflects what your ChatGPT account can use):
@@ -113,16 +110,6 @@ For both OAuth providers, the model list is a **managed catalog** fetched live f
 - The catalog syncs automatically after device authorization, and you can re-import at any time.
 - Models that disappear from the upstream catalog are marked unavailable rather than deleted.
 - Re-importing is an upsert: newly discovered capabilities are filled in without overwriting your own model configuration.
-
-## OpenCode Go {#opencode-go}
-
-OpenCode Go is the third subscription. It uses an API key instead of device authorization:
-
-1. On the **Models** tab, click **OpenCode Go** under **Subscriptions**.
-2. Enter your OpenCode Go API key. The base URL is `https://opencode.ai/zen/go/v1`.
-3. Save the provider. Its models are imported from the models.dev catalog, disabled; enable the ones you want.
-
-Memoh sends each Go model over the protocol OpenCode documents for it (Chat Completions, Responses, or Anthropic Messages), so one provider covers all of them. Each model's reasoning controls come from the catalog. A model that declares none reasons on its own and shows no reasoning control in chat.
 
 ## Importing Models
 
@@ -147,10 +134,6 @@ The defaults differ by how the model was created:
 
 - Models you add **manually** start enabled.
 - Models created by **bulk import** start **disabled**, so importing a large catalog does not flood every picker. Enable the ones you actually want to expose.
-
-## Provider Errors In Chat {#provider-errors}
-
-When a provider rejects or fails a request, the error card in chat shows the provider's own error message under **Details**, and **Copy** copies it together with the request ID for troubleshooting. Errors that come from the provider account, such as rejected credentials or **Provider balance is exhausted** when the account has no balance or quota left, also get a **Provider settings** button that opens the **Providers** page.
 
 ## Model Types
 

@@ -34,11 +34,11 @@ Go to **Capabilities** > **Bot** and click **Enable Bot**.
 1. Go to your bot's **Platforms** tab and add a **Feishu** channel.
 2. Keep **Inbound Mode** at its default: `websocket`.
 3. Fill in your **App ID** and **App Secret**; if you use international Lark, switch **Region** to `lark`.
-4. Click **Save**. Messages arrive over Feishu's **WebSocket long connection**, with no public callback URL and no event-subscription setup needed.
+4. Click **Save**. Messages arrive over Feishu's **WebSocket long connection**, so you don't need a public callback URL or an event subscription.
 
 ### 5. Optional: switch to webhook mode
 
-Choose this only when your server is publicly reachable and you prefer event callbacks.
+Choose this only if you prefer event callbacks over the long connection.
 
 ::: tip
 This mode round-trips between Memoh and the Feishu console: Memoh generates a callback URL that you paste back into **Event Subscriptions**, so keep the Feishu console open.

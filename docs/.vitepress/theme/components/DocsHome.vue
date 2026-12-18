@@ -23,9 +23,16 @@ const copy = computed(() => {
         {
           tone: 'guide',
           icon: 'book',
-          title: 'Продвинутые возможности',
-          text: 'Продвинутые возможности, автоматизация и внешние провайдеры — агенты, Hooks, долговременная память и не только.',
+          title: 'Руководства',
+          text: 'Как устроен Memoh: облачный компьютер, память, расписания, навыки, приложения и каналы.',
           href: '/ru/guides/',
+        },
+        {
+          tone: 'integration',
+          icon: 'plug',
+          title: 'Библиотека промптов',
+          text: 'Готовые промпты для работы, автоматизации и настройки — просто попросите своего Bot.',
+          href: '/ru/guides/prompts',
         },
         {
           tone: 'hosted',
@@ -51,9 +58,16 @@ const copy = computed(() => {
         {
           tone: 'guide',
           icon: 'book',
-          title: '高度な機能',
-          text: '高度な機能・自動化・外部プロバイダー——エージェント、Hooks、長期メモリなど。',
+          title: 'ガイド',
+          text: 'Memoh のしくみ：クラウドコンピューター、メモリ、スケジュール、スキル、アプリ、チャンネル。',
           href: '/ja/guides/',
+        },
+        {
+          tone: 'integration',
+          icon: 'plug',
+          title: 'プロンプト集',
+          text: '日々の作業・自動化・設定のためのコピペ用プロンプト。Bot に頼むだけです。',
+          href: '/ja/guides/prompts',
         },
         {
           tone: 'hosted',
@@ -79,9 +93,16 @@ const copy = computed(() => {
         {
           tone: 'guide',
           icon: 'book',
-          title: '进阶教程',
-          text: '高级能力、自动化与外部提供方——智能体、Hooks、长期记忆等。',
+          title: '使用指南',
+          text: 'Memoh 如何工作：云电脑、记忆、定时任务、技能、应用与渠道。',
           href: '/zh/guides/',
+        },
+        {
+          tone: 'integration',
+          icon: 'plug',
+          title: '提示词目录',
+          text: '日常工作、自动化与配置的现成提示词——直接对 Bot 说就行。',
+          href: '/zh/guides/prompts',
         },
         {
           tone: 'hosted',
@@ -106,9 +127,16 @@ const copy = computed(() => {
       {
         tone: 'guide',
         icon: 'book',
-        title: 'Advanced',
-        text: 'Capabilities, automation, and external providers — agents, hooks, memory, and more.',
+        title: 'Guides',
+        text: 'How Memoh works: the cloud computer, memory, schedules, skills, apps, and channels.',
         href: '/guides/',
+      },
+      {
+        tone: 'integration',
+        icon: 'plug',
+        title: 'Prompt library',
+        text: 'Copy-paste prompts for everyday work, automation, and setup. Just ask your bot.',
+        href: '/guides/prompts',
       },
       {
         tone: 'hosted',
