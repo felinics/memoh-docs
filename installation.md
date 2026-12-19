@@ -2,4 +2,4 @@
 url: /installation.md
 ---
 
-Redirecting to [/self-hosted/](/self-hosted/).
+Redirecting to [/guides/quick-start](/guides/quick-start).

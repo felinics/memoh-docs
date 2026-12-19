@@ -2,4 +2,4 @@
 url: /ja/installation.md
 ---
 
-Redirecting to [/ja/self-hosted/](/ja/self-hosted/).
+Redirecting to [/ja/guides/quick-start](/ja/guides/quick-start).

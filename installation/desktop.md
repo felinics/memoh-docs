@@ -2,4 +2,4 @@
 url: /installation/desktop.md
 ---
 
-Redirecting to [/self-hosted/desktop](/self-hosted/desktop).
+Redirecting to [/guides/desktop](/guides/desktop).

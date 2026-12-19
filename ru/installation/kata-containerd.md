@@ -2,4 +2,4 @@
 url: /ru/installation/kata-containerd.md
 ---
 
-Redirecting to [/ru/self-hosted/workspace-backends](/ru/self-hosted/workspace-backends).
+Redirecting to [/ru/guides/container](/ru/guides/container).

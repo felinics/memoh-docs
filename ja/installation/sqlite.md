@@ -2,4 +2,4 @@
 url: /ja/installation/sqlite.md
 ---
 
-Redirecting to [/ja/self-hosted/docker](/ja/self-hosted/docker).
+Redirecting to [/ja/guides/quick-start](/ja/guides/quick-start).

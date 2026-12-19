@@ -2,4 +2,4 @@
 url: /installation/sqlite.md
 ---
 
-Redirecting to [/self-hosted/docker](/self-hosted/docker).
+Redirecting to [/guides/quick-start](/guides/quick-start).

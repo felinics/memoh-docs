@@ -3,7 +3,7 @@ url: /zh/integrations/channels/feishu.md
 ---
 # 飞书（Lark）
 
-通过飞书开放平台接入，让企业 Bot 在群聊和私聊里与用户交互。
+把 Memoh Bot 通过飞书开放平台接入，企业 Bot 就能在群聊和私聊里和用户对话。
 
 ## 前提条件
 
@@ -29,6 +29,7 @@ url: /zh/integrations/channels/feishu.md
 2. 至少开启：
    * `im:message`（收发消息）
    * `im:chat`（群信息等）
+   * `cardkit:card:write`（可选；让流式回复在卡片里逐字输出，见[格式与流式回复](#streaming)）
 3. 组织有要求时，点 **申请权限** 提交。
 
 ### 4. 在 Memoh 添加飞书渠道（默认：长连接）
@@ -40,7 +41,7 @@ url: /zh/integrations/channels/feishu.md
 
 ### 5. 可选：改用 Webhook 入站
 
-服务端可被公网访问、且更希望走事件回调时，再选这种方式。
+只有在你更想用事件回调、而不是长连接时，才选这种方式。
 
 ::: tip
 这一步会在 Memoh 和飞书后台之间往返：Memoh 生成回调 URL 后要贴回 **事件订阅** 页，先别关飞书后台。
@@ -69,6 +70,7 @@ url: /zh/integrations/channels/feishu.md
 | **入站方式** | `websocket`（默认，长连接）或 `webhook`。 |
 | **Encrypt Key** | 仅 webhook 模式需要，须与飞书后台事件订阅设置一致。 |
 | **Verification Token** | 仅 webhook 模式需要，须与飞书后台事件订阅设置一致。 |
+| **Stream Replies** | 流式回复，默认开启。Bot 边写边实时更新回复卡片。关闭后每条回复生成完再一次性发出，调用飞书开放平台 API 的次数更少。 |
 
 ## 验证
 
@@ -77,6 +79,12 @@ url: /zh/integrations/channels/feishu.md
 ## 群聊
 
 飞书支持群聊。把 Bot 加进群后，@它即可在群里对话。
+
+## 格式与流式回复 {#streaming}
+
+Bot 用飞书卡片（卡片 JSON 2.0）回复，Markdown 的标题、表格和代码块都能按格式显示。
+
+开启 **Stream Replies** 时，回复通过飞书 CardKit 流式写入卡片，以打字机效果逐步显示。应用没有 `cardkit:card:write` 权限时，Memoh 改为原地更新卡片消息，10 分钟后再尝试 CardKit。关闭 **Stream Replies** 时，Bot 等回复生成完再一次性发出。
 
 ## 停用与更换凭据
 

@@ -12,8 +12,6 @@ url: /zh/integrations/providers/llm.md
 
 聊天与 embedding 在 **Models** 页管理；语音合成模型在 TTS 流程里单走，语音转写模型在 Transcription 设置页管理。
 
-***
-
 ## 模型服务商基础
 
 **模型服务商**里存的是某一类上游的连法，例如：
@@ -22,20 +20,26 @@ url: /zh/integrations/providers/llm.md
 * 需要时的 base URL
 * API Key 或 OAuth 等凭据
 
-常见有 OpenAI 兼容站、Anthropic、Google、Codex、GitHub Copilot 等。
+常见有 OpenAI 兼容站、Anthropic、Google、Codex、GitHub Copilot、OpenCode Go 等。
 
 ### 新建模型服务商
 
-模型服务商现在从**模板目录**建。模板自带对的 client type、base URL 和一份精选模型清单，通常你只需要填个 API Key。
+在设置侧栏打开 **服务商**。**模型** 标签是一个可搜索的服务商列表，每页 20 张卡片，分三组：
 
 1. 侧栏打开 **Models**。
-2. 点 **Add Provider**，从模板列表挑——只显示你还没配过的，可搜索（中文厂商名也能搜到）。
+2. 点 **Add Provider**，从模板列表里选。列表只显示你还没配过的，可搜索（中文厂商名也能搜到）。
 3. 填模板要的凭据。
 4. 保存。模型服务商和它的预置模型在保存时一起生成。
 
-内置模板包括 OpenAI、Anthropic、Google、OpenRouter、DeepSeek、**智谱 AI（bigmodel.cn）**、Z.AI、Azure OpenAI、Cerebras、Cloudflare、Fireworks、Perplexity、Together 等。注意**智谱 AI**（`open.bigmodel.cn`，国内账号）和 **Z.AI**（`api.z.ai`，国际账号）是两个模板、两套 key 体系——按你的 key 是哪边发的来选。
+内置模板包括 OpenAI、Anthropic、Google、OpenRouter、DeepSeek、**智谱 AI（bigmodel.cn）**、Z.AI、Azure OpenAI、Cerebras、Cloudflare、Fireworks、Perplexity、Together 等。注意**智谱 AI**（`open.bigmodel.cn`，国内账号）和 **Z.AI**（`api.z.ai`，国际账号）是两个模板、两套 key 体系，按你的 key 是哪边发的来选。
 
-没有合适模板时，仍可以建全自定义模型服务商。
+1. 点它的卡片。models.dev 收录的服务商会先在详情里预览目录中的模型，这时还没有创建任何东西。
+2. 填 API 密钥；卡片需要时再填接口地址（如 Azure OpenAI、Cloudflare Workers AI）。
+3. 保存或启用。Memoh 创建服务商，并把目录里的模型以停用状态全部导入，要用哪个再开哪个（见下文「模型启用开关」）。
+
+注意 **Zhipu AI**（`open.bigmodel.cn`，国内账号）和 **Z.AI GLM**（`api.z.ai`，国际账号）是两张卡片、两套 key 体系，按你的 key 是哪边发的来选。
+
+页头的 **添加** 按钮打开 **添加服务商** 对话框：可以选一个 **预设**（订阅排在最前），也可以选 **自定义服务商**，自己定客户端类型和接口地址。开着 **自动导入模型** 时，创建后会立刻从服务商拉取模型列表。
 
 常用字段：
 
@@ -56,6 +60,7 @@ url: /zh/integrations/providers/llm.md
 | `google-generative-ai` | Google Gemini |
 | `openai-codex` | Codex / ChatGPT 那套，OAuth |
 | `github-copilot` | Copilot，设备码 OAuth |
+| `opencode-go` | OpenCode Go 订阅，每个模型走 Go 为它提供的协议 |
 | `edge-speech` | Edge 朗读 |
 | `openai-speech` | OpenAI 兼容语音合成 |
 | `openai-transcription` | OpenAI 兼容语音转写 |
@@ -73,17 +78,15 @@ url: /zh/integrations/providers/llm.md
 
 语音合成与语音转写类型不能当主聊天用。语音合成走 **语音合成** 设置页，语音转写走 Transcription 设置页。具体模型、音色和语言取决于 provider 模板与上游账号。
 
-***
-
 ## 走 OAuth 的模型服务商
 
-多数类型用普通 API Key。`openai-codex` 和 `github-copilot` 例外——两个都走**设备码授权**，同一套流程，都没有 API Key 输入框：
+多数类型用普通 API Key。`openai-codex` 和 `github-copilot` 例外：两个都走**设备码授权**，同一套流程，都没有 API Key 输入框：
 
-1. 先建好并**保存**模型服务商——授权入口只在已保存模型服务商的详情面板里。
+1. 先建好并**保存**模型服务商，授权入口只在已保存模型服务商的详情面板里。
 2. **Account** 区点 **Connect**，界面给出验证 URL、一次性用户码和过期倒计时。
 3. 点 **Copy & Open**，去验证页输码，Memoh 自动完成收尾。
 
-> 一次性码只在显示的官方验证 URL 上输——设备码可能被用于钓鱼。
+> 一次性码只在显示的官方验证 URL 上输入，因为设备码可能被用于钓鱼。
 
 连上后模型服务商上会显示当前账号，**Revoke** 断开。
 
@@ -101,10 +104,6 @@ url: /zh/integrations/providers/llm.md
 
 你本来就有 Copilot 时，可复用进 Memoh。
 
-::: warning 升级提醒
-Copilot 凭据以前按用户存，现在和 Codex 一样是模型服务商级的一份。老部署升级后要把 Copilot 模型服务商**重新授权一次**。
-:::
-
 ### 托管模型目录
 
 两个 OAuth 模型服务商的模型列表都是**托管目录**，从上游实时拉取（Codex 干脆没有静态清单，永远反映你 ChatGPT 账号实际能用什么）：
@@ -113,19 +112,20 @@ Copilot 凭据以前按用户存，现在和 Codex 一样是模型服务商级�
 * 上游目录里消失的模型标记为不可用，不会被删。
 * 重复导入是增量合并：补上新发现的能力，不覆盖你自己的模型配置。
 
-***
-
 ## 导入模型
 
-建完模型服务商后，可以在它下面导入或手动添加模型。
+建完模型服务商后，可以在它下面导入或手动添加模型。服务商详情页的模型列表上有一个按钮：还没有模型时是 **导入模型**，已有模型后是 **刷新模型**。
 
-典型流程：
+来自 models.dev 目录的服务商，弹窗会让你选模型从哪里来：
 
-1. 选中模型服务商。
-2. 若它能给出模型目录，点 **Import Models**。
-3. 勾选要存进 Memoh 的模型。
+* **从 models.dev 目录导入**（默认）：添加你还没有的目录模型，并更新已有模型的参数（上下文窗口、输出上限、推理档位）。
+* **从服务商接口拉取**：直接问服务商自己的 API，适合目录里没收录的模型。
 
-已知上游模型 ID 时，也可以手动添加。
+两种方式下新模型都默认停用，已有模型的启用状态和你自己的设置都会保留。OpenAI Codex 和 GitHub Copilot 的 **刷新模型** 会拉取账号当前能用的模型，并把已不可用的模型从模型选择器里移除。
+
+models.dev 目录由 Memoh 服务端拉取并缓存，浏览器不会直接访问 models.dev。刷新失败时，Memoh 使用缓存的目录并提示你。服务端无法联网时，运维可以在服务端配置里把 `[model_catalog] url` 指向一个镜像。
+
+已知上游模型 ID 时，也可以手动添加。Codex 和 Copilot 例外：它们的模型列表由上游托管。
 
 ### 模型启用开关
 
@@ -134,9 +134,7 @@ Copilot 凭据以前按用户存，现在和 Codex 一样是模型服务商级�
 默认值看模型怎么来的：
 
 * **手动**添加的模型默认启用。
-* **批量导入**的模型默认**禁用**——导一大目录不至于把每个选择器刷爆，要用哪个自己开哪个。
-
-***
+* **批量导入**的模型默认**禁用**：导一大目录不至于把每个选择器刷爆，要用哪个自己开哪个。
 
 ## 模型类型
 
@@ -149,32 +147,37 @@ Copilot 凭据以前按用户存，现在和 Codex 一样是模型服务商级�
 
 **Models** 页主要管 chat / embedding；speech 在 **语音合成** 设置页，transcription 在 Transcription 设置页。
 
-***
-
 ## 聊天模型上要注意的项
+
+添加或编辑聊天模型时，主要字段有：
 
 | 字段 | 说明 |
 |------|------|
-| **Model ID** | 上游真实 id，如 `gpt-4o`。 |
-| **Name** | 界面展示名。 |
-| **Description** | 可选说明文字，模型列表里悬停可见，选择器里还能按它搜。 |
-| **Compatibilities** | 如 `vision`、`tool-call`、`image-output`、`reasoning`。 |
-| **Context Window** | 粗算上下文上限。 |
+| **模型 ID** | 上游真实 id，如 `gpt-4o`。 |
+| **显示名称** | 界面展示名。 |
+| **模型说明** | 可选说明文字，模型列表里悬停可见，选择器里还能按它搜。 |
+| **输入** / **输出** | 模型接受和产出的模态：文本、图片、音频、视频、PDF。输入含图片表示能看图，输出含图片表示能出图。 |
+| **能力** | **工具调用**、**结构化输出**、**推理**。 |
+| **上下文窗口** | 模型的上下文上限。 |
+| **最大输出 Token** | 可选，模型的输出 token 上限。 |
 
-### 兼容性
+从目录导入的模型会自带这些字段。
 
-| 标记 | 含义 |
-|------|------|
-| `vision` | 能吃图 |
-| `tool-call` | 能调工具 |
-| `image-output` | 能出图 |
-| `reasoning` | 有显式推理/档位 |
+### 推理设置 {#reasoning-settings}
 
-有推理时可能还带 `reasoning_efforts`：`none`、`low`…`xhigh` 等。
+打开 **推理** 后，下面这些设置描述怎么控制这个模型：
+
+* **支持的推理强度**：聊天里能选的档位，从 `minimal`、`low`、`medium`、`high`、`xhigh` 到 `max`。聊天只给出模型声明过的档位。
+* **可以开关推理**：聊天里是否为这个模型显示开关。
+* **请求形式**：强度档位、Token 预算、仅开关或自适应；选 **自动** 时按模型判断。
+* **推理预算范围**：按预算推理的模型的最小和最大思考 token。
+* **默认推理** 与 **默认强度**：模型第一次被选中时用的设置，之后以聊天或 Bot 的设置为准。
+
+打开了推理、却既没有强度也没有开关的模型会一直推理，聊天里不显示它的推理控制。
 
 ### `context_window`
 
-Memoh 用来：
+`context_window` 很重要，Memoh 用它来：
 
 * 在网页上算当前会话占了多少上下文
 * 驱动 `/status` 等
@@ -186,8 +189,6 @@ Memoh 用来：
 ### 文生图模型
 
 Bot 上可单挂 **Image Generation Model**，须是带 `image-output` 的 chat 模型。需要时与默认聊天模型分开。
-
-***
 
 ## Embedding 模型
 
@@ -201,11 +202,9 @@ Embedding 模型用于语义索引与检索。
 
 配合记忆提供方，或任何依赖向量检索的能力使用。
 
-***
-
 ## 语音合成与转写模型
 
-语音合成在 **语音合成** 设置页 配，不跟普通 chat 模型服务商混流。当前语音合成类别包括：
+语音合成在 **语音合成** 设置页 配，不走普通的 chat 服务商流程。当前语音合成类别包括：
 
 * Edge：`edge-speech`
 * OpenAI 兼容：`openai-speech`
@@ -227,22 +226,18 @@ Embedding 模型用于语义索引与检索。
 
 音频模型有 provider 专属的音色、格式、语速、音高、语言和识别设置，和 chat/embedding 不是一路设置。
 
-***
-
 ## 怎么记省事
 
 对多数 Bot，可以分几条线想：
 
 * **Chat**：日常说人话
 * **Embedding**：记忆
-* **Speech / Transcription / 生图模型**：边能力
+* **Speech / Transcription / 生图模型**：负责朗读、转写、生图这类外围能力
 
 不必强行一模型全包。
-
-***
 
 ## 接下来
 
 * 给 Bot 绑聊天、生图、记忆、朗读等：[Bot](../../guides/working-with-bots.md)
-* 配语音提供方与语音模型：**语音合成** 设置页
+* 配语音服务商与语音模型：**语音合成** 设置页
 * 配语音转文字：打开客户端的 Transcription 设置页

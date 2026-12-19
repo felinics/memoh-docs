@@ -1,819 +1,231 @@
 # Memoh Documentation
 
-> Documentation for Memoh — bots with their own cloud computer, long-term memory, and your chat channels.
+> Memoh docs — bots with their own cloud computer, long-term memory, and your chat channels. Most setup is just a prompt away.
 
 ## Table of Contents
 
-### References
+### Get started
 
-- [References](/guides.md)
+- [Overview](/guides.md): Memoh gives every bot its own cloud computer, long-term memory, and a place in the chat apps you already use.
+- [Quick start](/guides/quick-start.md): Install Memoh, create your first bot, hand it a real task, and make it repeat that task on its own.
+- [Prompt library](/guides/prompts.md): Copy-and-paste prompts for everyday work, automation, and setting up your bot without opening a single settings page.
+- [How Memoh works](/guides/how-it-works.md): Bots, cloud computers, memory, sessions, channels, and approvals, and how they fit together.
+- [Desktop app](/guides/desktop.md): The native Memoh app for macOS, Windows, and Linux, and how to let your bots use this computer.
 
-### Getting Started
+### Work with your bot
 
-- [Memoh Overview](/guides/overview.md)
-- [Quick Start](/guides/quick-start.md)
-- [Working with Bots](/guides/working-with-bots.md)
-- [Sessions](/guides/sessions.md)
-- [Bot Files Management](/guides/files.md)
-- [Slash Commands](/guides/slash-commands.md)
-- [Desktop](/self-hosted/desktop.md)
+- [Write good requests](/guides/working-with-bots.md): What to hand off, how to phrase it, where rules should live, and when one bot should become two.
+- [Sessions](/guides/sessions.md): Conversation threads, chat vs. discuss mode, and starting fresh.
+- [Files](/guides/files.md): Give files to your bot, get results back, and browse its workspace.
+- [Cloud computer](/guides/container.md): Your bot's persistent workspace, with files, a terminal, installed tools, and a real browser you can watch and take over.
+- [Memory](/guides/memory.md): How your bot remembers you across sessions and channels, and how to teach it, check it, and clean it up.
+- [Scheduled tasks](/guides/schedule.md): Turn any task into one that runs on its own. Just describe when and what, and the bot sets it up.
+- [Approvals & trust](/guides/approvals.md): What a bot can touch, when it asks you first, and what approval does and doesn't cover.
 
-#### Channels
+### Extend your bot
 
-- [Channels](/integrations/channels.md)
-- [Slack Channel Configuration](/integrations/channels/slack.md)
+- [Choosing an extension](/guides/extensions.md): Skills, apps, MCP, hooks, and coding agents, and when to use each.
+- [Skills](/guides/skills.md): Save a procedure once and have the bot follow it every time, with a single sentence.
+- [Apps & Supermarket](/guides/supermarket.md): Install packaged capabilities in one step, including skills, tools, and connections to GitHub, Notion, Gmail, and more.
+- [MCP](/guides/mcp.md): Connect your bot to any Model Context Protocol server and use its tools in conversation.
+- [Hooks](/guides/hooks.md): Run automatic checks and actions at fixed moments, such as before a command, after a file write, or when a turn ends.
+- [ACP](/guides/acp.md): Run Claude Code, Codex, or Grok Build inside your bot's workspace, using your own subscription.
+
+### Channels
+
+- [Channels](/integrations/channels.md): Reach your bot from Telegram, Slack, Discord, Feishu, DingTalk, WeCom, WeChat, QQ, and LINE.
 - [Telegram Channel Configuration](/integrations/channels/telegram.md)
-- [Feishu (Lark) Channel Configuration](/integrations/channels/feishu.md)
+- [Slack Channel Configuration](/integrations/channels/slack.md)
 - [Discord Channel Configuration](/integrations/channels/discord.md)
-- [QQ Channel Configuration](/integrations/channels/qq.md)
-- [LINE Channel Configuration](/integrations/channels/line.md)
+- [Feishu (Lark) Channel Configuration](/integrations/channels/feishu.md)
 - [DingTalk Channel Configuration](/integrations/channels/dingtalk.md)
 - [WeCom (WeWork) Channel Configuration](/integrations/channels/wecom.md)
 - [WeChat Channel Configuration](/integrations/channels/weixin.md)
-
-### Advanced
-
-- [Choosing an Extension](/guides/extensions.md)
-- [Agents / ACP](/guides/acp.md)
-- [Approvals and Trust](/guides/approvals.md)
-- [Bot Access Control](/guides/access.md)
-- [Workspace](/guides/container.md)
-- [Browser Use and Computer Use](/guides/browser-computer-use.md)
-- [Skills](/guides/skills.md)
-- [Supermarket](/guides/supermarket.md)
-- [Bot Hooks](/guides/hooks.md)
-- [MCP Connections](/guides/mcp.md)
-- [Bot Memory Management](/guides/memory.md)
-- [Context Compaction](/guides/compaction.md)
-- [Scheduled Tasks](/guides/schedule.md)
-- [Providers And Models](/integrations/providers/llm.md)
-- [Search Providers](/integrations/providers/web-search.md)
-- [Video Generation Providers](/integrations/providers/video.md)
-- [Built-in Memory Provider](/integrations/providers/memory/builtin.md)
-
-### Deployment
-
-- [Self-hosted Overview](/self-hosted.md)
-- [Server Deploy](/self-hosted/docker.md)
-- [Workspace Backends](/self-hosted/workspace-backends.md)
-- [Connectors (Connect-It)](/self-hosted/connectors.md)
-
-### References
-
-- [References](/guides.md)
-
-### Getting Started
-
-- [Memoh Overview](/guides/overview.md)
-- [Quick Start](/guides/quick-start.md)
-- [Working with Bots](/guides/working-with-bots.md)
-- [Sessions](/guides/sessions.md)
-- [Bot Files Management](/guides/files.md)
-- [Slash Commands](/guides/slash-commands.md)
-- [Desktop](/self-hosted/desktop.md)
-
-#### Channels
-
-- [Channels](/integrations/channels.md)
-- [Slack Channel Configuration](/integrations/channels/slack.md)
-- [Telegram Channel Configuration](/integrations/channels/telegram.md)
-- [Feishu (Lark) Channel Configuration](/integrations/channels/feishu.md)
-- [Discord Channel Configuration](/integrations/channels/discord.md)
 - [QQ Channel Configuration](/integrations/channels/qq.md)
 - [LINE Channel Configuration](/integrations/channels/line.md)
-- [DingTalk Channel Configuration](/integrations/channels/dingtalk.md)
-- [WeCom (WeWork) Channel Configuration](/integrations/channels/wecom.md)
-- [WeChat Channel Configuration](/integrations/channels/weixin.md)
 
-### Advanced
+### Models & providers
 
-- [Choosing an Extension](/guides/extensions.md)
-- [Agents / ACP](/guides/acp.md)
-- [Approvals and Trust](/guides/approvals.md)
-- [Bot Access Control](/guides/access.md)
-- [Workspace](/guides/container.md)
-- [Browser Use and Computer Use](/guides/browser-computer-use.md)
-- [Skills](/guides/skills.md)
-- [Supermarket](/guides/supermarket.md)
-- [Bot Hooks](/guides/hooks.md)
-- [MCP Connections](/guides/mcp.md)
-- [Bot Memory Management](/guides/memory.md)
-- [Context Compaction](/guides/compaction.md)
-- [Scheduled Tasks](/guides/schedule.md)
 - [Providers And Models](/integrations/providers/llm.md)
-- [Search Providers](/integrations/providers/web-search.md)
 - [Video Generation Providers](/integrations/providers/video.md)
-- [Built-in Memory Provider](/integrations/providers/memory/builtin.md)
+- [Memory providers](/integrations/providers/memory/builtin.md): Where a bot's long-term memory is stored, and how to turn on semantic search.
 
-### Deployment
+### Reference
 
-- [Self-hosted Overview](/self-hosted.md)
-- [Server Deploy](/self-hosted/docker.md)
-- [Workspace Backends](/self-hosted/workspace-backends.md)
-- [Connectors (Connect-It)](/self-hosted/connectors.md)
-
-### References
-
-- [References](/guides.md)
-
-### Getting Started
-
-- [Memoh Overview](/guides/overview.md)
-- [Quick Start](/guides/quick-start.md)
-- [Working with Bots](/guides/working-with-bots.md)
-- [Sessions](/guides/sessions.md)
-- [Bot Files Management](/guides/files.md)
+- [Bot settings](/guides/bot.md): Every tab on a bot's detail page, and which settings you can change just by asking.
 - [Slash Commands](/guides/slash-commands.md)
-- [Desktop](/self-hosted/desktop.md)
+- [Access control](/guides/access.md): Who can chat with a bot from chat platforms, and who can use, edit, and manage it in Memoh.
+- [Context compaction](/guides/compaction.md): How long conversations are summarized automatically so they keep fitting the model.
+- [Glossary](/glossary.md): Plain definitions of the terms used across the Memoh docs, such as IM, BYOK, ACP, and MCP.
+- [Feedback](/feedback.md): How to reach the Memoh team about a problem or a suggestion: email, or a ticket from the client.
 
-#### Channels
+### 开始使用
 
-- [Channels](/integrations/channels.md)
-- [Slack Channel Configuration](/integrations/channels/slack.md)
-- [Telegram Channel Configuration](/integrations/channels/telegram.md)
-- [Feishu (Lark) Channel Configuration](/integrations/channels/feishu.md)
-- [Discord Channel Configuration](/integrations/channels/discord.md)
-- [QQ Channel Configuration](/integrations/channels/qq.md)
-- [LINE Channel Configuration](/integrations/channels/line.md)
-- [DingTalk Channel Configuration](/integrations/channels/dingtalk.md)
-- [WeCom (WeWork) Channel Configuration](/integrations/channels/wecom.md)
-- [WeChat Channel Configuration](/integrations/channels/weixin.md)
+- [概览](/zh/guides.md): Memoh 给每个 Bot 一台自己的云电脑、长期记忆，并让它出现在你常用的聊天应用里。
+- [快速开始](/zh/guides/quick-start.md): 安装 Memoh，创建第一个 Bot，交给它一个真实任务，再让它自动重复。
+- [提示词目录](/zh/guides/prompts.md): 可直接复制的提示词，覆盖日常工作、自动化，以及不打开设置页就能完成的 Bot 配置。
+- [Memoh 如何运作](/zh/guides/how-it-works.md): Bot、云电脑、记忆、会话、渠道和审批，以及它们如何配合。
+- [桌面客户端](/zh/guides/desktop.md): Memoh 的 macOS、Windows 和 Linux 原生应用，以及如何让 Bot 使用这台电脑。
 
-### Advanced
+### 与 Bot 协作
 
-- [Choosing an Extension](/guides/extensions.md)
-- [Agents / ACP](/guides/acp.md)
-- [Approvals and Trust](/guides/approvals.md)
-- [Bot Access Control](/guides/access.md)
-- [Workspace](/guides/container.md)
-- [Browser Use and Computer Use](/guides/browser-computer-use.md)
-- [Skills](/guides/skills.md)
-- [Supermarket](/guides/supermarket.md)
-- [Bot Hooks](/guides/hooks.md)
-- [MCP Connections](/guides/mcp.md)
-- [Bot Memory Management](/guides/memory.md)
-- [Context Compaction](/guides/compaction.md)
-- [Scheduled Tasks](/guides/schedule.md)
-- [Providers And Models](/integrations/providers/llm.md)
-- [Search Providers](/integrations/providers/web-search.md)
-- [Video Generation Providers](/integrations/providers/video.md)
-- [Built-in Memory Provider](/integrations/providers/memory/builtin.md)
+- [写好请求](/zh/guides/working-with-bots.md): 什么适合交给 Bot、怎么说、规则该放在哪，以及什么时候一个 Bot 该变成两个。
+- [会话](/zh/guides/sessions.md): 对话线程、Chat 与 Discuss 模式，以及如何重新开始。
+- [文件](/zh/guides/files.md): 把文件交给 Bot、拿回结果，以及浏览它的工作区。
+- [云电脑](/zh/guides/container.md): Bot 的持久工作区：文件、终端、装好的工具，以及一个你能观看和接管的真实浏览器。
+- [记忆](/zh/guides/memory.md): Bot 如何跨会话、跨渠道记住你，以及怎么教它、检查它、清理它。
+- [定时任务](/zh/guides/schedule.md): 把任何任务变成自动运行的任务。说清楚什么时候、做什么，Bot 会自己设好。
+- [审批与信任](/zh/guides/approvals.md): Bot 能碰什么，什么时候先问你，以及审批能管什么、管不了什么。
 
-### Deployment
+### 扩展 Bot
 
-- [Self-hosted Overview](/self-hosted.md)
-- [Server Deploy](/self-hosted/docker.md)
-- [Workspace Backends](/self-hosted/workspace-backends.md)
-- [Connectors (Connect-It)](/self-hosted/connectors.md)
+- [扩展方式怎么选](/zh/guides/extensions.md): 技能、应用、MCP、Hooks 和编程 Agent，各自什么时候用。
+- [技能](/zh/guides/skills.md): 把一套流程存一次，以后一句话就能让 Bot 照做。
+- [应用与 Supermarket](/zh/guides/supermarket.md): 一步安装打包好的能力，包括技能、工具，以及与 GitHub、Notion、Gmail 等服务的连接。
+- [MCP](/zh/guides/mcp.md): 把 Bot 连接到任意 Model Context Protocol 服务器，在对话中使用它的工具。
+- [Hooks](/zh/guides/hooks.md): 在固定时机自动执行检查和动作，比如命令运行前、文件写入后，或一轮对话结束时。
+- [ACP](/zh/guides/acp.md): 用你自己的订阅，在 Bot 的工作区里运行 Claude Code、Codex 或 Grok Build。
 
-### 参考文档
+### 渠道
 
-- [参考文档](/zh/guides.md)
-
-### 快速开始
-
-- [Memoh 概览](/zh/guides/overview.md)
-- [快速开始](/zh/guides/quick-start.md)
-- [和 Bot 协作](/zh/guides/working-with-bots.md)
-- [会话](/zh/guides/sessions.md)
-- [文件](/zh/guides/files.md)
-- [斜杠命令](/zh/guides/slash-commands.md)
-- [Desktop](/zh/self-hosted/desktop.md)
-
-#### 渠道
-
-- [渠道](/zh/integrations/channels.md)
-- [Slack](/zh/integrations/channels/slack.md)
+- [渠道](/zh/integrations/channels.md): 在 Telegram、Slack、Discord、飞书、钉钉、企业微信、微信、QQ 和 LINE 上找到你的 Bot。
 - [Telegram](/zh/integrations/channels/telegram.md)
-- [飞书（Lark）](/zh/integrations/channels/feishu.md)
+- [Slack](/zh/integrations/channels/slack.md)
 - [Discord](/zh/integrations/channels/discord.md)
+- [飞书（Lark）](/zh/integrations/channels/feishu.md)
+- [钉钉](/zh/integrations/channels/dingtalk.md)
+- [企业微信（WeCom / WeWork）](/zh/integrations/channels/wecom.md)
+- [微信（个人号）](/zh/integrations/channels/weixin.md)
 - [QQ](/zh/integrations/channels/qq.md)
 - [LINE](/zh/integrations/channels/line.md)
-- [钉钉](/zh/integrations/channels/dingtalk.md)
-- [企业微信(WeCom / WeWork)](/zh/integrations/channels/wecom.md)
-- [微信(个人号)](/zh/integrations/channels/weixin.md)
 
-### 进阶教程
+### 模型与提供方
 
-- [扩展能力怎么选](/zh/guides/extensions.md)
-- [Agents / ACP](/zh/guides/acp.md)
-- [审批与信任](/zh/guides/approvals.md)
-- [访问控制](/zh/guides/access.md)
-- [工作区](/zh/guides/container.md)
-- [Browser Use 与 Computer Use](/zh/guides/browser-computer-use.md)
-- [技能](/zh/guides/skills.md)
-- [应用市场（Supermarket）](/zh/guides/supermarket.md)
-- [Bot Hooks](/zh/guides/hooks.md)
-- [MCP 连接](/zh/guides/mcp.md)
-- [长期记忆](/zh/guides/memory.md)
-- [会话上下文压缩](/zh/guides/compaction.md)
-- [定时任务](/zh/guides/schedule.md)
 - [模型服务商与模型](/zh/integrations/providers/llm.md)
-- [搜索提供方](/zh/integrations/providers/web-search.md)
-- [视频生成提供方](/zh/integrations/providers/video.md)
-- [内置记忆](/zh/integrations/providers/memory/builtin.md)
+- [视频生成服务商](/zh/integrations/providers/video.md)
+- [记忆提供方](/zh/integrations/providers/memory/builtin.md): Bot 的长期记忆存在哪里，以及如何开启语义搜索。
 
-### 自部署
+### 参考
 
-- [自托管总览](/zh/self-hosted.md)
-- [服务器部署（Server Deploy）](/zh/self-hosted/docker.md)
-- [工作区后端（Workspace backend）](/zh/self-hosted/workspace-backends.md)
-- [连接器（Connect-It）](/zh/self-hosted/connectors.md)
-
-### 参考文档
-
-- [参考文档](/zh/guides.md)
-
-### 快速开始
-
-- [Memoh 概览](/zh/guides/overview.md)
-- [快速开始](/zh/guides/quick-start.md)
-- [和 Bot 协作](/zh/guides/working-with-bots.md)
-- [会话](/zh/guides/sessions.md)
-- [文件](/zh/guides/files.md)
+- [Bot 设置](/zh/guides/bot.md): Bot 详情页的每个标签页，以及哪些设置直接开口就能改。
 - [斜杠命令](/zh/guides/slash-commands.md)
-- [Desktop](/zh/self-hosted/desktop.md)
-
-#### 渠道
-
-- [渠道](/zh/integrations/channels.md)
-- [Slack](/zh/integrations/channels/slack.md)
-- [Telegram](/zh/integrations/channels/telegram.md)
-- [飞书（Lark）](/zh/integrations/channels/feishu.md)
-- [Discord](/zh/integrations/channels/discord.md)
-- [QQ](/zh/integrations/channels/qq.md)
-- [LINE](/zh/integrations/channels/line.md)
-- [钉钉](/zh/integrations/channels/dingtalk.md)
-- [企业微信(WeCom / WeWork)](/zh/integrations/channels/wecom.md)
-- [微信(个人号)](/zh/integrations/channels/weixin.md)
-
-### 进阶教程
-
-- [扩展能力怎么选](/zh/guides/extensions.md)
-- [Agents / ACP](/zh/guides/acp.md)
-- [审批与信任](/zh/guides/approvals.md)
-- [访问控制](/zh/guides/access.md)
-- [工作区](/zh/guides/container.md)
-- [Browser Use 与 Computer Use](/zh/guides/browser-computer-use.md)
-- [技能](/zh/guides/skills.md)
-- [应用市场（Supermarket）](/zh/guides/supermarket.md)
-- [Bot Hooks](/zh/guides/hooks.md)
-- [MCP 连接](/zh/guides/mcp.md)
-- [长期记忆](/zh/guides/memory.md)
-- [会话上下文压缩](/zh/guides/compaction.md)
-- [定时任务](/zh/guides/schedule.md)
-- [模型服务商与模型](/zh/integrations/providers/llm.md)
-- [搜索提供方](/zh/integrations/providers/web-search.md)
-- [视频生成提供方](/zh/integrations/providers/video.md)
-- [内置记忆](/zh/integrations/providers/memory/builtin.md)
-
-### 自部署
-
-- [自托管总览](/zh/self-hosted.md)
-- [服务器部署（Server Deploy）](/zh/self-hosted/docker.md)
-- [工作区后端（Workspace backend）](/zh/self-hosted/workspace-backends.md)
-- [连接器（Connect-It）](/zh/self-hosted/connectors.md)
-
-### 参考文档
-
-- [参考文档](/zh/guides.md)
-
-### 快速开始
-
-- [Memoh 概览](/zh/guides/overview.md)
-- [快速开始](/zh/guides/quick-start.md)
-- [和 Bot 协作](/zh/guides/working-with-bots.md)
-- [会话](/zh/guides/sessions.md)
-- [文件](/zh/guides/files.md)
-- [斜杠命令](/zh/guides/slash-commands.md)
-- [Desktop](/zh/self-hosted/desktop.md)
-
-#### 渠道
-
-- [渠道](/zh/integrations/channels.md)
-- [Slack](/zh/integrations/channels/slack.md)
-- [Telegram](/zh/integrations/channels/telegram.md)
-- [飞书（Lark）](/zh/integrations/channels/feishu.md)
-- [Discord](/zh/integrations/channels/discord.md)
-- [QQ](/zh/integrations/channels/qq.md)
-- [LINE](/zh/integrations/channels/line.md)
-- [钉钉](/zh/integrations/channels/dingtalk.md)
-- [企业微信(WeCom / WeWork)](/zh/integrations/channels/wecom.md)
-- [微信(个人号)](/zh/integrations/channels/weixin.md)
-
-### 进阶教程
-
-- [扩展能力怎么选](/zh/guides/extensions.md)
-- [Agents / ACP](/zh/guides/acp.md)
-- [审批与信任](/zh/guides/approvals.md)
-- [访问控制](/zh/guides/access.md)
-- [工作区](/zh/guides/container.md)
-- [Browser Use 与 Computer Use](/zh/guides/browser-computer-use.md)
-- [技能](/zh/guides/skills.md)
-- [应用市场（Supermarket）](/zh/guides/supermarket.md)
-- [Bot Hooks](/zh/guides/hooks.md)
-- [MCP 连接](/zh/guides/mcp.md)
-- [长期记忆](/zh/guides/memory.md)
-- [会话上下文压缩](/zh/guides/compaction.md)
-- [定时任务](/zh/guides/schedule.md)
-- [模型服务商与模型](/zh/integrations/providers/llm.md)
-- [搜索提供方](/zh/integrations/providers/web-search.md)
-- [视频生成提供方](/zh/integrations/providers/video.md)
-- [内置记忆](/zh/integrations/providers/memory/builtin.md)
-
-### 自部署
-
-- [自托管总览](/zh/self-hosted.md)
-- [服务器部署（Server Deploy）](/zh/self-hosted/docker.md)
-- [工作区后端（Workspace backend）](/zh/self-hosted/workspace-backends.md)
-- [连接器（Connect-It）](/zh/self-hosted/connectors.md)
-
-### リファレンス
-
-- [リファレンス](/ja/guides.md)
+- [访问控制](/zh/guides/access.md): 谁能在聊天平台上和 Bot 聊天，谁能在 Memoh 里使用、编辑和管理它。
+- [上下文压缩](/zh/guides/compaction.md): 长对话如何被自动总结，让它始终装得进模型。
+- [术语表](/zh/glossary.md): Memoh 文档里常见术语的解释，例如 IM、BYOK、ACP、MCP。
+- [反馈](/zh/feedback.md): 遇到问题或有建议时，如何联系 Memoh 团队：发邮件，或在客户端提交工单。
 
 ### はじめに
 
-- [Memoh の概要](/ja/guides/overview.md)
-- [クイックスタート](/ja/guides/quick-start.md)
-- [Bot との協働](/ja/guides/working-with-bots.md)
-- [セッション](/ja/guides/sessions.md)
-- [ファイル](/ja/guides/files.md)
-- [スラッシュコマンド](/ja/guides/slash-commands.md)
-- [Desktop](/ja/self-hosted/desktop.md)
+- [概要](/ja/guides.md): Memoh は、Bot ごとに専用のクラウドコンピューターと長期メモリを用意し、普段使っているチャットアプリから使えるようにします。
+- [クイックスタート](/ja/guides/quick-start.md): Memoh をインストールして最初の Bot を作り、実際の仕事を任せ、その仕事を自動で繰り返させます。
+- [プロンプト集](/ja/guides/prompts.md): 日々の仕事、自動化、Bot の設定まで。設定画面を開かずにコピーして使えるプロンプト集です。
+- [Memoh のしくみ](/ja/guides/how-it-works.md): Bot、クラウドコンピューター、メモリ、セッション、チャネル、承認。それぞれの役割と関係を説明します。
+- [デスクトップアプリ](/ja/guides/desktop.md): macOS、Windows、Linux 向けのネイティブ Memoh アプリと、Bot にこのコンピューターを使わせる方法。
 
-#### チャネル
+### Bot と働く
 
-- [チャネル](/ja/integrations/channels.md)
-- [Slack](/ja/integrations/channels/slack.md)
+- [上手な頼み方](/ja/guides/working-with-bots.md): 何を任せるか、どう伝えるか、ルールをどこに置くか、そしていつ Bot を 2 つに分けるか。
+- [セッション](/ja/guides/sessions.md): 会話スレッド、chat モードと discuss モード、そして新しく始める方法。
+- [ファイル](/ja/guides/files.md): Bot にファイルを渡し、結果を受け取り、ワークスペースを閲覧します。
+- [クラウドコンピューター](/ja/guides/container.md): Bot の永続的なワークスペース。ファイル、ターミナル、インストール済みのツール、そして見守って引き継げる本物のブラウザ。
+- [メモリ](/ja/guides/memory.md): Bot がセッションやチャネルをまたいであなたを覚えるしくみと、教え方、確認の仕方、整理の仕方。
+- [スケジュールタスク](/ja/guides/schedule.md): どんな仕事も自動で実行できます。いつ何をするかを伝えれば、Bot が設定します。
+- [承認と信頼](/ja/guides/approvals.md): Bot が何に触れられるか、いつ先に確認を求めるか、そして承認でカバーできること・できないこと。
+
+### Bot を拡張する
+
+- [拡張機能の選び方](/ja/guides/extensions.md): スキル、アプリ、MCP、Hooks、コーディングエージェントと、それぞれの使いどころ。
+- [スキル](/ja/guides/skills.md): 手順を一度保存すれば、一言で毎回そのとおりに Bot が進めます。
+- [アプリとマーケットプレイス](/ja/guides/supermarket.md): スキル、ツール、GitHub・Notion・Gmail などへの接続を、ワンステップでまとめてインストールします。
+- [MCP](/ja/guides/mcp.md): Bot を任意の Model Context Protocol サーバーにつなぎ、そのツールを会話の中で使います。
+- [Hooks](/ja/guides/hooks.md): コマンドの実行前、ファイルの書き込み後、ターンの終了時など、決まったタイミングで自動的にチェックや処理を行います。
+- [ACP](/ja/guides/acp.md): 自分のサブスクリプションを使って、Bot のワークスペースで Claude Code、Codex、Grok Build を動かします。
+
+### チャネル
+
+- [チャネル](/ja/integrations/channels.md): Telegram、Slack、Discord、Feishu、DingTalk、WeCom、WeChat、QQ、LINE から Bot を使います。
 - [Telegram](/ja/integrations/channels/telegram.md)
-- [Feishu (Lark)](/ja/integrations/channels/feishu.md)
+- [Slack](/ja/integrations/channels/slack.md)
 - [Discord](/ja/integrations/channels/discord.md)
-- [QQ](/ja/integrations/channels/qq.md)
-- [LINE](/ja/integrations/channels/line.md)
+- [Feishu (Lark)](/ja/integrations/channels/feishu.md)
 - [DingTalk](/ja/integrations/channels/dingtalk.md)
 - [WeCom（WeWork）](/ja/integrations/channels/wecom.md)
 - [WeChat（個人アカウント）](/ja/integrations/channels/weixin.md)
+- [QQ](/ja/integrations/channels/qq.md)
+- [LINE](/ja/integrations/channels/line.md)
 
-### 高度な機能
+### モデルとプロバイダー
 
-- [拡張機能の選び方](/ja/guides/extensions.md)
-- [Agents / ACP](/ja/guides/acp.md)
-- [承認と信頼](/ja/guides/approvals.md)
-- [アクセス制御](/ja/guides/access.md)
-- [ワークスペース](/ja/guides/container.md)
-- [Browser Use と Computer Use](/ja/guides/browser-computer-use.md)
-- [スキル](/ja/guides/skills.md)
-- [マーケットプレイス（Supermarket）](/ja/guides/supermarket.md)
-- [Bot Hooks](/ja/guides/hooks.md)
-- [MCP 接続](/ja/guides/mcp.md)
-- [長期メモリ](/ja/guides/memory.md)
-- [セッションのコンテキスト圧縮](/ja/guides/compaction.md)
-- [スケジュールタスク](/ja/guides/schedule.md)
 - [モデルプロバイダーとモデル](/ja/integrations/providers/llm.md)
-- [ウェブ検索プロバイダー](/ja/integrations/providers/web-search.md)
 - [動画生成プロバイダー](/ja/integrations/providers/video.md)
-- [内蔵メモリ](/ja/integrations/providers/memory/builtin.md)
-
-### セルフホスト
-
-- [セルフホスト概要](/ja/self-hosted.md)
-- [サーバーデプロイ（Server Deploy）](/ja/self-hosted/docker.md)
-- [Workspace バックエンド](/ja/self-hosted/workspace-backends.md)
-- [コネクター（Connect-It）](/ja/self-hosted/connectors.md)
+- [メモリプロバイダー](/ja/integrations/providers/memory/builtin.md): Bot の長期メモリの保存先と、セマンティック検索を有効にする方法。
 
 ### リファレンス
 
-- [リファレンス](/ja/guides.md)
-
-### はじめに
-
-- [Memoh の概要](/ja/guides/overview.md)
-- [クイックスタート](/ja/guides/quick-start.md)
-- [Bot との協働](/ja/guides/working-with-bots.md)
-- [セッション](/ja/guides/sessions.md)
-- [ファイル](/ja/guides/files.md)
+- [Bot の設定](/ja/guides/bot.md): Bot の詳細ページにある各タブと、頼むだけで変更できる設定。
 - [スラッシュコマンド](/ja/guides/slash-commands.md)
-- [Desktop](/ja/self-hosted/desktop.md)
-
-#### チャネル
-
-- [チャネル](/ja/integrations/channels.md)
-- [Slack](/ja/integrations/channels/slack.md)
-- [Telegram](/ja/integrations/channels/telegram.md)
-- [Feishu (Lark)](/ja/integrations/channels/feishu.md)
-- [Discord](/ja/integrations/channels/discord.md)
-- [QQ](/ja/integrations/channels/qq.md)
-- [LINE](/ja/integrations/channels/line.md)
-- [DingTalk](/ja/integrations/channels/dingtalk.md)
-- [WeCom（WeWork）](/ja/integrations/channels/wecom.md)
-- [WeChat（個人アカウント）](/ja/integrations/channels/weixin.md)
-
-### 高度な機能
-
-- [拡張機能の選び方](/ja/guides/extensions.md)
-- [Agents / ACP](/ja/guides/acp.md)
-- [承認と信頼](/ja/guides/approvals.md)
-- [アクセス制御](/ja/guides/access.md)
-- [ワークスペース](/ja/guides/container.md)
-- [Browser Use と Computer Use](/ja/guides/browser-computer-use.md)
-- [スキル](/ja/guides/skills.md)
-- [マーケットプレイス（Supermarket）](/ja/guides/supermarket.md)
-- [Bot Hooks](/ja/guides/hooks.md)
-- [MCP 接続](/ja/guides/mcp.md)
-- [長期メモリ](/ja/guides/memory.md)
-- [セッションのコンテキスト圧縮](/ja/guides/compaction.md)
-- [スケジュールタスク](/ja/guides/schedule.md)
-- [モデルプロバイダーとモデル](/ja/integrations/providers/llm.md)
-- [ウェブ検索プロバイダー](/ja/integrations/providers/web-search.md)
-- [動画生成プロバイダー](/ja/integrations/providers/video.md)
-- [内蔵メモリ](/ja/integrations/providers/memory/builtin.md)
-
-### セルフホスト
-
-- [セルフホスト概要](/ja/self-hosted.md)
-- [サーバーデプロイ（Server Deploy）](/ja/self-hosted/docker.md)
-- [Workspace バックエンド](/ja/self-hosted/workspace-backends.md)
-- [コネクター（Connect-It）](/ja/self-hosted/connectors.md)
-
-### リファレンス
-
-- [リファレンス](/ja/guides.md)
-
-### はじめに
-
-- [Memoh の概要](/ja/guides/overview.md)
-- [クイックスタート](/ja/guides/quick-start.md)
-- [Bot との協働](/ja/guides/working-with-bots.md)
-- [セッション](/ja/guides/sessions.md)
-- [ファイル](/ja/guides/files.md)
-- [スラッシュコマンド](/ja/guides/slash-commands.md)
-- [Desktop](/ja/self-hosted/desktop.md)
-
-#### チャネル
-
-- [チャネル](/ja/integrations/channels.md)
-- [Slack](/ja/integrations/channels/slack.md)
-- [Telegram](/ja/integrations/channels/telegram.md)
-- [Feishu (Lark)](/ja/integrations/channels/feishu.md)
-- [Discord](/ja/integrations/channels/discord.md)
-- [QQ](/ja/integrations/channels/qq.md)
-- [LINE](/ja/integrations/channels/line.md)
-- [DingTalk](/ja/integrations/channels/dingtalk.md)
-- [WeCom（WeWork）](/ja/integrations/channels/wecom.md)
-- [WeChat（個人アカウント）](/ja/integrations/channels/weixin.md)
-
-### 高度な機能
-
-- [拡張機能の選び方](/ja/guides/extensions.md)
-- [Agents / ACP](/ja/guides/acp.md)
-- [承認と信頼](/ja/guides/approvals.md)
-- [アクセス制御](/ja/guides/access.md)
-- [ワークスペース](/ja/guides/container.md)
-- [Browser Use と Computer Use](/ja/guides/browser-computer-use.md)
-- [スキル](/ja/guides/skills.md)
-- [マーケットプレイス（Supermarket）](/ja/guides/supermarket.md)
-- [Bot Hooks](/ja/guides/hooks.md)
-- [MCP 接続](/ja/guides/mcp.md)
-- [長期メモリ](/ja/guides/memory.md)
-- [セッションのコンテキスト圧縮](/ja/guides/compaction.md)
-- [スケジュールタスク](/ja/guides/schedule.md)
-- [モデルプロバイダーとモデル](/ja/integrations/providers/llm.md)
-- [ウェブ検索プロバイダー](/ja/integrations/providers/web-search.md)
-- [動画生成プロバイダー](/ja/integrations/providers/video.md)
-- [内蔵メモリ](/ja/integrations/providers/memory/builtin.md)
-
-### セルフホスト
-
-- [セルフホスト概要](/ja/self-hosted.md)
-- [サーバーデプロイ（Server Deploy）](/ja/self-hosted/docker.md)
-- [Workspace バックエンド](/ja/self-hosted/workspace-backends.md)
-- [コネクター（Connect-It）](/ja/self-hosted/connectors.md)
-
-### Справочник
-
-- [Справочник](/ru/guides.md)
+- [アクセス制御](/ja/guides/access.md): 誰がチャットプラットフォームから Bot と話せるか、誰が Memoh で Bot を利用・編集・管理できるか。
+- [コンテキスト圧縮](/ja/guides/compaction.md): 長い会話を自動で要約し、モデルに収まり続けるようにするしくみ。
+- [用語集](/ja/glossary.md): Memoh ドキュメントでよく使う用語（IM、BYOK、ACP、MCP など）の説明です。
+- [フィードバック](/ja/feedback.md): 不具合や要望を Memoh チームに伝える方法：メール、またはクライアントからのチケット送信。
 
 ### Начало работы
 
-- [Обзор Memoh](/ru/guides/overview.md)
-- [Быстрый старт](/ru/guides/quick-start.md)
-- [Работа с Bot](/ru/guides/working-with-bots.md)
-- [Сессии](/ru/guides/sessions.md)
-- [Управление файлами Bot](/ru/guides/files.md)
-- [Слэш-команды](/ru/guides/slash-commands.md)
-- [Desktop](/ru/self-hosted/desktop.md)
+- [Обзор](/ru/guides.md): Memoh даёт каждому боту собственный облачный компьютер, долговременную память и место в чат-приложениях, которыми вы уже пользуетесь.
+- [Быстрый старт](/ru/guides/quick-start.md): Установите Memoh, создайте первого бота, поручите ему настоящую задачу и сделайте так, чтобы он повторял её сам.
+- [Библиотека промптов](/ru/guides/prompts.md): Готовые промпты для повседневной работы, автоматизации и настройки бота без единой страницы настроек.
+- [Как работает Memoh](/ru/guides/how-it-works.md): Боты, облачные компьютеры, память, сессии, каналы и подтверждения, а также как всё это связано.
+- [Настольное приложение](/ru/guides/desktop.md): Нативное приложение Memoh для macOS, Windows и Linux и как разрешить ботам пользоваться этим компьютером.
 
-#### Каналы
+### Работа с ботом
 
-- [Каналы](/ru/integrations/channels.md)
-- [Настройка канала Slack](/ru/integrations/channels/slack.md)
+- [Как писать запросы](/ru/guides/working-with-bots.md): Что поручать, как формулировать, где хранить правила и когда одного бота стоит разделить на двух.
+- [Сессии](/ru/guides/sessions.md): Ветки разговоров, режимы chat и discuss и как начать с чистого листа.
+- [Файлы](/ru/guides/files.md): Передавайте боту файлы, получайте результаты и просматривайте его рабочее пространство.
+- [Облачный компьютер](/ru/guides/container.md): Постоянное рабочее пространство бота с файлами, терминалом, установленными инструментами и настоящим браузером, за которым можно наблюдать и перехватывать управление.
+- [Память](/ru/guides/memory.md): Как бот помнит вас между сессиями и каналами и как его учить, проверять и чистить его память.
+- [Задачи по расписанию](/ru/guides/schedule.md): Превратите любую задачу в регулярную. Просто скажите, когда и что делать, и бот всё настроит.
+- [Подтверждения и доверие](/ru/guides/approvals.md): К чему бот имеет доступ, когда он сначала спрашивает вас и что подтверждение покрывает, а что нет.
+
+### Расширение бота
+
+- [Выбор расширения](/ru/guides/extensions.md): Навыки, приложения, MCP, hooks и агенты для кода, а также когда что использовать.
+- [Навыки](/ru/guides/skills.md): Сохраните порядок действий один раз, и бот будет следовать ему каждый раз по одной фразе.
+- [Приложения и Supermarket](/ru/guides/supermarket.md): Устанавливайте готовые возможности в один шаг, включая навыки, инструменты и подключения к GitHub, Notion, Gmail и другим сервисам.
+- [MCP](/ru/guides/mcp.md): Подключите бота к любому серверу Model Context Protocol и пользуйтесь его инструментами в разговоре.
+- [Hooks](/ru/guides/hooks.md): Автоматические проверки и действия в заданные моменты, например перед командой, после записи файла или в конце хода.
+- [ACP](/ru/guides/acp.md): Запускайте Claude Code, Codex или Grok Build в рабочем пространстве бота по своей подписке.
+
+### Каналы
+
+- [Каналы](/ru/integrations/channels.md): Общайтесь с ботом из Telegram, Slack, Discord, Feishu, DingTalk, WeCom, WeChat, QQ и LINE.
 - [Настройка канала Telegram](/ru/integrations/channels/telegram.md)
-- [Настройка канала Feishu (Lark)](/ru/integrations/channels/feishu.md)
+- [Настройка канала Slack](/ru/integrations/channels/slack.md)
 - [Настройка канала Discord](/ru/integrations/channels/discord.md)
-- [Настройка канала QQ](/ru/integrations/channels/qq.md)
-- [Настройка канала LINE](/ru/integrations/channels/line.md)
+- [Настройка канала Feishu (Lark)](/ru/integrations/channels/feishu.md)
 - [Настройка канала DingTalk](/ru/integrations/channels/dingtalk.md)
 - [Настройка канала WeCom (WeWork)](/ru/integrations/channels/wecom.md)
 - [Настройка канала WeChat](/ru/integrations/channels/weixin.md)
+- [Настройка канала QQ](/ru/integrations/channels/qq.md)
+- [Настройка канала LINE](/ru/integrations/channels/line.md)
 
-### Продвинутые возможности
+### Модели и провайдеры
 
-- [Выбор расширения](/ru/guides/extensions.md)
-- [Agents / ACP](/ru/guides/acp.md)
-- [Подтверждения и доверие](/ru/guides/approvals.md)
-- [Контроль доступа Bot](/ru/guides/access.md)
-- [Рабочее пространство](/ru/guides/container.md)
-- [Browser Use и Computer Use](/ru/guides/browser-computer-use.md)
-- [Навыки](/ru/guides/skills.md)
-- [Supermarket](/ru/guides/supermarket.md)
-- [Хуки Bot](/ru/guides/hooks.md)
-- [MCP-подключения](/ru/guides/mcp.md)
-- [Управление памятью Bot](/ru/guides/memory.md)
-- [Сжатие контекста](/ru/guides/compaction.md)
-- [Задачи по расписанию](/ru/guides/schedule.md)
 - [Провайдеры и модели](/ru/integrations/providers/llm.md)
-- [Провайдеры поиска](/ru/integrations/providers/web-search.md)
 - [Провайдеры генерации видео](/ru/integrations/providers/video.md)
-- [Встроенный провайдер памяти](/ru/integrations/providers/memory/builtin.md)
-
-### Развёртывание
-
-- [Обзор самостоятельного развёртывания](/ru/self-hosted.md)
-- [Server Deploy](/ru/self-hosted/docker.md)
-- [Бэкенды рабочих пространств](/ru/self-hosted/workspace-backends.md)
-- [Коннекторы (Connect-It)](/ru/self-hosted/connectors.md)
+- [Провайдеры памяти](/ru/integrations/providers/memory/builtin.md): Где хранится долговременная память бота и как включить семантический поиск.
 
 ### Справочник
 
-- [Справочник](/ru/guides.md)
-
-### Начало работы
-
-- [Обзор Memoh](/ru/guides/overview.md)
-- [Быстрый старт](/ru/guides/quick-start.md)
-- [Работа с Bot](/ru/guides/working-with-bots.md)
-- [Сессии](/ru/guides/sessions.md)
-- [Управление файлами Bot](/ru/guides/files.md)
+- [Настройки бота](/ru/guides/bot.md): Все вкладки страницы бота и какие настройки можно поменять простой просьбой.
 - [Слэш-команды](/ru/guides/slash-commands.md)
-- [Desktop](/ru/self-hosted/desktop.md)
-
-#### Каналы
-
-- [Каналы](/ru/integrations/channels.md)
-- [Настройка канала Slack](/ru/integrations/channels/slack.md)
-- [Настройка канала Telegram](/ru/integrations/channels/telegram.md)
-- [Настройка канала Feishu (Lark)](/ru/integrations/channels/feishu.md)
-- [Настройка канала Discord](/ru/integrations/channels/discord.md)
-- [Настройка канала QQ](/ru/integrations/channels/qq.md)
-- [Настройка канала LINE](/ru/integrations/channels/line.md)
-- [Настройка канала DingTalk](/ru/integrations/channels/dingtalk.md)
-- [Настройка канала WeCom (WeWork)](/ru/integrations/channels/wecom.md)
-- [Настройка канала WeChat](/ru/integrations/channels/weixin.md)
-
-### Продвинутые возможности
-
-- [Выбор расширения](/ru/guides/extensions.md)
-- [Agents / ACP](/ru/guides/acp.md)
-- [Подтверждения и доверие](/ru/guides/approvals.md)
-- [Контроль доступа Bot](/ru/guides/access.md)
-- [Рабочее пространство](/ru/guides/container.md)
-- [Browser Use и Computer Use](/ru/guides/browser-computer-use.md)
-- [Навыки](/ru/guides/skills.md)
-- [Supermarket](/ru/guides/supermarket.md)
-- [Хуки Bot](/ru/guides/hooks.md)
-- [MCP-подключения](/ru/guides/mcp.md)
-- [Управление памятью Bot](/ru/guides/memory.md)
-- [Сжатие контекста](/ru/guides/compaction.md)
-- [Задачи по расписанию](/ru/guides/schedule.md)
-- [Провайдеры и модели](/ru/integrations/providers/llm.md)
-- [Провайдеры поиска](/ru/integrations/providers/web-search.md)
-- [Провайдеры генерации видео](/ru/integrations/providers/video.md)
-- [Встроенный провайдер памяти](/ru/integrations/providers/memory/builtin.md)
-
-### Развёртывание
-
-- [Обзор самостоятельного развёртывания](/ru/self-hosted.md)
-- [Server Deploy](/ru/self-hosted/docker.md)
-- [Бэкенды рабочих пространств](/ru/self-hosted/workspace-backends.md)
-- [Коннекторы (Connect-It)](/ru/self-hosted/connectors.md)
-
-### Справочник
-
-- [Справочник](/ru/guides.md)
-
-### Начало работы
-
-- [Обзор Memoh](/ru/guides/overview.md)
-- [Быстрый старт](/ru/guides/quick-start.md)
-- [Работа с Bot](/ru/guides/working-with-bots.md)
-- [Сессии](/ru/guides/sessions.md)
-- [Управление файлами Bot](/ru/guides/files.md)
-- [Слэш-команды](/ru/guides/slash-commands.md)
-- [Desktop](/ru/self-hosted/desktop.md)
-
-#### Каналы
-
-- [Каналы](/ru/integrations/channels.md)
-- [Настройка канала Slack](/ru/integrations/channels/slack.md)
-- [Настройка канала Telegram](/ru/integrations/channels/telegram.md)
-- [Настройка канала Feishu (Lark)](/ru/integrations/channels/feishu.md)
-- [Настройка канала Discord](/ru/integrations/channels/discord.md)
-- [Настройка канала QQ](/ru/integrations/channels/qq.md)
-- [Настройка канала LINE](/ru/integrations/channels/line.md)
-- [Настройка канала DingTalk](/ru/integrations/channels/dingtalk.md)
-- [Настройка канала WeCom (WeWork)](/ru/integrations/channels/wecom.md)
-- [Настройка канала WeChat](/ru/integrations/channels/weixin.md)
-
-### Продвинутые возможности
-
-- [Выбор расширения](/ru/guides/extensions.md)
-- [Agents / ACP](/ru/guides/acp.md)
-- [Подтверждения и доверие](/ru/guides/approvals.md)
-- [Контроль доступа Bot](/ru/guides/access.md)
-- [Рабочее пространство](/ru/guides/container.md)
-- [Browser Use и Computer Use](/ru/guides/browser-computer-use.md)
-- [Навыки](/ru/guides/skills.md)
-- [Supermarket](/ru/guides/supermarket.md)
-- [Хуки Bot](/ru/guides/hooks.md)
-- [MCP-подключения](/ru/guides/mcp.md)
-- [Управление памятью Bot](/ru/guides/memory.md)
-- [Сжатие контекста](/ru/guides/compaction.md)
-- [Задачи по расписанию](/ru/guides/schedule.md)
-- [Провайдеры и модели](/ru/integrations/providers/llm.md)
-- [Провайдеры поиска](/ru/integrations/providers/web-search.md)
-- [Провайдеры генерации видео](/ru/integrations/providers/video.md)
-- [Встроенный провайдер памяти](/ru/integrations/providers/memory/builtin.md)
-
-### Развёртывание
-
-- [Обзор самостоятельного развёртывания](/ru/self-hosted.md)
-- [Server Deploy](/ru/self-hosted/docker.md)
-- [Бэкенды рабочих пространств](/ru/self-hosted/workspace-backends.md)
-- [Коннекторы (Connect-It)](/ru/self-hosted/connectors.md)
+- [Контроль доступа](/ru/guides/access.md): Кто может общаться с ботом на чат-платформах и кто может пользоваться им, редактировать и управлять им в Memoh.
+- [Сжатие контекста](/ru/guides/compaction.md): Как длинные разговоры автоматически сжимаются в сводку, чтобы помещаться в модель.
+- [Глоссарий](/ru/glossary.md): Пояснения терминов из документации Memoh: IM, BYOK, ACP, MCP и других.
+- [Обратная связь](/ru/feedback.md): Как сообщить команде Memoh о проблеме или предложении: по почте или заявкой из клиента.
 
 ### Other
 
-- [About Memoh](/about.md)
-- [Integrations](/integrations.md)
-- [Memoh ドキュメント](/ja.md): Memoh を学び、外部システムと連携し、Bot を普段使いのチャットプラットフォームへ。
-- [Memoh について](/ja/about.md)
-- [Memoh 文档](/zh.md): 学习 Memoh、连接外部系统，把 Bot 带进你常用的聊天平台。
-- [Redirecting](/channels/feishu.md)
-- [Redirecting](/channels/discord.md)
-- [Redirecting](/channels.md)
-- [Redirecting](/channels/dingtalk.md)
-- [Redirecting](/channels/qq.md)
-- [Redirecting](/channels/telegram.md)
-- [Redirecting](/channels/slack.md)
-- [Redirecting](/channels/weixin.md)
-- [Redirecting](/channels/wecom.md)
-- [Redirecting](/getting-started/access.md)
-- [Redirecting](/getting-started/acp.md)
-- [Redirecting](/getting-started/bot.md)
-- [Redirecting](/getting-started/browser-computer-use.md)
-- [Redirecting](/getting-started/channels.md)
-- [Redirecting](/getting-started/container.md)
-- [Redirecting](/getting-started/compaction.md)
-- [Redirecting](/getting-started/files.md)
-- [Redirecting](/getting-started/mcp.md)
-- [Redirecting](/getting-started/heartbeat.md)
-- [Redirecting](/getting-started/plugins.md)
-- [Redirecting](/getting-started/memory.md)
-- [Redirecting](/getting-started/provider-and-model.md)
-- [Redirecting](/getting-started/search-provider.md)
-- [Redirecting](/getting-started/schedule.md)
-- [Redirecting](/getting-started/skills.md)
-- [Redirecting](/getting-started/sessions.md)
-- [Redirecting](/getting-started/slash-commands.md)
-- [Redirecting](/getting-started/supermarket.md)
-- [Redirecting](/guides/bot.md)
-- [Redirecting](/guides/get-started.md)
-- [Redirecting](/installation/desktop.md)
-- [Redirecting](/installation/docker.md)
-- [Redirecting](/installation/kata-containerd.md)
-- [Redirecting](/installation.md)
-- [Redirecting](/installation/workspace-backends.md)
-- [Redirecting](/installation/sqlite.md)
-- [Redirecting](/ja/channels/feishu.md)
-- [Redirecting](/ja/channels/discord.md)
-- [Redirecting](/ja/channels/dingtalk.md)
-- [Redirecting](/ja/channels.md)
-- [Redirecting](/ja/channels/slack.md)
-- [Redirecting](/ja/channels/telegram.md)
-- [Redirecting](/ja/channels/qq.md)
-- [Redirecting](/ja/channels/weixin.md)
-- [Redirecting](/ja/getting-started/access.md)
-- [Redirecting](/ja/getting-started/acp.md)
-- [Redirecting](/ja/channels/wecom.md)
-- [Redirecting](/ja/getting-started/bot.md)
-- [Redirecting](/ja/getting-started/browser-computer-use.md)
-- [Redirecting](/ja/getting-started/channels.md)
-- [Redirecting](/ja/getting-started/container.md)
-- [Redirecting](/ja/getting-started/compaction.md)
-- [Redirecting](/ja/getting-started/files.md)
-- [Redirecting](/ja/getting-started/mcp.md)
-- [Redirecting](/ja/getting-started/heartbeat.md)
-- [Redirecting](/ja/getting-started/memory.md)
-- [Redirecting](/ja/getting-started/plugins.md)
-- [Redirecting](/ja/getting-started/provider-and-model.md)
-- [Redirecting](/ja/getting-started/schedule.md)
-- [Redirecting](/ja/getting-started/skills.md)
-- [Redirecting](/ja/getting-started/search-provider.md)
-- [Redirecting](/ja/getting-started/sessions.md)
-- [Redirecting](/ja/getting-started/slash-commands.md)
-- [Redirecting](/ja/getting-started/supermarket.md)
-- [Redirecting](/ja/guides/bot.md)
-- [Redirecting](/ja/guides/get-started.md)
-- [Redirecting](/ja/installation/docker.md)
-- [Redirecting](/ja/installation/desktop.md)
-- [Redirecting](/ja/installation.md)
-- [Redirecting](/ja/installation/kata-containerd.md)
-- [Redirecting](/ja/installation/workspace-backends.md)
-- [Redirecting](/ja/installation/sqlite.md)
-- [Redirecting](/ja/memory-providers/builtin.md)
-- [Redirecting](/ja/memory-providers.md)
-- [Redirecting](/memory-providers/builtin.md)
-- [Redirecting](/memory-providers.md)
-- [Redirecting](/ru/channels/dingtalk.md)
-- [Redirecting](/ru/channels/discord.md)
-- [Redirecting](/ru/channels/qq.md)
-- [Redirecting](/ru/channels/feishu.md)
-- [Redirecting](/ru/channels.md)
-- [Redirecting](/ru/channels/slack.md)
-- [Redirecting](/ru/channels/weixin.md)
-- [Redirecting](/ru/getting-started/access.md)
-- [Redirecting](/ru/channels/telegram.md)
-- [Redirecting](/ru/channels/wecom.md)
-- [Redirecting](/ru/getting-started/acp.md)
-- [Redirecting](/ru/getting-started/bot.md)
-- [Redirecting](/ru/getting-started/browser-computer-use.md)
-- [Redirecting](/ru/getting-started/channels.md)
-- [Redirecting](/ru/getting-started/container.md)
-- [Redirecting](/ru/getting-started/compaction.md)
-- [Redirecting](/ru/getting-started/heartbeat.md)
-- [Redirecting](/ru/getting-started/memory.md)
-- [Redirecting](/ru/getting-started/files.md)
-- [Redirecting](/ru/getting-started/mcp.md)
-- [Redirecting](/ru/getting-started/plugins.md)
-- [Redirecting](/ru/getting-started/schedule.md)
-- [Redirecting](/ru/getting-started/provider-and-model.md)
-- [Redirecting](/ru/getting-started/sessions.md)
-- [Redirecting](/ru/getting-started/search-provider.md)
-- [Redirecting](/ru/getting-started/skills.md)
-- [Redirecting](/ru/getting-started/slash-commands.md)
-- [Redirecting](/ru/getting-started/supermarket.md)
-- [Redirecting](/ru/guides/bot.md)
-- [Redirecting](/ru/guides/get-started.md)
-- [Redirecting](/ru/installation/desktop.md)
-- [Redirecting](/ru/installation/docker.md)
-- [Redirecting](/ru/installation.md)
-- [Redirecting](/ru/installation/kata-containerd.md)
-- [Redirecting](/ru/installation/sqlite.md)
-- [Redirecting](/ru/installation/workspace-backends.md)
-- [Redirecting](/ru/memory-providers/builtin.md)
-- [Redirecting](/ru/memory-providers.md)
-- [Redirecting](/zh/channels/discord.md)
-- [Redirecting](/zh/channels/feishu.md)
-- [Redirecting](/zh/channels/dingtalk.md)
-- [Redirecting](/zh/channels.md)
-- [Redirecting](/zh/channels/qq.md)
-- [Redirecting](/zh/channels/slack.md)
-- [Redirecting](/zh/channels/wecom.md)
-- [Redirecting](/zh/channels/telegram.md)
-- [Redirecting](/zh/channels/weixin.md)
-- [Redirecting](/zh/getting-started/acp.md)
-- [Redirecting](/zh/getting-started/access.md)
-- [Redirecting](/zh/getting-started/bot.md)
-- [Redirecting](/zh/getting-started/browser-computer-use.md)
-- [Redirecting](/zh/getting-started/channels.md)
-- [Redirecting](/zh/getting-started/compaction.md)
-- [Redirecting](/zh/getting-started/container.md)
-- [Redirecting](/zh/getting-started/heartbeat.md)
-- [Redirecting](/zh/getting-started/files.md)
-- [Redirecting](/zh/getting-started/plugins.md)
-- [Redirecting](/zh/getting-started/memory.md)
-- [Redirecting](/zh/getting-started/provider-and-model.md)
-- [Redirecting](/zh/getting-started/mcp.md)
-- [Redirecting](/zh/getting-started/schedule.md)
-- [Redirecting](/zh/getting-started/sessions.md)
-- [Redirecting](/zh/getting-started/search-provider.md)
-- [Redirecting](/zh/getting-started/skills.md)
-- [Redirecting](/zh/getting-started/slash-commands.md)
-- [Redirecting](/zh/getting-started/supermarket.md)
-- [Redirecting](/zh/guides/bot.md)
-- [Redirecting](/zh/guides/get-started.md)
-- [Redirecting](/zh/installation/docker.md)
-- [Redirecting](/zh/installation/desktop.md)
-- [Redirecting](/zh/installation.md)
-- [Redirecting](/zh/installation/sqlite.md)
-- [Redirecting](/zh/installation/workspace-backends.md)
-- [Redirecting](/zh/installation/kata-containerd.md)
-- [Redirecting](/zh/memory-providers/builtin.md)
-- [Redirecting](/zh/memory-providers.md)
-- [Документация Memoh](/ru.md): Изучите Memoh, подключите внешние системы и приведите Bot в привычные чат-платформы.
-- [Интеграции](/ru/integrations.md)
-- [О Memoh](/ru/about.md)
-- [インテグレーション](/ja/integrations.md)
-- [了解 Memoh](/zh/about.md)
-- [集成](/zh/integrations.md)
+- [Memoh ドキュメント](/ja.md): AI に専用のコンピューターを。Memoh の使い方を学び、実際の仕事を任せ、ほとんどの設定は頼むだけで済ませましょう。
+- [Memoh 文档](/zh.md): 给你的 AI 一台自己的电脑。了解 Memoh，把真实的工作交给它，大部分设置只要开口就行。
+- [Документация Memoh](/ru.md): Дайте своему ИИ собственный компьютер. Изучите Memoh, поручайте ему настоящую работу и настраивайте почти всё простой просьбой.

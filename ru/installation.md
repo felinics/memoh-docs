@@ -2,4 +2,4 @@
 url: /ru/installation.md
 ---
 
-Redirecting to [/ru/self-hosted/](/ru/self-hosted/).
+Redirecting to [/ru/guides/quick-start](/ru/guides/quick-start).
